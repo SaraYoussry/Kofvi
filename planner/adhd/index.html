@@ -5815,18 +5815,18 @@ addEventListener("hashchange",()=>{if(!/^#?(home)?$/.test(location.hash))documen
 const stIsApp=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
 function stSteps(){const X=S.x;return [
  {k:"name",t:"Tell us your name",s:"So the planner greets you",done:!!S.name&&!/^(Friend|Alex)$/.test(S.name),a:'data-act="stname"'},
+ {k:"set",t:"Make it yours in Settings",s:"Water goal, colours, text size",done:!!X.stSet,a:'data-act="stset"'},
  {k:"areas",t:"Pick the areas you want",s:"Money, habits, learning…",done:!!(X.frAreas&&X.frAreas.length),a:'data-act="welcome"'},
  {k:"task",t:"Add your first task",s:"One small thing for today",done:(S.tasks||[]).length>0,a:'data-act="qadd"'},
  {k:"water",t:"Log a glass of water",s:"An easy first win",done:S.water>0,a:'data-act="cw:1"'},
  {k:"habit",t:"Add a habit to track",s:"Walk, read, stretch…",done:(S.habits||[]).length>0,a:'data-ce="habits:-1"'},
- {k:"set",t:"Make it yours in Settings",s:"Water goal, colours, text size",done:!!X.stSet,a:'data-act="stset"'},
  {k:"home",t:"Add it to your Home Screen",s:"Opens like an app, with reminders",done:stIsApp()||!!X.stHome,a:'data-act="sthome"'}]}
 function stCard(){const X=S.x;if(X.stHide)return "";const L=stSteps(),n=L.filter(x=>x.done).length;if(n===L.length){X.stHide=1;return ""}
  return `<section class="ststart"><div class="sth"><div class="grow"><h2>Start here</h2><p>A few small steps to make this planner yours. Tick them off in any order.</p></div><button class="btn ghost" data-act="sthide">Hide</button></div>
  <div class="stbar"><i style="width:${Math.round(n/L.length*100)}%"></i></div><div class="stn">${n} of ${L.length} done</div>
  ${stS.edit?`<form class="stname" data-stform="1"><input id="stNameIn" maxlength="24" placeholder="Your first name" autocomplete="given-name" value="${esc(/^(Friend|Alex)$/.test(S.name||"")?"":S.name||"")}"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="stname">Cancel</button></form>`:""}
  <div class="ststeps">${L.map(x=>`<button type="button" class="ststep ${x.done?"done":""}" ${x.a}><span class="stck">${x.done?I("check",14,3):""}</span><span><b>${x.t}</b><span class="s">${x.s}</span></span>${x.done?"":`<span class="go">Go ›</span>`}</button>`).join("")}</div></section>`}
-{const _vh=viewHome;viewHome=function(){let h=_vh();const card=stCard();
+{const _vh=viewHome;viewHome=function(){if(stIsApp()&&!S.x.stHome){S.x.stHome=1;try{save()}catch(e){}}let h=_vh();const card=stCard();
  document.body.classList.toggle("stactive",!!card);
  if(card){h=h.replace(/<div class="ctfresh hide-low">[\s\S]*?data-act="frskip"[\s\S]*?<\/button><\/div>/,"");h=h.replace('<div class="lowmsg">',card+'<div class="lowmsg">')}
  /* empty Today's list */
@@ -5843,7 +5843,7 @@ Object.assign(HACT,{
  sthide:()=>{S.x.stHide=1;toast("Start here is hidden.")},
  stname:()=>{stS.edit=!stS.edit;if(stS.edit)setTimeout(()=>{const i=document.getElementById("stNameIn");i&&i.focus()},40)},
  stset:()=>{S.x.stSet=1;save();location.hash="settings";return false},
- sthome:()=>{S.x.stHome=1;save();try{kInstall()}catch(e){location.hash="settings"}return false},
+ sthome:()=>{try{kInstall()}catch(e){location.hash="settings"}return false},
  stwg:()=>{stS.wg=!stS.wg},
  stwgd:([d])=>{S.waterGoal=Math.max(1,Math.min(20,(S.waterGoal||8)+ +d))},
  ststart:()=>{delete S.x.stHide;location.hash="home"}});
