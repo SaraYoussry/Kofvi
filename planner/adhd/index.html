@@ -1995,6 +1995,7 @@ body[data-look="persdk"] .ct .fl.blue{background:#2F7BFF}
 .ct .pname{display:flex;flex-direction:column;gap:6px;margin-top:16px;font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
 .ct .pname input{font:600 15px "Plus Jakarta Sans";text-transform:none;letter-spacing:0;color:var(--ink);background:var(--card2);border:2px solid transparent;border-radius:14px;padding:11px 14px;outline:none}
 .ct .pname input:focus{border-color:var(--pri)}
+.pdone{display:flex;justify-content:flex-end;margin-top:12px}
 .ct .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:16px;background:var(--card2);border-radius:18px;padding:10px}
 .ct .pick button{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px;padding:6px 2px;font-size:11px;font-weight:700;color:var(--soft)}
 .ct .pick button img{width:44px;height:44px;object-fit:contain}
@@ -2697,6 +2698,7 @@ body[data-look="persdk"] .sppages a{color:#fff;background:#ffffff12}
 .frbg{position:absolute;inset:0;background:rgba(20,28,44,.5);backdrop-filter:blur(4px)}
 .frbox{position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);color:var(--ink);border-radius:28px;padding:22px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:frin .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes frin{from{transform:translateY(16px) scale(.98);opacity:0}}
+#frWrap.redraw .frbox{animation:none}
 .frtop{display:flex;justify-content:space-between;align-items:center}
 .frdots{display:flex;gap:6px}.frdots i{width:22px;height:6px;border-radius:6px;background:var(--card2)}.frdots i.on{background:var(--pri)}
 .frx{border:0;background:var(--card2);color:var(--ink);width:34px;height:34px;border-radius:11px;display:grid;place-items:center;cursor:pointer}
@@ -5100,7 +5102,7 @@ viewHome=function(){
  <div class="card c6"><div class="hd"><h2>How are you feeling?</h2><span class="more">Ten seconds, once a day</span></div>
   <div class="moodwrap"><button class="hero" data-act="ctpick" aria-label="Change pet"><img src="${PA.pets[pet.k][mood]}" alt="${esc(pet.n)}"><span>${esc(pet.n)} · change</span></button>
   <div class="mright"><div class="faces">${CMO.map((m,i)=>`<button class="fc" data-act="mood:${i+1}" aria-pressed="${i===mood}" aria-label="${m}"><i style="background:${CFC[i]}">${cface(i)}</i><span>${m}</span></button>`).join("")}</div><p class="say">${CSAY[mood]}</p></div></div>
-  ${cts.pick?`<label class="pname">Name your pet<input id="ctpname" maxlength="16" value="${esc(pet.n)}" placeholder="e.g. Biscuit"></label><div class="pick">${Object.keys(PA.pets).map(p=>`<button data-act="t8pet:${p}" aria-pressed="${p===pet.k}" aria-label="${p}"><img src="${PA.pets[p][3]}" alt=""></button>`).join("")}</div>`:""}
+  ${cts.pick?`<label class="pname">Name your pet<input id="ctpname" maxlength="16" value="${esc(pet.n)}" placeholder="e.g. Biscuit"></label><div class="pick">${Object.keys(PA.pets).map(p=>`<button data-act="t8pet:${p}" aria-pressed="${p===pet.k}" aria-label="${p}"><img src="${PA.pets[p][3]}" alt=""></button>`).join("")}</div><div class="pdone"><button class="btn" data-act="ctpick">Done</button></div>`:""}
   <div class="kk" style="margin-top:18px">Energy</div><div class="cseg">${[["Low",1,1],["Steady",2,3],["Charged",3,5]].map(([n,v,e])=>`<button data-act="energy:${e}" aria-pressed="${en===v}">${n}</button>`).join("")}</div>
   ${kind?`<div class="ckind hide-low"><small>Kind words</small><p>"${esc(kind.t)}"</p><span>from ${esc(kind.from)}</span></div>`:""}</div>
  ${ctTodayCard(top,tdn)}
@@ -5506,7 +5508,7 @@ const FRG={plan:["Plan every Sunday for 10 minutes","Stop missing appointments"]
 const NY=()=>TODAY.getMonth()>=10?TODAY.getFullYear()+1:TODAY.getFullYear();
 let FR=null;
 function frOpen(){const X=S.x;FR={st:0,name:S.name||"",areas:X.frAreas||["plan","money","well","goals"],word:X.yearWord||"",goals:[]};frDraw()}
-function frDraw(){let w=document.getElementById("frWrap");if(!w){w=document.createElement("div");w.id="frWrap";document.body.appendChild(w)}const y=NY(),st=FR.st,N=5;
+function frDraw(){let w=document.getElementById("frWrap");if(!w){w=document.createElement("div");w.id="frWrap";document.body.appendChild(w)}frKeep(w,"fr"+FR.st);const y=NY(),st=FR.st,N=5;
  const sugg=[...new Set(FR.areas.flatMap(a=>FRG[a]||[]))];
  const body=[
   `<div class="frart">✨</div><h2>Hello, ${y}.</h2><p>Let's set up your planner in about a minute. One question at a time, and you can change everything later.</p><label class="field">What should we call you?<input id="frName" value="${esc(FR.name)}" placeholder="Your first name" autocomplete="given-name"></label>`,
@@ -5754,10 +5756,12 @@ function celebrate(title,sub){const calm=document.body.classList.contains("calm"
 ["click","change","submit"].forEach(ev=>document.addEventListener(ev,()=>setTimeout(celCheck,120),true));
 setTimeout(()=>{if(CEL_PREV===null)try{CEL_PREV=doneKeys()}catch(e){}},50);
 
+/* Redrawing the welcome / fresh-start box on each tap must not replay its opening animation or jump to the top (flashing seen on iPad, 2026-11-30) */
+function frKeep(w,key){const again=!w.hidden&&!!w.firstChild&&w.dataset.k===key,b=w.querySelector(".frbox"),top=b?b.scrollTop:0;w.classList.toggle("redraw",again);w.dataset.k=key;if(again)requestAnimationFrame(()=>{const nb=w.querySelector(".frbox");if(nb)nb.scrollTop=top})}
 /* ===== First open: "Pick your 3 things" (Sara 2026-11-11). Keeps the menu calm from day one; nothing is deleted. ===== */
 let WL=null;
 function wlOpen(){WL={st:0,name:S.name&&!/^(Alex|Friend)$/.test(S.name)?S.name:"",picks:[]};wlDraw()}
-function wlDraw(){let w=document.getElementById("frWrap");if(!w){w=document.createElement("div");w.id="frWrap";document.body.appendChild(w)}const st=WL.st,N=3,n=WL.picks.length;
+function wlDraw(){let w=document.getElementById("frWrap");if(!w){w=document.createElement("div");w.id="frWrap";document.body.appendChild(w)}frKeep(w,"wl"+WL.st);const st=WL.st,N=3,n=WL.picks.length;
  const names=WL.picks.map(k=>(FRA.find(a=>a[0]===k)||[,k])[1]);
  const body=[
   `<div class="frart">👋</div><h2>Welcome to your planner</h2><p>It does a lot, so let's start small. Two quick questions, then you're in. You can change everything later.</p><label class="field">What should we call you?<input id="wlName" value="${esc(WL.name)}" placeholder="Your first name" autocomplete="given-name"></label>`,
