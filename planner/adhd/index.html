@@ -5815,11 +5815,11 @@ addEventListener("hashchange",()=>{if(!/^#?(home)?$/.test(location.hash))documen
 const stIsApp=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
 function stSteps(){const X=S.x;return [
  {k:"name",t:"Tell us your name",s:"So the planner greets you",done:!!S.name&&!/^(Friend|Alex)$/.test(S.name),a:'data-act="stname"'},
+ {k:"set",t:"Make it yours in Settings",s:"Water goal, colours, text size",done:!!X.stSet,a:'data-act="stset"'},
  {k:"areas",t:"Pick the areas you want",s:"Money, habits, learning…",done:!!(X.frAreas&&X.frAreas.length),a:'data-act="welcome"'},
  {k:"task",t:"Add your first task",s:"One small thing for today",done:(S.tasks||[]).length>0,a:'data-act="qadd"'},
  {k:"water",t:"Log a glass of water",s:"An easy first win",done:S.water>0,a:'data-act="cw:1"'},
  {k:"habit",t:"Add a habit to track",s:"Walk, read, stretch…",done:(S.habits||[]).length>0,a:'data-ce="habits:-1"'},
- {k:"set",t:"Make it yours in Settings",s:"Water goal, colours, text size",done:!!X.stSet,a:'data-act="stset"'},
  {k:"home",t:"Add it to your Home Screen",s:"Opens like an app, with reminders",done:stIsApp()||!!X.stHome,a:'data-act="sthome"'}]}
 function stCard(){const X=S.x;if(X.stHide)return "";const L=stSteps(),n=L.filter(x=>x.done).length;if(n===L.length){X.stHide=1;return ""}
  return `<section class="ststart"><div class="sth"><div class="grow"><h2>Start here</h2><p>A few small steps to make this planner yours. Tick them off in any order.</p></div><button class="btn ghost" data-act="sthide">Hide</button></div>
