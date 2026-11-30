@@ -5772,6 +5772,69 @@ setTimeout(()=>{try{if(!window.__KC&&!S.x.welcomed&&!S.x.frDone&&(location.hash|
 
 /* ===== Kofvi account (kofvi.com/planner/adhd/ only): sign in, Etsy code unlock, sync, file sync, offline, install, notifications.
    Inert in the preview: no KOFVI_CONFIG / supabase -> demo mode, exactly as before. Same pattern as the Book Tracker. ===== */
+/* ===== Start here checklist, friendlier empty cards, water goal on the card (Sara 2026-11-30) ===== */
+{const st=document.createElement("style");st.textContent=`
+.ststart{background:var(--card);border-radius:24px;padding:20px 22px;margin:0 0 18px;box-shadow:0 1px 2px rgba(20,28,44,.04);border:2px solid var(--pri,#3E95E0)}
+.ststart .sth{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ststart .sth h2{margin:0;font-size:20px}.ststart .sth p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.ststart .sth .grow{flex:1;min-width:200px}
+.ststart .stbar{height:8px;border-radius:99px;background:var(--card2,#EEF3F8);margin:14px 0 6px;overflow:hidden}.ststart .stbar i{display:block;height:100%;background:var(--pri,#3E95E0);border-radius:99px;transition:width .4s}
+.ststart .stn{font-size:13px;color:var(--soft);font-weight:600}
+.ststeps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:12px}
+.ststep{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card2,#F3F7FB);border:0;border-radius:16px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;min-height:56px;text-decoration:none}
+.ststep:hover{filter:brightness(.97)}
+.ststep .stck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line,#C9D3DF);display:grid;place-items:center;color:#fff}
+.ststep.done .stck{background:#22A05A;border-color:#22A05A}.ststep.done b{text-decoration:line-through;color:var(--soft)}
+.ststep b{display:block;font-size:15px}.ststep span.s{display:block;font-size:13px;color:var(--soft)}
+.ststep .go{margin-left:auto;color:var(--pri,#3E95E0);font-weight:700;font-size:13px;white-space:nowrap}
+.stname{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.stname input{flex:1;min-width:160px;font:600 16px inherit;padding:11px 14px;border-radius:14px;border:2px solid var(--pri,#3E95E0);background:var(--card);color:var(--ink)}
+.stempty{text-align:center;padding:14px 8px 6px;color:var(--soft)}.stempty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.stempty .btn{margin-top:10px}
+.cjars .stempty{grid-column:1/-1}
+.stwgoal{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;padding:10px 12px;background:var(--card2,#F3F7FB);border-radius:14px;font-size:14px}
+.stwgoal>b{min-width:2ch;text-align:center;font-size:18px}.stwgoal .grow{flex:1}
+.wgoalbtn{background:none;border:0;color:var(--pri,#3E95E0);font:600 13px inherit;cursor:pointer;padding:4px 0}
+body.low .ststart{display:none}
+body.stactive #tourChip{display:none!important}`;document.head.appendChild(st)}
+const stS={edit:false,wg:false};
+addEventListener("hashchange",()=>{if(!/^#?(home)?$/.test(location.hash))document.body.classList.remove("stactive")});
+const stIsApp=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+function stSteps(){const X=S.x;return [
+ {k:"name",t:"Tell us your name",s:"So the planner greets you",done:!!S.name&&!/^(Friend|Alex)$/.test(S.name),a:'data-act="stname"'},
+ {k:"areas",t:"Pick the areas you want",s:"Money, habits, learning…",done:!!(X.frAreas&&X.frAreas.length),a:'data-act="welcome"'},
+ {k:"task",t:"Add your first task",s:"One small thing for today",done:(S.tasks||[]).length>0,a:'data-act="qadd"'},
+ {k:"water",t:"Log a glass of water",s:"An easy first win",done:S.water>0,a:'data-act="cw:1"'},
+ {k:"habit",t:"Add a habit to track",s:"Walk, read, stretch…",done:(S.habits||[]).length>0,a:'data-ce="habits:-1"'},
+ {k:"set",t:"Make it yours in Settings",s:"Water goal, colours, text size",done:!!X.stSet,a:'data-act="stset"'},
+ {k:"home",t:"Add it to your Home Screen",s:"Opens like an app, with reminders",done:stIsApp()||!!X.stHome,a:'data-act="sthome"'}]}
+function stCard(){const X=S.x;if(X.stHide)return "";const L=stSteps(),n=L.filter(x=>x.done).length;if(n===L.length){X.stHide=1;return ""}
+ return `<section class="ststart"><div class="sth"><div class="grow"><h2>Start here</h2><p>A few small steps to make this planner yours. Tick them off in any order.</p></div><button class="btn ghost" data-act="sthide">Hide</button></div>
+ <div class="stbar"><i style="width:${Math.round(n/L.length*100)}%"></i></div><div class="stn">${n} of ${L.length} done</div>
+ ${stS.edit?`<form class="stname" data-stform="1"><input id="stNameIn" maxlength="24" placeholder="Your first name" autocomplete="given-name" value="${esc(/^(Friend|Alex)$/.test(S.name||"")?"":S.name||"")}"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="stname">Cancel</button></form>`:""}
+ <div class="ststeps">${L.map(x=>`<button type="button" class="ststep ${x.done?"done":""}" ${x.a}><span class="stck">${x.done?I("check",14,3):""}</span><span><b>${x.t}</b><span class="s">${x.s}</span></span>${x.done?"":`<span class="go">Go ›</span>`}</button>`).join("")}</div></section>`}
+{const _vh=viewHome;viewHome=function(){let h=_vh();const card=stCard();
+ document.body.classList.toggle("stactive",!!card);
+ if(card){h=h.replace(/<div class="ctfresh hide-low">[\s\S]*?data-act="frskip"[\s\S]*?<\/button><\/div>/,"");h=h.replace('<div class="lowmsg">',card+'<div class="lowmsg">')}
+ /* empty Today's list */
+ if(!(S.tasks||[]).length)h=h.replace(/<div class="kk">Top three<\/div><p class="say">[^<]*<\/p>/,`<div class="stempty"><b>Nothing on your list yet</b>What's one small thing you'd like to get done today?</div>`);
+ /* empty habits */
+ if(!(S.habits||[]).length)h=h.replace(/(<h2>Habits<\/h2>[\s\S]*?<div class="chab">)<div class="hr hd2">[\s\S]*?<\/div>(<\/div><\/div>)/,`$1<div class="stempty"><b>No habits yet</b>Pick one small thing to repeat this week.<br><button class="btn" data-ce="habits:-1">${I("plus",15)} Add a habit</button></div>$2`);
+ /* empty savings jars */
+ if(!(S.jars||[]).some(j=>j.have<j.goal))h=h.replace(/(<h2>Savings jars<\/h2>[\s\S]*?<div class="cjars">)(<\/div>)/,`$1<div class="stempty"><b>No jars yet</b>Save up for a trip, gifts or a rainy day.<br><a class="btn" href="#money-jars">Start a jar</a></div>$2`);
+ /* water: goal on the card, real litres (1 glass = 250 ml / 8 oz) */
+ const g=S.waterGoal||8;h=h.replace(/<span class="more">[\d.]+ L of 2 L<\/span>/,`<span class="more">${+(S.water*.25).toFixed(2)} L of ${+(g*.25).toFixed(2)} L · <button class="wgoalbtn" data-act="stwg">Change goal</button></span>`);
+ if(stS.wg)h=h.replace(/<div class="wrow">[\s\S]*?<\/div>/,`<div class="stwgoal"><span class="grow"><b>Daily goal</b></span><button class="rb" data-act="stwgd:-1" aria-label="Fewer glasses">−</button><b>${g}</b><button class="rb" data-act="stwgd:1" aria-label="More glasses">+</button><span>glasses</span><button class="btn" data-act="stwg">Done</button></div>`);
+ return h}}
+Object.assign(HACT,{
+ sthide:()=>{S.x.stHide=1;toast("Start here is hidden.")},
+ stname:()=>{stS.edit=!stS.edit;if(stS.edit)setTimeout(()=>{const i=document.getElementById("stNameIn");i&&i.focus()},40)},
+ stset:()=>{S.x.stSet=1;save();location.hash="settings";return false},
+ sthome:()=>{S.x.stHome=1;save();try{kInstall()}catch(e){location.hash="settings"}return false},
+ stwg:()=>{stS.wg=!stS.wg},
+ stwgd:([d])=>{S.waterGoal=Math.max(1,Math.min(20,(S.waterGoal||8)+ +d))},
+ ststart:()=>{delete S.x.stHide;location.hash="home"}});
+document.addEventListener("submit",e=>{if(!e.target.dataset||!e.target.dataset.stform)return;e.preventDefault();e.stopImmediatePropagation();const v=document.getElementById("stNameIn").value.trim();if(v){S.name=v;stS.edit=false;save();render();toast("Nice to meet you, "+v+"!")}},true);
+
 const KPRODUCT="adhd-planner",KBUCKET="planner-files";
 const KCFG=window.KOFVI_CONFIG||{};
 const KCLOUD=!!(KCFG.supabaseUrl&&KCFG.supabaseKey&&window.supabase)&&!/[?&]demo\b/.test(location.search);
