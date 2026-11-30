@@ -5794,6 +5794,7 @@ setTimeout(()=>{try{if(!window.__KC&&!S.x.welcomed&&!S.x.frDone&&(location.hash|
 .ststart .sth .grow{flex:1;min-width:200px}
 .ststart .stbar{height:8px;border-radius:99px;background:var(--card2,#EEF3F8);margin:14px 0 6px;overflow:hidden}.ststart .stbar i{display:block;height:100%;background:var(--pri,#3E95E0);border-radius:99px;transition:width .4s}
 .ststart .stn{font-size:13px;color:var(--soft);font-weight:600}
+.ststart.min{padding:0;border-width:2px}.stmin{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:12px 18px;border-radius:22px}.stmin b{font-size:16px;white-space:nowrap}.stmin .stbar{flex:1;margin:0!important;min-width:60px}.stmin .stn{white-space:nowrap}.stmin .go{color:var(--pri,#3E95E0);font-weight:700;font-size:14px;white-space:nowrap}.stmin:focus-visible{outline:3px solid var(--pri,#3E95E0);outline-offset:2px}
 .ststeps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:12px}
 .ststep{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card2,#F3F7FB);border:0;border-radius:16px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;min-height:56px;text-decoration:none}
 .ststep:hover{filter:brightness(.97)}
@@ -5821,7 +5822,8 @@ function stSteps(){const X=S.x;return [
  {k:"water",t:"Log a glass of water",s:"An easy first win",done:S.water>0,a:'data-act="cw:1"'},
  {k:"habit",t:"Add a habit to track",s:"Walk, read, stretch…",done:(S.habits||[]).length>0,a:'data-ce="habits:-1"'},
  {k:"home",t:"Add it to your Home Screen",s:"Opens like an app, with reminders",done:stIsApp()||!!X.stHome,a:'data-act="sthome"'}]}
-function stCard(){const X=S.x;if(X.stHide)return "";const L=stSteps(),n=L.filter(x=>x.done).length;if(n===L.length){X.stHide=1;return ""}
+function stCard(){const X=S.x;const L=stSteps(),n=L.filter(x=>x.done).length;if(X.stHide){if(n<L.length&&!X.stHideOk){delete X.stHide;X.stMin=1}else return ""}if(n===L.length){X.stHide=1;X.stHideOk=1;return ""}
+ if(X.stMin)return `<section class="ststart min"><button type="button" class="stmin" data-act="sthide"><b>Start here</b><span class="stbar"><i style="width:${Math.round(n/L.length*100)}%"></i></span><span class="stn">${n} of ${L.length} done</span><span class="go">Show ›</span></button></section>`;
  return `<section class="ststart"><div class="sth"><div class="grow"><h2>Start here</h2><p>A few small steps to make this planner yours. Tick them off in any order.</p></div><button class="btn ghost" data-act="sthide">Hide</button></div>
  <div class="stbar"><i style="width:${Math.round(n/L.length*100)}%"></i></div><div class="stn">${n} of ${L.length} done</div>
  ${stS.edit?`<form class="stname" data-stform="1"><input id="stNameIn" maxlength="24" placeholder="Your first name" autocomplete="given-name" value="${esc(/^(Friend|Alex)$/.test(S.name||"")?"":S.name||"")}"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="stname">Cancel</button></form>`:""}
@@ -5840,7 +5842,7 @@ function stCard(){const X=S.x;if(X.stHide)return "";const L=stSteps(),n=L.filter
  if(stS.wg)h=h.replace(/<div class="wrow">[\s\S]*?<\/div>/,`<div class="stwgoal"><span class="grow"><b>Daily goal</b></span><button class="rb" data-act="stwgd:-1" aria-label="Fewer glasses">−</button><b>${g}</b><button class="rb" data-act="stwgd:1" aria-label="More glasses">+</button><span>glasses</span><button class="btn" data-act="stwg">Done</button></div>`);
  return h}}
 Object.assign(HACT,{
- sthide:()=>{S.x.stHide=1;toast("Start here is hidden.")},
+ sthide:()=>{S.x.stMin=S.x.stMin?0:1;save()},
  stname:()=>{stS.edit=!stS.edit;if(stS.edit)setTimeout(()=>{const i=document.getElementById("stNameIn");i&&i.focus()},40)},
  stset:()=>{S.x.stSet=1;save();location.hash="settings";return false},
  sthome:()=>{try{kInstall()}catch(e){location.hash="settings"}return false},
