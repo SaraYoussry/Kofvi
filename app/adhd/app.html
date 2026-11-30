@@ -2941,6 +2941,11 @@ body:has(#frWrap:not([hidden]) .frbox) #tourChip{display:none!important}
 .kform{display:flex;flex-direction:column;gap:12px}.kform .field small{font-weight:500;color:var(--soft)}
 .kform input{width:100%}
 .kerr{color:#C8333B!important;font-weight:600;margin:0!important}.kok{background:#E6F7EF;color:#0F4D33!important;padding:12px 14px;border-radius:14px;margin:0!important}
+#kMsg{display:flex;flex-direction:column;gap:10px}
+.kcode{display:flex;gap:8px}
+.kcode input{flex:1;min-width:0;font-size:20px;letter-spacing:.18em;text-align:center}
+.kcode .btn{flex:none}
+.kcode input::placeholder{font-size:15px;letter-spacing:0}
 .kfoot{font-size:13px;margin:16px 0 0!important}.kfoot a{color:var(--pri)}
 .ksteps{margin:0 0 16px;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.45}
 .kacct{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--soft);text-decoration:none;padding:8px 14px}
@@ -5826,7 +5831,12 @@ async function kDoLogin(){const email=document.getElementById("kEmail").value.tr
  try{if(code){const {data:prod,error}=await KSB.rpc("code_product",{p_code:code});if(error)return fail("We couldn't check the code. Check your connection and try again.");if(!prod)return fail("That access code isn't right. Copy it exactly as it appears in your Etsy download.");if(prod!==KPRODUCT)return fail("This code is for a different Kofvi planner. Open that planner from kofvi.com/planner.");try{localStorage.setItem("kofvi-pending-code",code)}catch(e){}}
   const {error}=await KSB.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:!!code,data:code?{access_code:code}:undefined}});
   if(error){if(/signups not allowed|not found|otp_disabled/i.test(error.message))return fail("We don't have an account for this email yet. If you're new, add the access code from your Etsy download.");if(/rate|seconds/i.test(error.message))return fail("Please wait a minute before asking for another link.");return fail(error.message)}
-  out.innerHTML=`<p class="kok">Check your inbox. We sent a sign-in link to <b>${esc(email)}</b>. Open it on this device.</p>`;btn.textContent="Link sent"}catch(e){fail("Something went wrong. Check your connection and try again.")}}
+  KEMAIL=email;out.innerHTML=`<p class="kok">Check your inbox. We emailed <b>${esc(email)}</b> a sign-in link and a code.</p><p class="kok"><b>On a phone, iPad or the Home Screen app?</b> Type the code from the email here instead of tapping the link.</p><div class="kcode"><input id="kOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code from the email" aria-label="Code from the email"><button type="button" class="btn" data-kact="otp" id="kOtpBtn">Sign in</button></div><div id="kOtpMsg"></div>`;btn.textContent="Link sent";setTimeout(()=>{const i=document.getElementById("kOtp");i&&i.focus()},50)}catch(e){fail("Something went wrong. Check your connection and try again.")}}
+let KEMAIL="";
+async function kDoOtp(){const i=document.getElementById("kOtp"),b=document.getElementById("kOtpBtn"),m=document.getElementById("kOtpMsg");const token=(i&&i.value||"").replace(/\D/g,"");if(!token||!KEMAIL)return;b.disabled=true;b.textContent="Checking…";
+ const {error}=await KSB.auth.verifyOtp({email:KEMAIL,token,type:"email"});
+ if(error){b.disabled=false;b.textContent="Sign in";m.innerHTML=`<p class="kerr">${/expired|invalid/i.test(error.message)?"That code didn't work. Use the code from the newest email (each code works once, for one hour).":esc(error.message)}</p>`;return}
+ b.textContent="Signed in"}
 async function kHas(){try{const pc=localStorage.getItem("kofvi-pending-code");if(pc){await KSB.rpc("redeem_access_code",{p_code:pc});localStorage.removeItem("kofvi-pending-code")}}catch(e){}
  const {data,error}=await KSB.from("user_products").select("product").eq("user_id",KUSER.id).eq("product",KPRODUCT).maybeSingle();if(error)return null;return !!data}
 async function kDoUnlock(){const code=document.getElementById("kUCode").value.trim(),btn=document.getElementById("kUBtn");if(!code)return;btn.disabled=true;btn.textContent="Checking…";
@@ -5837,14 +5847,15 @@ async function kOpen(){const ok=await kHas();if(ok===null){if(S._uid===KUSER.id)
  kUngate();kSet("synced");kFlush();render();try{cleanUndoReset()}catch(e){}setTimeout(()=>{try{if(!S.x.welcomed&&!S.x.frDone&&!document.querySelector("#frWrap:not([hidden]) .frbox"))wlOpen()}catch(e){}},400)}
 async function kBoot(){KSB=window.supabase.createClient(KCFG.supabaseUrl,KCFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}});
  let ses=null;try{ses=(await KSB.auth.getSession()).data.session}catch(e){}
- if(!ses){if(!navigator.onLine&&S._uid){KUSER={id:S._uid,email:""};KGRANT=true;kUngate();kSet("offline");return}kLogin(/error_description=([^&]+)/.test(location.href)?decodeURIComponent(RegExp.$1.replace(/\+/g," ")):"")}else{KUSER=ses.user;await kOpen()}
+ if(!ses){if(!navigator.onLine&&S._uid){KUSER={id:S._uid,email:""};KGRANT=true;kUngate();kSet("offline");return}kLogin(/error_description=([^&]+)/.test(location.href)?decodeURIComponent(RegExp.$1.replace(/\+/g," ")):/[?&]code=/.test(location.search)?"That sign-in link opened in a different browser or app than the one you asked from, so it couldn't sign you in here. Ask for a new email below and type the code from it on this screen.":"")}else{KUSER=ses.user;await kOpen()}
  KSB.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_IN"&&s&&(!KUSER||KUSER.id!==s.user.id)){KUSER=s.user;kOpen()}if(ev==="SIGNED_OUT"){KUSER=null;KGRANT=false;kLogin()}});
  addEventListener("focus",()=>{if(KUSER&&KGRANT&&!KPT&&!document.querySelector(".sheet-bg,#frWrap:not([hidden]) .frbox,.bkov"))kPull().then(()=>render())});
  addEventListener("online",()=>{if(KUSER){window.__kofviPush();kFlush()}})}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="kOtp"){e.preventDefault();kDoOtp()}},true);
 document.addEventListener("submit",e=>{if(e.target.id==="kLoginF"){e.preventDefault();kDoLogin()}else if(e.target.id==="kUnlockF"){e.preventDefault();kDoUnlock()}},true);
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-kact]");if(!t)return;const a=t.dataset.kact;
  if(a==="signout"&&KSB){if(confirm("Sign out on this device? Your planner stays safe in your account.")){KSB.auth.signOut();try{localStorage.removeItem(KEY)}catch(e){}}}
- else if(a==="install")kInstall();else if(a==="notify")kNotifyOn()});
+ else if(a==="otp")kDoOtp();else if(a==="install")kInstall();else if(a==="notify")kNotifyOn()});
 
 /* ---- install to Home Screen + offline (service worker) ---- */
 let KBIP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();KBIP=e});
