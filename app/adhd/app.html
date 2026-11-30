@@ -5863,12 +5863,16 @@ window.__kofviPush=function(){if(!KCLOUD||!KSB||!KUSER||KPULL||!KGRANT)return;kS
   const {error}=await KSB.from("planners").upsert({user_id:KUSER.id,product:KPRODUCT,data:S,updated_at:t},{onConflict:"user_id,product"});
   kSet(error?(navigator.onLine?"error":"offline"):"synced");if(error&&navigator.onLine)setTimeout(window.__kofviPush,15000)}catch(e){kSet(navigator.onLine?"error":"offline")}KPT=null},1500)};
 function kReplace(d){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-async function kPull(){if(!KSB||!KUSER||!KGRANT)return;KPULL=true;
+function kDiffKeep(was,now,d){/* keep what the user changed on this device while the account copy was loading */let n=0;const keys=new Set([...Object.keys(was||{}),...Object.keys(now||{})]);
+ keys.forEach(k=>{if(/^_/.test(k))return;const a=JSON.stringify(was[k]),b=JSON.stringify(now[k]);if(a===b)return;
+  if(now[k]&&was[k]&&typeof now[k]==="object"&&typeof was[k]==="object"&&!Array.isArray(now[k])&&d[k]&&typeof d[k]==="object"&&!Array.isArray(d[k])){n+=kDiffKeep(was[k],now[k],d[k])}
+  else{if(now[k]===undefined)delete d[k];else d[k]=JSON.parse(b);n++}});return n}
+async function kPull(){if(!KSB||!KUSER||!KGRANT)return;KPULL=true;const snap=JSON.stringify(S);let keep=0;
  try{const {data,error}=await KSB.from("planners").select("data,updated_at").eq("user_id",KUSER.id).eq("product",KPRODUCT).maybeSingle();
   if(error){kSet(navigator.onLine?"error":"offline");return}
-  if(data&&data.data&&data.data.v){const rt=Date.parse(data.updated_at);if(S._uid!==KUSER.id||!(S._t>rt)){const d=data.data;d._t=rt;d._uid=KUSER.id;kReplace(d)}else{KPULL=false;window.__kofviPush()}}
+  if(data&&data.data&&data.data.v){const rt=Date.parse(data.updated_at);if(S._uid!==KUSER.id||!(S._t>=rt)){const d=data.data;d._t=rt;d._uid=KUSER.id;if(S._uid===KUSER.id)keep=kDiffKeep(JSON.parse(snap),JSON.parse(JSON.stringify(S)),d);kReplace(d)}else{KPULL=false;window.__kofviPush()}}
   else{if(S._uid&&S._uid!==KUSER.id)kBlank();S._uid=KUSER.id;KPULL=false;window.__kofviPush()}
-  kSet("synced")}finally{KPULL=false}}
+  kSet("synced")}finally{KPULL=false;if(keep)window.__kofviPush()}}
 
 /* ---- files (photos, voice notes, certificates): IndexedDB on the device + a private copy in the account ---- */
 const KQ="kofvi-adhd-upq";
