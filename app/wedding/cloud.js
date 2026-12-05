@@ -52,7 +52,7 @@ const kAbs=u=>!u?KBASE+'img/c2.webp':/^img\//.test(u)?KBASE+u:u;
 async function kRsvpData(){const Q=rq(),ev=evList();const inv={};
   for(const g of G){inv[await kHash(g.n)]=ev.filter(e=>invited(g,e)).map(e=>e.id)}
   const bi={};['meal','diet','events','plus','song','note'].forEach(k=>{bi[k]=bq(k)});
-  return {a:S.std.a,b:S.std.b,d:S.std.d,p:(S.std.p||'').split(' · ')[0],img:kAbs(S.rimg.rsvp||S.std.img),q:{meal:!!Q.meal,diet:!!Q.diet,events:!!Q.events,plus:!!Q.plus,song:!!Q.song,note:!!Q.note},bi,custom:(Q.custom||[]).map(c=>({id:c.id,q:c.q,t:c.t,o:c.o||[]})),ev:ev.map(e=>({id:e.id,n:e.n,day:e.day||'',tm:e.tm||''})),inv,look:S.look||'Outline'}}
+  return {a:S.std.a,b:S.std.b,d:S.std.d,p:(S.std.p||'').split(' · ')[0],img:kAbs(S.rimg.rsvp||S.std.img),q:{meal:!!Q.meal,diet:!!Q.diet,events:!!Q.events,plus:!!Q.plus,song:!!Q.song,note:!!Q.note},bi,custom:(Q.custom||[]).map(c=>({id:c.id,q:c.q,t:c.t,o:c.o||[]})),ev:ev.map(e=>({id:e.id,n:e.n,day:e.day||'',tm:e.tm||''})),inv,only:!!S.ronly,look:S.look||'Outline'}}
 async function kRsvpPublish(){if(!KSB||!KUSER||!KGRANT||S.mode!=='own')return;try{const d=await kRsvpData();const j=JSON.stringify(d);if(j===KRSVPJ)return;
   let code=rcode();let {error}=await KSB.from('rsvp_pages').upsert({code,owner:KUSER.id,data:d,updated_at:new Date().toISOString()},{onConflict:'code'});
   if(error&&/row-level|duplicate|policy/i.test(error.message||'')){S.rcode=null;code=rcode();({error}=await KSB.from('rsvp_pages').upsert({code,owner:KUSER.id,data:d,updated_at:new Date().toISOString()},{onConflict:'code'}))}
@@ -63,7 +63,7 @@ async function kRsvpPull(){if(!KSB||!KUSER||!KGRANT)return;try{const done=new Se
   const hs={};for(const g of G)hs[await kHash(g.n)]=g;
   const names=[];fresh.forEach(r=>{try{kApplyReply(r.reply||{},hs,r.id,Date.parse(r.created_at));names.push((r.reply&&r.reply.name)||'A guest')}catch(e){}(S.rin=S.rin||[]).push(r.id)});
   save();render();toast(names.length===1?names[0].split(' ')[0]+' just RSVPed':names.length+' new RSVPs in your guest list')}catch(e){}}
-function kApplyReply(r,hs,rid,at){const a=r.a==='Declined'?'Declined':'Attending';let g=hs[r.h]||G.find(x=>kNorm(x.n)===kNorm(r.name));
+function kApplyReply(r,hs,rid,at){const a=r.a==='Declined'?'Declined':'Attending';let g=hs[r.h]||G.find(x=>kNorm(x.n)===kNorm(r.name));if(!g&&S.ronly)return;
   if(!g){const id='r'+rid;g={id,n:String(r.name||'Guest').slice(0,80),email:'',side:'Both',rs:a,meal:'',diet:'',ph:''};S.added=S.added||[];S.added.push(g);G.push(g);hs[r.h]=g}
   const v={rs:a};if(a==='Attending'){if(r.meal)v.meal=String(r.meal).slice(0,60);if(r.diet!=null)v.diet=String(r.diet).slice(0,60)}
   Object.assign(g,v);S.ge=S.ge||{};S.ge[g.id]=Object.assign(S.ge[g.id]||{},v);S.rs[g.id]=a;if(a!=='Attending')delete S.seat[g.id];

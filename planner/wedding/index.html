@@ -927,6 +927,7 @@ const rsvpPage=()=>{const W=G.filter(g=>g.rs==='Waiting').length,ev=evList();con
    ${W?`<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="ghost" data-gf2="Waiting">See the ${W} waiting</button><button class="ghost" data-rremind>Copy a reminder message</button></div>`:''}</div>
    <div class="card"><span class="eyebrow">Your RSVP link</span><div class="rlink"><b>${esc(rsvpLink())}</b><button class="btn" data-rcopy>Copy link</button></div><p class="meta" style="margin:10px 0 0">Every couple gets their own link with a private code at the end, so no two weddings ever share one. In this preview the link isn't live yet: try the guest form on the right instead.<br>Put it on your save the date, wedding website or a text to guests. ${W} guest${W===1?' is':'s are'} still waiting to answer.</p>
    <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="ghost" data-go="guests">See who answered</button><button class="ghost" data-addstd>${S.std.rsvp?'On your save the date ✓':'Add it to the save the date'}</button></div></div>
+   <div class="card"><span class="eyebrow">Who can reply</span><div class="tabs2" style="display:inline-flex;margin:10px 0 8px;flex-wrap:wrap"><button data-ronly="0" aria-pressed="${!S.ronly}">Anyone with the link</button><button data-ronly="1" aria-pressed="${!!S.ronly}">Only guests on my list</button></div><p class="meta" style="margin:0">${S.ronly?"Only names on your guest list can send an RSVP. Anyone else is asked to check the spelling or contact you.":"Anyone with your link can reply. A name that isn't on your list yet is added to your guest list for you."}</p></div>
    <div class="card"><span class="eyebrow">Your questions</span><h3 style="margin:6px 0 4px">Choose what guests answer</h3><p class="meta" style="margin:0 0 10px">Name and yes or no are always asked. Tick a question to ask it, tap its text to reword it, and edit its choices. The preview updates as you go.</p>
    <div class="rqs">${Object.keys(RQL).map(k=>{const b=bq(k);return `<div class="rqc ${Q[k]?'':'off'}"><div class="rq"><input type="checkbox" class="tick" data-rqk="${k}" ${Q[k]?'checked':''} aria-label="Ask this question"><input type="text" value="${esc(b.q)}" data-rqc="${k}" aria-label="Question guests see" ${Q[k]?'':'disabled'}></div>
    <div class="rqt"><span>Answer type</span><span class="qtype">${BQ[k].t}</span>${Q[k]?'':'<span class="meta" style="font-size:12.5px">Not asked. Tick the box to ask it.</span>'}</div>
@@ -1290,12 +1291,14 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('[data-gscon]')){const v=$('#gsl').value.trim();if(!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(v)){toast('Paste a Google Sheets link that starts with https://docs.google.com/spreadsheets/');return}S.gsheet=v;save();render();toast('Sheet connected');return}
   if(t.closest('[data-gsoff]')){S.gsheet='';save();render();return}
   const rfa=t.closest('[data-rfa]');if(rfa){P.rf=Object.assign(P.rf||{},{n:$('#rf_n').value,a:rfa.dataset.rfa,m:$('#rf_m')&&$('#rf_m').value,d:$('#rf_d')&&$('#rf_d').value});keepScroll(render);return}
-  if(t.closest('[data-rfsend]')){const n=$('#rf_n').value.trim();const nm=v=>v.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();const g=G.find(x=>nm(x.n)===nm(n));if(!g){toast("We couldn't find that name. Check the spelling, or ask the couple.");$('#rf_n').focus();return}
+  if(t.closest('[data-rfsend]')){const n=$('#rf_n').value.trim();const nm=v=>v.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();let g=G.find(x=>nm(x.n)===nm(n));if(!g&&(S.ronly||n.split(' ').filter(Boolean).length<2)){toast(S.ronly?"We couldn't find that name on the guest list. Check the spelling, or ask the couple.":'Please type a first and last name.');$('#rf_n').focus();return}
+    if(!g){g={id:'r'+Date.now(),n:n.slice(0,80),email:'',side:'Both',rs:'Waiting',meal:'',diet:'',ph:''};S.added=S.added||[];S.added.push(g);G.push(g)}
     const a=(P.rf||{}).a||'Attending';const v={n:g.n,email:g.email||'',side:g.side,rs:a,meal:a==='Declined'||!$('#rf_m')?g.meal:$('#rf_m').value,diet:a==='Declined'||!$('#rf_d')?g.diet:$('#rf_d').value};
     {const v2=id=>$(id)?$(id).value.trim():'';const an={at:Date.now(),plus:v2('#rf_p'),song:v2('#rf_s'),note:v2('#rf_note')};document.querySelectorAll('[data-rfc]').forEach(c=>{if(c.type==='radio'&&!c.checked)return;if(c.value.trim())an[c.dataset.rfc]=c.value.trim()});S.rans=S.rans||{};S.rans[g.id]=an}Object.assign(g,v);S.ge[g.id]=v;S.rs[g.id]=a;if(a!=='Attending')delete S.seat[g.id];
     {S.gevr=S.gevr||{};const r={};if(a==='Declined')evList().forEach(e=>r[e.id]='no');else document.querySelectorAll('[data-rfe]').forEach(c=>r[c.dataset.rfe]=c.checked?'yes':'no');S.gevr[g.id]=r}
     P.rf={};save();render();toast(g.n.split(' ')[0]+"'s RSVP is in your guest list");return}
   if(t.closest('[data-addstd]')){S.std.rsvp=true;save();go('savethedate');setTimeout(()=>toast('RSVP link added to your save the date'),60);return}
+  const ro=t.closest('[data-ronly]');if(ro){S.ronly=ro.dataset.ronly==='1';save();keepScroll(render);return}
   const rv=t.closest('[data-rview]');if(rv){P.rview=rv.dataset.rview;keepScroll(render);return}
   if(t.closest('[data-gimp]')){openImport();return}
   const rqt=t.closest('[data-rqt]');if(rqt){const [id,k]=rqt.dataset.rqt.split(':');const c=rq().custom.find(x=>x.id===id);c.t=k;if(k==='choice'&&!(c.o&&c.o.length))c.o=['Option 1','Option 2'];save();keepScroll(render);return}
@@ -1501,7 +1504,7 @@ const kAbs=u=>!u?KBASE+'img/c2.webp':/^img\//.test(u)?KBASE+u:u;
 async function kRsvpData(){const Q=rq(),ev=evList();const inv={};
   for(const g of G){inv[await kHash(g.n)]=ev.filter(e=>invited(g,e)).map(e=>e.id)}
   const bi={};['meal','diet','events','plus','song','note'].forEach(k=>{bi[k]=bq(k)});
-  return {a:S.std.a,b:S.std.b,d:S.std.d,p:(S.std.p||'').split(' · ')[0],img:kAbs(S.rimg.rsvp||S.std.img),q:{meal:!!Q.meal,diet:!!Q.diet,events:!!Q.events,plus:!!Q.plus,song:!!Q.song,note:!!Q.note},bi,custom:(Q.custom||[]).map(c=>({id:c.id,q:c.q,t:c.t,o:c.o||[]})),ev:ev.map(e=>({id:e.id,n:e.n,day:e.day||'',tm:e.tm||''})),inv,look:S.look||'Outline'}}
+  return {a:S.std.a,b:S.std.b,d:S.std.d,p:(S.std.p||'').split(' · ')[0],img:kAbs(S.rimg.rsvp||S.std.img),q:{meal:!!Q.meal,diet:!!Q.diet,events:!!Q.events,plus:!!Q.plus,song:!!Q.song,note:!!Q.note},bi,custom:(Q.custom||[]).map(c=>({id:c.id,q:c.q,t:c.t,o:c.o||[]})),ev:ev.map(e=>({id:e.id,n:e.n,day:e.day||'',tm:e.tm||''})),inv,only:!!S.ronly,look:S.look||'Outline'}}
 async function kRsvpPublish(){if(!KSB||!KUSER||!KGRANT||S.mode!=='own')return;try{const d=await kRsvpData();const j=JSON.stringify(d);if(j===KRSVPJ)return;
   let code=rcode();let {error}=await KSB.from('rsvp_pages').upsert({code,owner:KUSER.id,data:d,updated_at:new Date().toISOString()},{onConflict:'code'});
   if(error&&/row-level|duplicate|policy/i.test(error.message||'')){S.rcode=null;code=rcode();({error}=await KSB.from('rsvp_pages').upsert({code,owner:KUSER.id,data:d,updated_at:new Date().toISOString()},{onConflict:'code'}))}
@@ -1512,7 +1515,7 @@ async function kRsvpPull(){if(!KSB||!KUSER||!KGRANT)return;try{const done=new Se
   const hs={};for(const g of G)hs[await kHash(g.n)]=g;
   const names=[];fresh.forEach(r=>{try{kApplyReply(r.reply||{},hs,r.id,Date.parse(r.created_at));names.push((r.reply&&r.reply.name)||'A guest')}catch(e){}(S.rin=S.rin||[]).push(r.id)});
   save();render();toast(names.length===1?names[0].split(' ')[0]+' just RSVPed':names.length+' new RSVPs in your guest list')}catch(e){}}
-function kApplyReply(r,hs,rid,at){const a=r.a==='Declined'?'Declined':'Attending';let g=hs[r.h]||G.find(x=>kNorm(x.n)===kNorm(r.name));
+function kApplyReply(r,hs,rid,at){const a=r.a==='Declined'?'Declined':'Attending';let g=hs[r.h]||G.find(x=>kNorm(x.n)===kNorm(r.name));if(!g&&S.ronly)return;
   if(!g){const id='r'+rid;g={id,n:String(r.name||'Guest').slice(0,80),email:'',side:'Both',rs:a,meal:'',diet:'',ph:''};S.added=S.added||[];S.added.push(g);G.push(g);hs[r.h]=g}
   const v={rs:a};if(a==='Attending'){if(r.meal)v.meal=String(r.meal).slice(0,60);if(r.diet!=null)v.diet=String(r.diet).slice(0,60)}
   Object.assign(g,v);S.ge=S.ge||{};S.ge[g.id]=Object.assign(S.ge[g.id]||{},v);S.rs[g.id]=a;if(a!=='Attending')delete S.seat[g.id];
