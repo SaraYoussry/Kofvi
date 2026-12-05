@@ -36,3 +36,9 @@ insert into public.access_codes (code, product, note) values ('KOFVI-NEW-CODE', 
 -- retire an old code (existing accounts keep working)
 update public.access_codes set active = false where code = 'KOFVI-SOCIAL-2027';
 ```
+
+## The Wedding Edit (kofvi.com/planner/wedding/)
+
+- **Source:** `app/wedding/app.html` (the planner), `app/wedding/cloud.js` (account layer), `app/wedding/rsvp.html` (guest RSVP page). Run `python3 app/wedding/build_wedding.py` to rebuild `planner/wedding/`, `rsvp/index.html` and `404.html`.
+- **Product id:** `wedding-planner`. Demo with no sign-in: `/planner/wedding/?demo`.
+- **RSVP links:** `kofvi.com/rsvp/<names>-<code>` (404.html sends them to `/rsvp/`). Guests read the page and send replies through `rsvp_page()` and `rsvp_send()`; replies land in the couple's guest list. Database: `supabase/migrations/20261205190000_wedding_rsvp.sql`.
