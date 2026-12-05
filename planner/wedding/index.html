@@ -600,7 +600,7 @@ input.tsw,html.ol input.tsw{border:0!important;outline-offset:2px;box-shadow:non
 .tinis{display:inline-flex;flex:none}.tini{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#F1EFEA;border:1.5px solid #fff;font:600 12px/1 inherit;color:var(--ink);font-family:"Instrument Serif",serif;font-size:15px}.tini+.tini{margin-left:-7px}html.ol .tini{border-color:var(--ink);background:#fff;border-width:1px}
 .menuBtn{align-items:center;justify-content:center}.ib.menuBtn svg{display:block}
 @media (max-width:900px){.hxmain>img[src$="c3.webp"]{object-position:74% 40%}}
-@media (max-width:640px){.hxbot .chg{font-size:0;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;flex:none}.hxbot .chg svg{width:18px;height:18px;margin:0}}
+@media (max-width:640px){.hxbot .chg{font-size:0;line-height:0;gap:0;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none}.hxbot .chg svg{width:18px;height:18px;margin:0;display:block}}
 .browser.fit .pscreen{grid-template-columns:1.1fr 1fr!important;height:640px;max-height:none}.browser.fit .rhead{min-height:0!important;height:640px!important}.browser.fit .bbar span{font-size:18px}
 .kab{margin-left:auto;display:inline-flex;align-items:center;gap:6px}.kab .chip{padding:1px 8px;font-size:11.5px}
 .kachips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.kachip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 3px;font-size:13px;background:#fff}.kachip .av,.kapair .av{width:26px;height:26px;font-size:10px;flex:none}.kachip button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:12px;padding:2px 4px}
@@ -1540,7 +1540,7 @@ function kCodeScreen(email,note){KEMAIL=email;kGate(`<div class="ksteps"><span c
   <p>We sent a sign-in code to <b>${esc(email)}</b>. Open that email, then type the code here.</p>
   <div class="kform"><label>Code from the email<input id="kOtp" class="kbig" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••"></label>
   <button class="btn" type="button" data-kact="otp" id="kOtpBtn">Open my planner</button><div id="kOtpMsg">${note?`<p class="kok">${esc(note)}</p>`:''}</div></div>
-  <ul class="khelp"><li>No email after a minute? Check <b>Spam</b> or <b>Promotions</b>.</li><li>Using a computer? You can also click the button in the email.</li><li>Each code works once, for one hour. Use the newest email.</li></ul>
+  <ul class="khelp"><li>No email after a minute? Check <b>Spam</b> or <b>Promotions</b>.</li><li>The code works on any phone, tablet or computer. Just type it here.</li><li>Each code works once, for one hour. Use the newest email.</li></ul>
   <p class="kfoot"><button type="button" data-kact="resend">Send a new code</button> · <button type="button" data-kact="restart">Use a different email</button></p>`)}
 function kPend(){try{const p=JSON.parse(localStorage.getItem('kofvi-wed-pending')||'null');if(p&&Date.now()-p.t<3600e3)return p}catch(e){}return null}
 function kSetPend(email,code){try{if(email)localStorage.setItem('kofvi-wed-pending',JSON.stringify({email,code:code||'',t:Date.now()}));else localStorage.removeItem('kofvi-wed-pending');if(email)localStorage.setItem('kofvi-wed-email',email)}catch(e){}}

@@ -85,7 +85,7 @@ function kCodeScreen(email,note){KEMAIL=email;kGate(`<div class="ksteps"><span c
   <p>We sent a sign-in code to <b>${esc(email)}</b>. Open that email, then type the code here.</p>
   <div class="kform"><label>Code from the email<input id="kOtp" class="kbig" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••"></label>
   <button class="btn" type="button" data-kact="otp" id="kOtpBtn">Open my planner</button><div id="kOtpMsg">${note?`<p class="kok">${esc(note)}</p>`:''}</div></div>
-  <ul class="khelp"><li>No email after a minute? Check <b>Spam</b> or <b>Promotions</b>.</li><li>Using a computer? You can also click the button in the email.</li><li>Each code works once, for one hour. Use the newest email.</li></ul>
+  <ul class="khelp"><li>No email after a minute? Check <b>Spam</b> or <b>Promotions</b>.</li><li>The code works on any phone, tablet or computer. Just type it here.</li><li>Each code works once, for one hour. Use the newest email.</li></ul>
   <p class="kfoot"><button type="button" data-kact="resend">Send a new code</button> · <button type="button" data-kact="restart">Use a different email</button></p>`)}
 function kPend(){try{const p=JSON.parse(localStorage.getItem('kofvi-wed-pending')||'null');if(p&&Date.now()-p.t<3600e3)return p}catch(e){}return null}
 function kSetPend(email,code){try{if(email)localStorage.setItem('kofvi-wed-pending',JSON.stringify({email,code:code||'',t:Date.now()}));else localStorage.removeItem('kofvi-wed-pending');if(email)localStorage.setItem('kofvi-wed-email',email)}catch(e){}}
