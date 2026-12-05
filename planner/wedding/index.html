@@ -576,6 +576,9 @@ html.ol .edb:hover,html.ol .ghost:hover{background:var(--ink)!important;color:#f
 .rchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rchips label{cursor:pointer}.rchips input{position:absolute;opacity:0;pointer-events:none}.rchips span{display:inline-block;padding:9px 14px;border:1px solid var(--ink);border-radius:999px;font-size:14px;font-weight:600}.rchips input:checked+span{background:var(--ink);color:#fff}.rchips input:focus-visible+span{outline:2px solid var(--ol);outline-offset:2px}
 /* unified text fields */
 input[type=text],input[type=number],input[type=search],input[type=date],input[type=time],input[type=email],input[type=tel],input[type=url],select,textarea{font-family:inherit!important;font-size:16px;font-weight:500;color:var(--ink);line-height:1.4;border-radius:12px;box-sizing:border-box}
+input[type=date],input[type=time],input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
 textarea{display:block;width:100%;border:1px solid var(--line);background:#fff;padding:11px 14px;resize:vertical;min-height:96px}
 html.ol textarea,html.ol input[type=time],html.ol input[type=email],html.ol input[type=tel]{border:1px solid var(--ink)!important;background:#fff}
 input[type=time],input[type=email],input[type=tel]{border:1px solid var(--line);background:#fff;padding:9px 14px;min-height:44px;width:100%}
