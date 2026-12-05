@@ -74,7 +74,7 @@ function kApplyReply(r,hs,rid,at){const a=r.a==='Declined'?'Declined':'Attending
 function kGate(html){let g=document.getElementById('kGate');if(!g){g=document.createElement('div');g.id='kGate';document.body.appendChild(g)}g.hidden=false;
   g.innerHTML=`<div class="kbox" role="dialog" aria-modal="true" aria-label="Kofvi account"><div class="kbrand"><b>The Wedding <em>Edit</em></b><small>by Kofvi</small></div>${html}</div>`;setTimeout(()=>{const f=g.querySelector('input');f&&f.focus()},50)}
 function kUngate(){const g=document.getElementById('kGate');if(g){g.hidden=true;g.innerHTML=''}}
-function kLogin(msg,mode){const pend=kPend();if(!msg&&pend&&mode!=='start')return kCodeScreen(pend.email);mode=mode==='back'||mode==='start'?(kWasHere()?'back':'new'):(mode||(kWasHere()?'back':'new'));
+function kLogin(msg,mode){const pend=kPend();if(!msg&&pend&&mode!=='start')return kCodeScreen(pend.email);mode=(mode==='new'||mode==='back')?mode:(kWasHere()?'back':'new');
   kGate(`<div class="ksteps"><span class="on">1 Your details</span><span>2 Your code</span></div><h2>Sign in to your planner</h2><p>No password needed. We email you a short code, you type it here, and you're in.</p>
   <div class="kseg" role="group"><button type="button" data-kact="mode" data-m="new" aria-pressed="${mode==='new'}">First time here</button><button type="button" data-kact="mode" data-m="back" aria-pressed="${mode==='back'}">I've signed in before</button></div>
   <form id="kLoginF" class="kform" data-mode="${mode}"><label>Your email<input id="kEmail" type="email" required autocomplete="email" placeholder="you@example.com" value="${esc(kLastEmail())}"></label>
