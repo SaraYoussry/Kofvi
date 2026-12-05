@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RSVP</title>
+<meta name="description" content="Let the couple know if you can join them.">
+<meta property="og:title" content="You're invited. Please RSVP">
+<meta property="og:description" content="Let the couple know if you can join them.">
+<meta property="og:image" content="https://kofvi.com/planner/wedding/img/c2.webp">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/planner/wedding/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/*APPCSS*/
+html,body{background:#fff}
+body{margin:0}
+.rpg{display:grid;grid-template-columns:1fr;min-height:100vh;min-height:100dvh}
+.rpg .rhead{min-height:52vh;border-radius:0;align-items:flex-end}
+.rpg .rhead>div{padding:24px 22px 30px}
+.rpg .rhead .mnames{font-size:46px!important}
+.rpg .rform{padding:26px 20px 60px;max-width:520px;margin:0 auto;width:100%;box-sizing:border-box}
+.rpg .rform h4{font-size:34px}
+@media (min-width:900px){.rpg{grid-template-columns:1.1fr 1fr}.rpg .rhead{position:sticky;top:0;height:100vh;height:100dvh;min-height:0}.rpg .rhead>div{padding:0 48px 56px}.rpg .rhead .mnames{font-size:76px!important}.rpg .rhead small{font-size:16px}.rpg .rform{padding:64px 56px;margin:0}.rpg .rform h4{font-size:42px;text-align:left}}
+.rdone{text-align:center;padding:30px 10px}.rdone h4{margin-bottom:6px}.rdone p{color:var(--mute);line-height:1.55}
+.rerr{color:#B0402B;font-weight:600;font-size:14px;margin:6px 0 0}
+.rmsg{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
+.rmsg h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;color:var(--ink);margin:0 0 8px}
+.rfoot{text-align:center;font-size:12px;color:var(--mute);margin-top:28px}.rfoot a{color:inherit}
+</style>
+<script src="/planner/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head>
+<body class="ol">
+<div id="app"><div class="rmsg"><p>Opening the invitation…</p></div></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kNorm=n=>String(n||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z\s'-]/g,'').replace(/['-]/g,'').replace(/\s+/g,' ').trim();
+const kHash=async n=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kofvi-rsvp:'+kNorm(n)));return [...new Uint8Array(b)].slice(0,6).map(x=>x.toString(16).padStart(2,'0')).join('')};
+document.documentElement.classList.add('ol');
+const raw=decodeURIComponent((location.pathname.replace(/^\/rsvp\/?/,'').replace(/\/$/,''))||location.search.slice(1)||location.hash.slice(1));
+const code=(raw.match(/([a-z0-9]{5})$/i)||[])[1];
+const CFG=window.KOFVI_CONFIG||{};
+const msg=(h,p)=>{$('#app').innerHTML=`<div class="rmsg"><div><h1>${h}</h1><p>${p}</p></div></div>`};
+if(!code||!window.supabase||!CFG.supabaseUrl){msg('Hmm, this link looks incomplete','Copy the whole RSVP link from the couple and try again.');return}
+const sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:false}});
+let D=null,F={a:'Attending'},ME=null;
+const OPT=(L,v)=>L.map(o=>`<option ${o===v?'selected':''} value="${esc(o)}">${esc(o)||'None'}</option>`).join('');
+function form(){const q=D.q,bi=D.bi||{},ev=ME?D.ev.filter(e=>ME.includes(e.id)):D.ev;const dec=F.a==='Declined';
+  return `<div class="rform"><h4>Will you join us?</h4>
+  <label class="f">Your full name<input type="text" id="rf_n" placeholder="As it is on your invitation" value="${esc(F.n||'')}" autocomplete="name"></label>
+  <div class="rtog"><button type="button" data-a="Attending" aria-pressed="${!dec}">Joyfully accepts</button><button type="button" data-a="Declined" aria-pressed="${dec}">Regretfully declines</button></div>
+  ${dec?'':`${q.meal&&bi.meal?`<label class="f">${esc(bi.meal.q)}<select id="rf_m">${OPT(bi.meal.o||[],F.m)}</select></label>`:''}${q.diet&&bi.diet?`<label class="f">${esc(bi.diet.q)}<select id="rf_d">${OPT((bi.diet.o||[]).map(o=>/^none$/i.test(o)?'':o),F.d||'')}</select></label>`:''}
+  ${q.events&&ev.length>1?`<div class="f">${esc((bi.events||{}).q||'Which events?')}<div class="evchk">${ev.map(e=>`<label><input type="checkbox" class="tick" data-e="${esc(e.id)}" ${(F.ev||{})[e.id]==='no'?'':'checked'}><span><b>${esc(e.n)}</b><small>${esc([e.day,e.tm].filter(Boolean).join(' · '))}</small></span></label>`).join('')}</div></div>`:''}
+  ${q.plus?`<label class="f">${esc((bi.plus||{}).q||'Plus-one name')}<input type="text" id="rf_p" placeholder="If you are bringing someone"></label>`:''}${q.song?`<label class="f">${esc((bi.song||{}).q||'A song that will get you dancing')}<input type="text" id="rf_s" placeholder="Song and artist"></label>`:''}
+  ${(D.custom||[]).map(c=>c.t==='choice'||c.t==='yesno'?`<div class="f">${esc(c.q)}<div class="rchips">${(c.t==='yesno'?['Yes','No']:(c.o||[])).map(o=>`<label><input type="radio" name="rfc_${esc(c.id)}" value="${esc(o)}" data-c="${esc(c.id)}"><span>${esc(o)}</span></label>`).join('')}</div></div>`:`<label class="f">${esc(c.q)}<input type="text" data-c="${esc(c.id)}" placeholder="Your answer"></label>`).join('')}`}
+  ${q.note?`<label class="f">${esc((bi.note||{}).q||'A note to the couple')}<textarea id="rf_note" rows="3" placeholder="Optional"></textarea></label>`:''}
+  <div id="rerr"></div><button class="btn" id="rsend" style="width:100%;margin-top:14px">Send RSVP</button>
+  <p class="rfoot">Your answers go only to ${esc(D.a)} &amp; ${esc(D.b)}.</p></div>`}
+function page(inner){return `<div class="rpg"><div class="rhead" style="background-image:url('${esc(D.img)}')"><div><span class="mnames" style="color:#fff">${esc(D.a)} <i>&amp;</i> ${esc(D.b)}</span><small>${esc([D.d,D.p].filter(Boolean).join(' · '))}</small></div></div>${inner}</div>`}
+const keep=()=>{const v=id=>$(id)?$(id).value:undefined;F.n=v('#rf_n')??F.n;F.m=v('#rf_m')??F.m;F.d=v('#rf_d')??F.d;F.ev=Object.assign(F.ev||{},...[...document.querySelectorAll('[data-e]')].map(c=>({[c.dataset.e]:c.checked?'yes':'no'})))};
+const draw=()=>{const y=scrollY;$('#app').innerHTML=page(form());scrollTo(0,y)};
+let lt;document.addEventListener('input',e=>{if(e.target.id!=='rf_n')return;clearTimeout(lt);lt=setTimeout(async()=>{const h=await kHash(e.target.value);const m=(D.inv||{})[h];const was=JSON.stringify(ME);ME=m||null;if(JSON.stringify(ME)!==was){keep();const pos=e.target.selectionStart;draw();const i=$('#rf_n');i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},350)});
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]');if(a){keep();F.a=a.dataset.a;draw();return}
+  if(e.target.closest('#rsend')){keep();const n=(F.n||'').trim();const err=t=>{$('#rerr').innerHTML=`<p class="rerr">${t}</p>`};if(n.split(' ').filter(Boolean).length<2){err('Please type your first and last name.');$('#rf_n').focus();return}
+    const h=await kHash(n);const known=(D.inv||{})[h];if(Object.keys(D.inv||{}).length&&!known&&!F.warned){F.warned=1;err("We couldn't find that name on the guest list. Check the spelling as it is on your invitation, then tap Send again.");return}
+    const r={name:n,h,a:F.a,at:Date.now()};if(F.a==='Attending'){if($('#rf_m'))r.meal=$('#rf_m').value;if($('#rf_d'))r.diet=$('#rf_d').value;r.ev={};(known||D.ev.map(x=>x.id)).forEach(id=>{const c=document.querySelector(`[data-e="${CSS.escape(id)}"]`);r.ev[id]=c?(c.checked?'yes':'no'):'yes'})}
+    const v=id=>$(id)?$(id).value.trim():'';r.plus=v('#rf_p');r.song=v('#rf_s');r.note=v('#rf_note');r.c={};document.querySelectorAll('[data-c]').forEach(c=>{if(c.type==='radio'&&!c.checked)return;if(c.value.trim())r.c[c.dataset.c]=c.value.trim().slice(0,300)});
+    const b=$('#rsend');b.disabled=true;b.textContent='Sending…';
+    const {data,error}=await sb.rpc('rsvp_send',{p_code:code,p_reply:r});
+    if(error||!data){b.disabled=false;b.textContent='Send RSVP';err("We couldn't send that. Check your connection and try again.");return}
+    $('#app').innerHTML=page(`<div class="rform rdone"><h4>${F.a==='Declined'?'Thank you for letting us know':'Thank you, see you there!'}</h4><p>${F.a==='Declined'?`${esc(D.a)} &amp; ${esc(D.b)} will miss you. Your reply is with them.`:`Your RSVP is with ${esc(D.a)} &amp; ${esc(D.b)}. If something changes, just send this form again.`}</p><button class="ghost" id="ragain" style="margin-top:10px">Answer for someone else</button></div>`);scrollTo(0,0)}
+  if(e.target.closest('#ragain')){F={a:'Attending'};ME=null;draw()}});
+(async()=>{try{const {data,error}=await sb.rpc('rsvp_page',{p_code:code.toLowerCase()});if(error||!data){msg("This RSVP link isn't open","Check the link with the couple. It may have changed.");return}
+  D=data;if(D.look&&D.look!=='Outline')document.documentElement.classList.remove('ol');document.title='RSVP · '+D.a+' & '+D.b;draw()}catch(e){msg("We couldn't open the invitation",'Check your connection and refresh the page.')}})();
+})();
+</script>
+</body>
+</html>
