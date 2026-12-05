@@ -587,6 +587,9 @@ input.tsw,html.ol input.tsw{border:0!important;outline-offset:2px;box-shadow:non
 @media (max-width:900px){.hxmain>img[src$="c3.webp"]{object-position:74% 40%}}
 @media (max-width:640px){.hxbot .chg{font-size:0;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;flex:none}.hxbot .chg svg{width:18px;height:18px;margin:0}}
 .browser.fit .pscreen{grid-template-columns:1.1fr 1fr!important;height:640px;max-height:none}.browser.fit .rhead{min-height:0!important;height:640px!important}.browser.fit .bbar span{font-size:18px}
+.kab{margin-left:auto;display:inline-flex;align-items:center;gap:6px}.kab .chip{padding:1px 8px;font-size:11.5px}
+.kachips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.kachip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 3px;font-size:13px;background:#fff}.kachip .av,.kapair .av{width:26px;height:26px;font-size:10px;flex:none}.kachip button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:12px;padding:2px 4px}
+.kapairs{display:grid;gap:8px}.kapair{display:grid;grid-template-columns:auto 1fr auto auto 1fr auto auto;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-size:13px}.kapair b{font-weight:600}.kapair.bad{border-color:var(--redt);background:var(--redb)}.kax{color:var(--redt);font-size:12px}
 </style>
 </head>
 <body>
@@ -641,7 +644,11 @@ const phs=PH.map((n,i)=>mk(n,Object.assign({ph:'img/g'+i+'.webp'},/Hayes/.test(n
 for(let i=0,a=0,b=0;i<84;i++){G.push(i%3===0&&a<phs.length?phs[a++]:(b<others.length?others[b++]:phs[a++]))}
 G.forEach((g,i)=>{g.id='p'+i;if(g.n==='Richard Hayes'||g.n==='Margaret Hayes')return;const x=rnd();g.rs=x<.8?'Attending':x<.9?'Declined':'Waiting';g.email=g.n.split(' ')[0].toLowerCase()+'@email.com'});
 const RH=G.find(g=>g.n==='Richard Hayes').id,MH=G.find(g=>g.n==='Margaret Hayes').id;
-const APART=[[RH,MH]];
+const APART0=[[RH,MH]];
+const apart=()=>(S.apart||[]).filter(([a,b])=>gById(a)&&gById(b));
+const apartOf=id=>apart().filter(p=>p.includes(id)).map(p=>p[0]===id?p[1]:p[0]);
+const apartAdd=(a,b)=>{if(!a||!b||a===b)return false;if(apart().some(p=>p.includes(a)&&p.includes(b)))return false;S.apart=(S.apart||[]).concat([[a,b]]);return true};
+const apartRm=(a,b)=>{S.apart=(S.apart||[]).filter(p=>!(p.includes(a)&&p.includes(b)))};
 const T0=[{id:'t1',n:'Head table',sh:'long',x:520,y:140,w:440,c:10},{id:'t2',n:'Table 1',sh:'round',x:150,y:345,w:112,c:8},{id:'t3',n:'Table 2',sh:'round',x:395,y:345,w:112,c:8},{id:'t4',n:'Table 3',sh:'round',x:645,y:345,w:112,c:8},{id:'t5',n:'Table 4',sh:'round',x:890,y:345,w:112,c:8},{id:'t6',n:'Table 5',sh:'round',x:150,y:580,w:112,c:8},{id:'t7',n:'Family',sh:'long',x:520,y:590,w:320,c:8},{id:'t8',n:'Table 6',sh:'round',x:890,y:580,w:112,c:8}];
 
 /* ---------- state ---------- */
@@ -651,7 +658,7 @@ try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s)Object.assign(S,s)}
 if(S.wd)WED=new Date(S.wd);const NM=()=>esc(S.std.a)+' &amp; '+esc(S.std.b);const NMH=()=>esc(S.std.a)+' <em>&amp;</em> '+esc(S.std.b);
 const G0=JSON.stringify(G),TASKS0=JSON.stringify(TASKS);
 const applyS=()=>{G.length=0;JSON.parse(G0).forEach(g=>G.push(g));S.added=S.added||[];S.added.forEach(a=>G.push(a));
-S.ge=S.ge||{};S.gdel=S.gdel||[];S.hero=S.hero||['img/c3.webp','img/c1.webp'];S.rimg=S.rimg||{};
+S.ge=S.ge||{};S.gdel=S.gdel||[];if(!S.apart)S.apart=APART0.map(p=>p.slice());S.hero=S.hero||['img/c3.webp','img/c1.webp'];S.rimg=S.rimg||{};
 G.forEach(g=>{if(S.rs[g.id])g.rs=S.rs[g.id];if(S.ph[g.id])g.ph=S.ph[g.id];if(S.ge[g.id])Object.assign(g,S.ge[g.id])});
 S.gdel.forEach(id=>{const k=G.findIndex(g=>g.id===id);if(k>=0)G.splice(k,1)});
 TASKS.length=0;(S.tasks||JSON.parse(TASKS0)).forEach(t=>TASKS.push(t));if(S.wd)WED=new Date(S.wd)};
@@ -659,7 +666,7 @@ applyS();
 
 /* A fresh plan for a real couple: no sample guests, money or bookings; handy templates stay (checklist, timeline, packing, shot list, budget categories). */
 const blankPlan=()=>{const keep={look:S.look,off:S.off,cur:S.cur};const d=WED;const wd=d.toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric'});
-  S.gdel=JSON.parse(G0).map(g=>g.id);S.added=[];S.rs={};S.ph={};S.ge={};S.gevr={};S.gev={};S.rans={};S.seat={};
+  S.gdel=JSON.parse(G0).map(g=>g.id);S.added=[];S.rs={};S.ph={};S.ge={};S.gevr={};S.gev={};S.rans={};S.seat={};S.apart=[];
   S.tables=[{id:'t1',n:'Head table',sh:'long',x:520,y:140,w:440,c:10},{id:'t2',n:'Table 1',sh:'round',x:150,y:345,w:112,c:8},{id:'t3',n:'Table 2',sh:'round',x:395,y:345,w:112,c:8},{id:'t4',n:'Table 3',sh:'round',x:645,y:345,w:112,c:8},{id:'t5',n:'Table 4',sh:'round',x:890,y:345,w:112,c:8}];
   S.bud=BUD.map(b=>[0,0,0]);S.bpPrev={};S.quotes=[];delete S.cmpT;delete S.cmpB;S.pick=-1;S.appts=[];S.extra=[];S.galdel=['img/c3.webp','img/rings.webp','img/c1.webp','img/bouquet.webp','img/c2.webp','img/cake.webp','img/c4.webp','img/invite.webp','img/heels.webp','img/ballroom.webp'];
   S.hm={dest:'',when:'',bud:0};S.nseen=[];S.nread=[];S.dseen={};S.rcode=null;S.rq=Object.assign(JSON.parse(JSON.stringify(RQ0)),{custom:[]});S.gsheet='';
@@ -817,12 +824,12 @@ P.guests=()=>{const q=(P.gq||'').toLowerCase(),f=P.gf||'All',sd=P.gs||'Both side
   <p class="meta" style="margin:10px 6px">${list.length>30?'Showing 30 of '+list.length+'. ':''}Tap <b>Edit</b> to change any detail, the camera to add or change a photo, or drag a photo straight onto a guest.</p></div>`};
 
 P.seating=()=>{const pool=att().filter(g=>!S.seat[g.id]);const q=(P.sq||'').toLowerCase();
-  const bad=new Set(),warn=[];APART.forEach(([a,b])=>{const x=S.seat[a],y=S.seat[b];if(x&&y&&x.t===y.t){bad.add(x.t);warn.push(`${esc(gById(a).n)} and ${esc(gById(b).n)} are at the same table. You asked to keep them apart.`)}});
+  const bad=new Set(),warn=[];apart().forEach(([a,b])=>{const x=S.seat[a],y=S.seat[b];if(x&&y&&x.t===y.t){bad.add(x.t);warn.push(`${esc(gById(a).n)} and ${esc(gById(b).n)} are at the same table. You asked to keep them apart.`)}});
   const sel=S.tables.find(t=>t.id===P.selT);
   return `<div class="page">${head(`Seating <em class="s">plan</em>`,'Move and resize tables, add chairs, then drag each guest onto a chair. Their photo sits right on the seat.')}
   ${warn.map(w=>`<div class="alert">${w}</div>`).join('')}
   <div class="toolbar"><button class="btn" data-addt="round">+ Round table</button><button class="btn dark" data-addt="long">+ Long table</button>
-   <div class="tbox" aria-disabled="${!sel}"><input type="text" id="tname" value="${sel?esc(sel.n):'Select a table'}" aria-label="Table name"><span class="meta">Chairs</span><div class="step"><button data-chairs="-1" aria-label="Remove chair">−</button><b>${sel?sel.c:''}</b><button data-chairs="1" aria-label="Add chair">+</button></div><button class="ghost" data-shape>${sel&&sel.sh==='round'?'Make long':'Make round'}</button><button class="ghost" data-delt style="color:var(--redt)">Delete</button></div></div>
+   <div class="tbox" aria-disabled="${!sel}"><input type="text" id="tname" value="${sel?esc(sel.n):'Select a table'}" aria-label="Table name"><span class="meta">Chairs</span><div class="step"><button data-chairs="-1" aria-label="Remove chair">−</button><b>${sel?sel.c:''}</b><button data-chairs="1" aria-label="Add chair">+</button></div><button class="ghost" data-shape>${sel&&sel.sh==='round'?'Make long':'Make round'}</button><button class="ghost" data-delt style="color:var(--redt)">Delete</button></div><button class="btn ghost kab" data-apartp>${ic('users')} Keep apart${apart().length?` <span class="chip ${bad.size?'red':'ok'}">${apart().length}</span>`:''}</button></div>
   <div class="seat-ui"><div class="card pool" id="pool"><div class="ch" style="margin:0"><h3>To seat</h3><span class="chip ${pool.length?'am':'ok'}">${pool.length} of ${att().length}</span></div><input type="search" id="sq" placeholder="Find a guest" value="${esc(P.sq||'')}" style="margin-top:12px">
     <div class="list">${pool.filter(g=>!q||g.n.toLowerCase().includes(q)).map(g=>`<div class="gc ${P.selG===g.id?'sel':''}" data-g="${g.id}">${av(g)}<div><div class="nm">${esc(g.n)}</div><div class="meta">${g.meal}${g.diet?' · '+g.diet:''}</div></div><button class="cam" data-photo="${g.id}" aria-label="Add photo">${CAM}</button></div>`).join('')||'<p class="meta">Everyone has a seat.</p>'}</div>
     <div class="legend"><span><span style="color:#D98A2B">●</span> Dietary need</span><span>Drag a seated guest here to unseat</span></div></div>
@@ -830,7 +837,7 @@ P.seating=()=>{const pool=att().filter(g=>!S.seat[g.id]);const q=(P.sq||'').toLo
 const hovHTML=g=>{const st=S.seat[g.id],tb=st&&S.tables.find(t=>t.id===st.t);const ev=evList().filter(e=>invited(g,e));
   return `<div class="hvtop">${av(g)}<div><b>${esc(g.n)}</b><small>${esc(g.side)}'s side${tb?' · '+esc(tb.n)+', seat '+(st.c+1):''}</small></div></div>
   <div class="hvrows"><span>RSVP</span><span class="chip ${g.rs==='Attending'?'ok':g.rs==='Declined'?'red':'am'}">${g.rs}</span><span>Meal</span><b>${esc(g.meal||'–')}</b><span>Dietary</span><b class="${g.diet?'warn':''}">${esc(g.diet||'None')}</b><span>Events</span><b>${ev.length} of ${evList().length}</b></div>
-  ${APART.some(p=>p.includes(g.id))?'<p class="hvw">Keep apart from '+esc(gById(APART.find(p=>p.includes(g.id)).find(x=>x!==g.id)).n)+'</p>':''}<p class="hvh">Click to edit · drag to move</p>`};
+  ${apartOf(g.id).length?'<p class="hvw">Keep apart from '+apartOf(g.id).map(x=>esc(gById(x).n)).join(', ')+'</p>':''}<p class="hvh">Click to edit · drag to move</p>`};
 let hovT=null;const hideHov=()=>{const h=$('#hov');if(h)h.remove();hovT=null};
 document.addEventListener('pointerover',e=>{if(drag&&drag.moved)return;const c=e.target.closest&&e.target.closest('.chr.full[data-g],.gc[data-g]');if(!c){if(hovT)hideHov();return}if(hovT===c)return;hideHov();hovT=c;const g=gById(c.dataset.g);if(!g)return;
   const h=document.createElement('div');h.id='hov';h.className='hov';h.innerHTML=hovHTML(g);document.body.appendChild(h);const r=c.getBoundingClientRect(),hw=h.offsetWidth,hh=h.offsetHeight;let x=r.left+r.width/2-hw/2,y=r.top-hh-10;if(y<8)y=r.bottom+10;x=Math.max(8,Math.min(innerWidth-hw-8,x));h.style.left=x+'px';h.style.top=y+'px'});
@@ -1241,7 +1248,15 @@ const editGuest=id=>{const g=id==='new'?{id:'new',n:'',email:'',side:S.std.a,rs:
   <div class="g2"><label class="f">Side<select id="e_s">${OPT([S.std.a,S.std.b,'Both'],g.side)}</select></label><label class="f">Overall reply<select id="e_r">${OPT(['Waiting','Attending','Declined'],g.rs)}</select></label>
   <label class="f">Meal<select id="e_m">${OPT(['Filet','Sea bass','Risotto','Kids meal'],g.meal)}</select></label><label class="f">Dietary<select id="e_d">${OPT(['','Gluten free','Vegan','Vegetarian','Nut allergy','Dairy free'],g.diet)}</select></label></div>
   <div class="f" style="margin-top:6px">Events: invited and their reply<span class="meta" style="display:block;font-size:12.5px;font-weight:400;margin-top:2px">Tick the events they're invited to, then set their reply for each one.</span><div class="evchk">${evList().map(e=>{const inv=id==='new'?e.who==='Everyone':invited(g,e);const r=id==='new'?'':evReply(g,e);return `<div class="evline"><label><input type="checkbox" class="tick" data-gevc="${e.id}" ${inv?'checked':''}><span><b>${esc(e.n)}</b><small>${esc(e.day)} · ${esc(e.tm)}</small></span></label><select data-gevr="${e.id}" aria-label="Reply for ${esc(e.n)}" ${inv?'':'disabled'}>${[['yes','Coming'],['no','Not coming'],['','No reply yet']].map(([v,l])=>`<option value="${v}" ${r===v?'selected':''}>${l}</option>`).join('')}</select></div>`}).join('')}</div></div>
+  ${id==='new'?'':`<div class="f" style="margin-top:10px">Keep apart from<span class="meta" style="display:block;font-size:12.5px;font-weight:400;margin-top:2px">We warn you on the seating plan if they end up at the same table.</span><div id="kaf">${kaField(g.id)}</div></div>`}
   <div class="row" style="gap:8px;margin-top:18px"><button class="btn" data-edsave>Save</button><button class="ghost" data-dclose>Cancel</button>${id==='new'?'':'<button class="ghost" data-edrm style="margin-left:auto;color:var(--redt)">Delete guest</button>'}</div></aside></div>`;setTimeout(()=>$('#e_n').focus(),50)};
+const gOpts=(not=[])=>G.filter(x=>!not.includes(x.id)).slice().sort((a,b)=>a.n.localeCompare(b.n)).map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('');
+const kaField=id=>{const ps=apartOf(id);return `<div class="kachips">${ps.map(x=>`<span class="kachip">${av(gById(x))}<b>${esc(gById(x).n)}</b><button data-karm="${id}|${x}" aria-label="Remove">✕</button></span>`).join('')||'<span class="meta">No one yet.</span>'}</div><select data-kaadd="${id}" aria-label="Add someone to keep apart"><option value="">+ Add someone…</option>${gOpts([id,...ps])}</select>`};
+const apartPanel=()=>{const ps=apart();$('#layer').innerHTML=`<div class="drawer" data-dclose><aside><div class="ch"><h3>Keep apart</h3><button class="ib" data-dclose aria-label="Close">✕</button></div>
+  <p class="meta" style="margin:0 0 14px">Pick two guests who shouldn't sit at the same table. If they do, the table turns red and you see a warning.</p>
+  <div class="kapairs">${ps.map(([a,b])=>{const sa=S.seat[a],sb=S.seat[b],same=sa&&sb&&sa.t===sb.t;return `<div class="kapair ${same?'bad':''}">${av(gById(a))}<b>${esc(gById(a).n)}</b><span class="kax">✕</span>${av(gById(b))}<b>${esc(gById(b).n)}</b><span class="chip ${same?'red':'ok'}">${same?'Same table':'OK'}</span><button class="lnk" data-karm="${a}|${b}" style="color:var(--redt)">Remove</button></div>`}).join('')||'<p class="meta">No pairs yet.</p>'}</div>
+  <div class="g2" style="margin-top:16px"><label class="f">Guest<select id="ka1"><option value="">Choose a guest</option>${gOpts()}</select></label><label class="f">Keep apart from<select id="ka2"><option value="">Choose a guest</option>${gOpts()}</select></label></div>
+  <div class="row" style="gap:8px;margin-top:14px"><button class="btn" data-kapair>Add pair</button><button class="ghost" data-dclose>Done</button></div></aside></div>`};
 const editTask=i=>{const t=i==='new'?[3,'','Both',0]:TASKS[i];P.edId=i;
   $('#layer').innerHTML=`<div class="drawer" data-dclose><aside><div class="ch"><h3>${i==='new'?'Add a task':'Edit task'}</h3><button class="ib" data-dclose aria-label="Close">✕</button></div>
   <label class="f">Task<input type="text" id="t_n" value="${esc(t[1])}" placeholder="e.g. Book the photo booth"></label>
@@ -1307,6 +1322,9 @@ document.addEventListener('click',e=>{const t=e.target;
   const vtb=t.closest('[data-vt]');if(vtb){const[k,o]=vtb.dataset.vt.split(':');S.view=S.view||{};S.view[k]=o;save();render();return}
   const td=t.closest('[data-tdone]');if(td){S.done[+td.dataset.tdone]=true;save();render();toast('Done. One less thing.');return}
   if(t.closest('[data-edphx]')){P.edPh='';const im=$('#edph');im.style.backgroundImage='';im.textContent='–';return}
+  if(t.closest('[data-apartp]')){apartPanel();return}
+  if(t.closest('[data-kapair]')){const a=$('#ka1').value,b=$('#ka2').value;if(!a||!b){toast('Choose two guests');return}if(a===b){toast('Choose two different guests');return}if(!apartAdd(a,b)){toast('They are already on the list');return}save();render();apartPanel();toast('Pair added');return}
+  const kr=t.closest('[data-karm]');if(kr){const [a,b]=kr.dataset.karm.split('|');apartRm(a,b);save();render();if($('#kaf'))$('#kaf').innerHTML=kaField(P.edId);else apartPanel();toast('Removed');return}
   if(t.closest('[data-edsave]')){const n=$('#e_n').value.trim();if(!n){toast('Type a name first');$('#e_n').focus();return}
     const v={n,email:$('#e_e').value.trim(),side:$('#e_s').value,rs:$('#e_r').value,meal:$('#e_m').value,diet:$('#e_d').value};
     if(P.edId==='new'){const ng=Object.assign({id:'n'+Date.now(),ph:P.edPh||''},v);G.unshift(ng);S.added.unshift(ng);if(ng.ph)S.ph[ng.id]=ng.ph}
@@ -1371,7 +1389,7 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset.std){S.std[t.dataset.std]=t.value;save();const s=S.std;$('#sdn').textContent=s.a+' & '+s.b;$('#sdd').textContent=s.d;$('#sdp').textContent=s.p;return}
   if(t.id==='tname'){const tb=S.tables.find(x=>x.id===P.selT);if(tb){tb.n=t.value;save();const b=document.querySelector(`[data-t="${tb.id}"] .tbody b`);if(b)b.textContent=t.value}return}
 });
-document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-pgoff]')){const id=t.dataset.pgoff;S.off=S.off||{};if(t.checked)delete S.off[id];else S.off[id]=true;save();render();toast(TITLE[id]+(t.checked?' is on':' is switched off'));return}
+document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-kaadd]')){if(t.value&&apartAdd(t.dataset.kaadd,t.value)){save();render();$('#kaf').innerHTML=kaField(t.dataset.kaadd);toast('Added')}return}if(t.matches('[data-pgoff]')){const id=t.dataset.pgoff;S.off=S.off||{};if(t.checked)delete S.off[id];else S.off[id]=true;save();render();toast(TITLE[id]+(t.checked?' is on':' is switched off'));return}
   if(t.dataset.gevc&&t.closest('.evline')){const sl=t.closest('.evline').querySelector('select');if(sl)sl.disabled=!t.checked}
   if(t.dataset.hm){const H=hm();H[t.dataset.hm]=t.dataset.hm==='bud'?Math.max(0,+t.value||0):t.value.trim();save();keepScroll(render);return}
   if(t.dataset.prin!=null){const L=(S.pri||PRI).slice();L[+t.dataset.prin]=t.value.trim()||L[+t.dataset.prin];S.pri=L;save();keepScroll(render);toast('Renamed');return}
