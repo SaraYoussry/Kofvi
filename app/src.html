@@ -170,7 +170,7 @@ svg.i{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .screen .ig img{width:20px;height:20px;border-radius:50%;object-fit:cover}
 .screen .ig b{font-size:10.5px}
 .screen .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px}
-.screen .tiles div{position:relative;aspect-ratio:4/5;background:var(--blush) center/cover}
+.screen .tiles div{position:relative;aspect-ratio:3/4;background:var(--blush) center/cover}
 .screen .tiles .np{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;font:italic 9px/1.05 var(--accent);color:var(--rose-ink)}
 .screen .tiles div.pl{outline:2px solid var(--corn);outline-offset:-2px}
 .screen .tiles div.pl::after{content:"plan";position:absolute;right:2px;top:2px;background:var(--corn);color:#fff;font-size:7.5px;font-weight:700;padding:0 3px;border-radius:3px;text-transform:uppercase}
@@ -329,7 +329,7 @@ select.stsel.st-Scheduled{background-image:url("data:image/svg+xml,%3Csvg xmlns=
 .bio{padding:0 16px 10px;font-size:13px}
 .bio b{display:block}
 .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.fgrid button{border:0;padding:0;position:relative;aspect-ratio:4/5;background:var(--blush) center/cover;overflow:hidden}
+.fgrid button{border:0;padding:0;position:relative;aspect-ratio:3/4;background:var(--blush) center/cover;overflow:hidden}
 .fgrid button.planned::after{content:attr(data-d);position:absolute;left:4px;top:4px;background:var(--corn);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px}
 .fgrid button .nopic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;font:italic 15px/1.1 var(--accent);color:var(--rose-ink);text-align:center}
 .side-notes{display:flex;flex-direction:column;gap:22px}
@@ -669,7 +669,7 @@ html[data-style="bold"] .ribbon .btn{background:var(--blush);color:#2E2E31}
 .s-mini .chip{font-size:10px;padding:0 7px 0 6px;line-height:17px}
 .s-free{border:1px dashed var(--line);background:none;border-radius:8px;color:var(--muted);font-size:12px;padding:6px;margin-top:auto}
 .s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:10px;overflow:hidden;max-width:360px}
-.s-grid div{aspect-ratio:4/5;background:var(--blush) center/cover;position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
+.s-grid div{aspect-ratio:3/4;background:var(--blush) center/cover;position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
 .s-grid div.pl{box-shadow:inset 0 0 0 3px var(--corn)}
 .s-grid .np{font-size:11px;padding:6px;color:var(--ink)}
 .s-ideas{list-style:none;margin:6px 0 0;padding:0}
@@ -713,7 +713,7 @@ html[data-style="bold"] .ribbon .btn{background:var(--blush);color:#2E2E31}
 @media (hover:none){.ph-mk{opacity:1}}
 .ph-add{width:52px;height:52px;border:2px dashed var(--sky);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--muted);cursor:pointer;position:relative;overflow:hidden}
 .ph-add input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.ph-hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.ph-hint{font-size:12px;color:var(--muted);margin:6px 0 0}.ph-size{font-size:11px;opacity:.85}
 @media (max-width:700px){#phBox{width:100%;max-width:340px;margin:0 auto}}
 </style>
 
@@ -1287,8 +1287,8 @@ function drawPhotos(at){
     </div>
     <div class="ph-strip">${L.map((v,i)=>`<div class="ph-th${i===0?" cov":""}"><button type="button" class="ph-pick" data-act="phshow" data-i="${i}" aria-label="Show photo ${i+1}"><img src="${pv(v)}" alt=""></button>${i?`<button type="button" class="ph-mk" data-act="phcover" data-i="${i}" title="Make this the cover">Cover</button>`:""}<button type="button" class="ph-x" data-act="phdel" data-i="${i}" aria-label="Remove photo ${i+1}" title="Remove">×</button></div>`).join("")}
       ${n<MAXPH?`<label class="ph-add" title="Add more photos">+<input type="file" accept="image/*" multiple id="ePhoto" aria-label="Add more photos"></label>`:""}</div>
-    <p class="ph-hint">${n>1?`${n} photos. Swipe to see them all. The first one is the cover.`:"Tap + to add more photos and make a carousel (up to "+MAXPH+")."}</p>`
-  :`<label class="photo-drop" id="drop"><span>Add the post photos<br><small>Click or drop images. Pick several for a carousel.</small></span><input type="file" accept="image/*" multiple id="ePhoto" aria-label="Post photos"></label>`;
+    <p class="ph-hint">${n>1?`${n} photos. Swipe to see them all. The first one is the cover.`:"Tap + to add more photos and make a carousel (up to "+MAXPH+")."}<br><span class="ph-size">Instagram size: 4:5 (1080×1350). Your profile grid shows the middle 3:4.</span></p>`
+  :`<label class="photo-drop" id="drop"><span>Add the post photos<br><small>Click or drop images. Pick several for a carousel.<br>Best size: 4:5 (1080×1350)</small></span><input type="file" accept="image/*" multiple id="ePhoto" aria-label="Post photos"></label>`;
   const tr=$("#phBox .ph-track");
   if(tr){tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);box.querySelectorAll(".ph-dots i").forEach((d,j)=>d.classList.toggle("on",j===i))},{passive:true});
     if(at)requestAnimationFrame(()=>{tr.scrollLeft=tr.clientWidth*at})}
