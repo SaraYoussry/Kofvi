@@ -692,6 +692,33 @@ html[data-style="bold"] .ribbon .btn{background:var(--blush);color:#2E2E31}
 .look .on{font-size:11px;font-weight:700;color:var(--navy)}
 @media (max-width:620px){.looks{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* multi-photo (carousel) posts */
+.multi{position:absolute;right:4px;top:4px;z-index:2;display:inline-flex;align-items:center;gap:3px;background:rgba(31,42,68,.78);color:#fff;font:700 10px/1 var(--sans,inherit);padding:3px 5px 3px 4px;border-radius:5px;pointer-events:none}
+.multi::before{content:"";width:9px;height:9px;border:1.5px solid #fff;border-radius:2px;box-shadow:2px -2px 0 -0.5px rgba(31,42,68,.78),2px -2px 0 1px #fff}
+.screen .tiles .multi{font-size:7.5px;padding:1px 3px;right:2px;top:auto;bottom:2px}.screen .tiles .multi::before{width:6px;height:6px;border-width:1px}
+.evph{position:relative;display:block}.upl{position:relative}
+.ph-car{position:relative}
+.ph-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;background:#F6F8FC;border:2px solid var(--sky)}
+.ph-track::-webkit-scrollbar{display:none}
+.ph-track figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.ph-track img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-cov{position:absolute;left:8px;top:8px;background:var(--pink,#E9A6AE);color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.04em}
+.ph-arr{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:20px;line-height:1;cursor:pointer;color:var(--ink,#1F2A44)}
+.ph-arr.l{left:6px}.ph-arr.r{right:6px}
+.ph-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.ph-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.3)}.ph-dots i.on{background:#fff}
+.ph-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ph-th{position:relative;width:52px;height:52px}
+.ph-pick{border:0;padding:0;width:100%;height:100%;cursor:pointer;background:none}.ph-pick img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.ph-th.cov .ph-pick img{outline:2px solid var(--pink,#E9A6AE);outline-offset:1px}
+.ph-x{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#1F2A44;color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.ph-mk{position:absolute;left:2px;right:2px;bottom:2px;border:0;border-radius:4px;background:rgba(255,255,255,.9);font-size:9px;font-weight:700;padding:2px 0;cursor:pointer;opacity:0;transition:opacity .15s}
+.ph-th:hover .ph-mk,.ph-mk:focus{opacity:1}
+@media (hover:none){.ph-mk{opacity:1}}
+.ph-add{width:52px;height:52px;border:2px dashed var(--sky);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--muted);cursor:pointer;position:relative;overflow:hidden}
+.ph-add input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ph-hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+@media (max-width:700px){.ph-car{max-width:220px}}
 </style>
 </head>
 <body>
@@ -749,8 +776,8 @@ const H={
   Launch:"#newlaunch #brandreveal #justlaunched #miarosestudio",
   "Bloom Beauty":"#blush #makeuplook #softglam #naturalmakeup #beautytips #bloombeauty"
 };
-function P(date,time,platform,type,pillar,status,title,caption,tags,photo,inFeed,r){
-  return {id:Math.random().toString(36).slice(2,10),date,time,platform,type,pillar,status,title,caption,tags,photo:photo||"",inFeed:inFeed!==false,link:"",reach:r?r[0]:"",likes:r?r[1]:"",comments:r?r[2]:"",saves:r?r[3]:"",shares:r?r[4]:""};
+function P(date,time,platform,type,pillar,status,title,caption,tags,photo,inFeed,r,more){
+  return {id:Math.random().toString(36).slice(2,10),date,time,platform,type,pillar,status,title,caption,tags,photo:photo||"",more:more||[],inFeed:inFeed!==false,link:"",reach:r?r[0]:"",likes:r?r[1]:"",comments:r?r[2]:"",saves:r?r[3]:"",shares:r?r[4]:""};
 }
 function sample(){
   return {
@@ -762,7 +789,7 @@ function sample(){
     posts:[
       P("2027-01-04","09:00","Instagram","Photo","Studio life","Posted","Hello from the studio","Personal branding, one frame at a time. Here's to a creative 2027.","Branding","p01",true,[2410,188,14,22,6]),
       P("2027-01-06","12:30","TikTok","Reel","Behind the scenes","Posted","A little creative momentum","Press play and begin. The studio sessions are back this week.","Behind the scenes","p05",true,[5120,402,31,64,48]),
-      P("2027-01-08","18:00","Instagram","Carousel","Product spotlight","Posted","Small studio. Big ideas.","Your next chapter starts here. Swipe to see what we're making.","Branding","p02",true,[1980,141,9,37,4]),
+      P("2027-01-08","18:00","Instagram","Carousel","Product spotlight","Posted","Small studio. Big ideas.","Your next chapter starts here. Swipe to see what we're making.","Branding","p02",true,[1980,141,9,37,4],["p05","p09"]),
       P("2027-01-11","19:30","Pinterest","Pin","Tips & how-to","Posted","On repeat: brighter days","Save this palette for your next brand refresh.","Tips","p09",true,[860,22,1,41,3]),
       P("2027-01-13","11:00","Instagram","Reel","Behind the scenes","Posted","This week's focus","Refine the story, make room for ideas, share something useful.","Behind the scenes","p06",true,[3050,236,19,28,11]),
       P("2027-01-15","17:00","Facebook","Photo","Customer love","Posted","Good brands make you feel something","What do you want people to feel when they see your brand?","Branding","p04",true,[640,38,7,0,2]),
@@ -777,7 +804,7 @@ function sample(){
       P("2027-01-29","17:00","Instagram","Photo","Behind the scenes","Idea","Moodboard day","","Behind the scenes","",true),
       P("2027-01-31","08:30","LinkedIn","Text post","Tips & how-to","Idea","One year of Mia Rose Studio","","","",false),
       P("2027-02-02","12:00","Instagram","Photo","Offers & launches","Scheduled","Your next blush crush","Fresh cheeks, effortless glow. Meet the Bloom Beauty blush edit.","Bloom Beauty","f01",true),
-      P("2027-02-04","18:00","Instagram","Carousel","Tips & how-to","Creating","Cream, powder, or a little of both?","Soft and dewy, smooth and diffused, light and buildable. Which one are you?","Bloom Beauty","f02",true),
+      P("2027-02-04","18:00","Instagram","Carousel","Tips & how-to","Creating","Cream, powder, or a little of both?","Soft and dewy, smooth and diffused, light and buildable. Which one are you?","Bloom Beauty","f02",true,null,["f03","f04"]),
       P("2027-02-06","10:00","TikTok","Reel","Tips & how-to","Creating","A little lift. A softer finish.","Blend upward in light layers for a softly diffused look.","Bloom Beauty","f03",true),
       P("2027-02-09","19:00","Pinterest","Pin","Product spotlight","Writing","Find your kind of rosy","Soft rose, warm apricot, muted berry. Start sheer, build slowly.","Bloom Beauty","f04",true),
       P("2027-02-11","12:30","Instagram","Photo","Customer love","Writing","Soft color. Real skin.","Check your blend in natural light.","Bloom Beauty","f05",true),
@@ -823,7 +850,11 @@ const num=v=>Number(String(v||"").replace(/[^\d.]/g,""))||0;
 const k=n=>n>=10000?(n/1000).toFixed(1).replace(/\.0$/,"")+"k":n.toLocaleString("en-US");
 const SIGNED={};
 const res=v=>!v?"":v.startsWith("sb:")?(SIGNED[v.slice(3)]||""):v;
-const photo=p=>!p.photo?"":(PHOTOS[p.photo]||res(p.photo));
+const pv=v=>!v?"":(PHOTOS[v]||res(v));
+const photo=p=>pv(p.photo);
+const allPhotos=p=>[p.photo,...(p.more||[])].filter(Boolean);
+const nPh=p=>allPhotos(p).length;
+const multiTag=p=>nPh(p)>1?`<span class="multi" title="${nPh(p)} photos" aria-label="${nPh(p)} photos">${nPh(p)}</span>`:"";
 const NOAV="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#F2C9CC"/><circle cx="50" cy="40" r="17" fill="#fff" opacity=".85"/><path d="M18 92c4-20 18-30 32-30s28 10 32 30z" fill="#fff" opacity=".85"/></svg>');
 const avatar=()=>res(S.settings.avatar)||(S.isSample?IMG.mia:NOAV);
 const sorted=arr=>arr.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
@@ -842,7 +873,7 @@ const plogo=(pl,sz=18)=>`<svg class="plogo" width="${sz}" height="${sz}" viewBox
 const monthNav=(y,m,act,withToday)=>{const pv=new Date(y,m-1,1),nx=new Date(y,m+1,1);return `<div class="mnav" role="group" aria-label="Change month"><span class="mlbl">Change month</span><div class="mrow"><button type="button" data-act="${act}" data-d="-1">${ICON.left}<span>${MONTHS[pv.getMonth()]}</span></button><b class="mcur">${MONTHS[m]} <em>${y}</em></b><button type="button" data-act="${act}" data-d="1"><span>${MONTHS[nx.getMonth()]}</span>${ICON.right}</button></div>${withToday?`<button type="button" class="mtoday" data-act="${act}" data-d="0">Back to this month</button>`:""}</div>`};
 const pfChip=pl=>`<span class="pf">${plogo(pl)}${esc(pl)}</span>`;
 const stChip=s=>`<span class="chip st-${esc(s)}">${esc(s)}</span>`;
-const upThumb=p=>`<label class="upl" title="${photo(p)?"Change photo":"Add photo"}" data-id="${p.id}">${photo(p)?`<img class="thumb" src="${photo(p)}" alt="">`:`<span class="thumb none">+ add photo</span>`}<span class="upbadge">${photo(p)?"Change":"Add"}</span><input type="file" accept="image/*" data-photo-for="${p.id}" aria-label="Photo for ${esc(p.title)}"></label>`;
+const upThumb=p=>`<label class="upl" title="${photo(p)?"Change photo":"Add photo"}" data-id="${p.id}">${photo(p)?`<img class="thumb" src="${photo(p)}" alt="">`:`<span class="thumb none">+ add photo</span>`}${multiTag(p)}<span class="upbadge">${photo(p)?"Change":"Add"}</span><input type="file" accept="image/*" data-photo-for="${p.id}" aria-label="Photo for ${esc(p.title)}"></label>`;
 const thumb=(p,cls="thumb")=>photo(p)?`<img class="${cls}" src="${photo(p)}" alt="">`:`<span class="${cls} none">no photo yet</span>`;
 function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2200)}
 function weekStartOf(d){const ws=Number(S.settings.weekStart||1);const x=new Date(d);const diff=(x.getDay()-ws+7)%7;return addDays(x,-diff)}
@@ -941,7 +972,7 @@ function vToday(){
   <section class="phonecard" aria-label="Instagram feed preview">
     <a class="phonewrap mphone" href="#feed" title="Open the feed preview">
       <div class="screen"><div class="sbar"><b>9:41</b><i></i><span><svg viewBox="0 0 18 10" width="16" height="9"><rect x="0" y="6" width="3" height="4" rx="1"/><rect x="5" y="4" width="3" height="6" rx="1"/><rect x="10" y="2" width="3" height="8" rx="1"/><rect x="15" y="0" width="3" height="10" rx="1"/></svg><svg viewBox="0 0 26 12" width="22" height="11"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".45"/></svg></span></div><div class="ig"><img src="${avatar()}" alt=""><b>${esc((S.settings.handle||"").replace(/^@/,""))}</b></div>
-        ${feed.length?"":`<p class="emptyfeed">Your planned Instagram posts show up here, newest on top.</p>`}<div class="tiles">${feed.slice(0,12).map(p=>`<div class="${p.status!=="Posted"?"pl":""}" style="${photo(p)?`background-image:url('${photo(p)}')`:""}">${photo(p)?"":`<span class="np">${esc(p.title)}</span>`}</div>`).join("")}</div></div>
+        ${feed.length?"":`<p class="emptyfeed">Your planned Instagram posts show up here, newest on top.</p>`}<div class="tiles">${feed.slice(0,12).map(p=>`<div class="${p.status!=="Posted"?"pl":""}" style="${photo(p)?`background-image:url('${photo(p)}')`:""}">${photo(p)?"":`<span class="np">${esc(p.title)}</span>`}${multiTag(p)}</div>`).join("")}</div></div>
     </a>
     <div class="note blue"><span class="pin" style="top:-6px;left:50%;margin-left:-8px"></span><h4>Your grid</h4><b class="num">${plannedFeed}</b> planned posts sit on top of your feed. Blue frames are not posted yet.</div>
   </section>
@@ -1016,7 +1047,7 @@ function todaySimple(o){
   <div class="s-cols">
     <section class="s-card paper" aria-labelledby="sFeedH">
       <div class="s-top"><h2 id="sFeedH">Instagram grid</h2><a class="lnk" href="#feed">Feed preview</a></div>
-      ${feed.length?`<div class="s-grid">${feed.slice(0,9).map(p=>`<div class="${p.status!=="Posted"?"pl":""}" style="${photo(p)?`background-image:url('${photo(p)}')`:""}">${photo(p)?"":`<span class="np">${esc(p.title)}</span>`}</div>`).join("")}</div><p class="s-next">${plannedFeed} planned posts sit on top of your feed. Outlined squares are not posted yet.</p>`:`<p class="s-empty">Your planned Instagram posts show up here.</p>`}
+      ${feed.length?`<div class="s-grid">${feed.slice(0,9).map(p=>`<div class="${p.status!=="Posted"?"pl":""}" style="${photo(p)?`background-image:url('${photo(p)}')`:""}">${photo(p)?"":`<span class="np">${esc(p.title)}</span>`}${multiTag(p)}</div>`).join("")}</div><p class="s-next">${plannedFeed} planned posts sit on top of your feed. Outlined squares are not posted yet.</p>`:`<p class="s-empty">Your planned Instagram posts show up here.</p>`}
     </section>
     <section class="s-card paper" aria-labelledby="sIdeaH">
       <div class="s-top"><h2 id="sIdeaH">Idea jar <span class="s-count">${S.ideas.length}</span></h2><a class="lnk" href="#ideas">Open</a></div>
@@ -1046,7 +1077,7 @@ function vCalendar(){
       ${monthNav(y,m,"cal",true)}</div>
     <div class="calgrid">${wds.map(w=>`<div class="wd">${w}</div>`).join("")}
     ${cells.map(d=>{const di=iso(d);const ps=sorted(S.posts.filter(p=>p.date===di));return `<div class="cell${d.getMonth()!==m?" out":""}${di===todayIso()?" today":""}"><div class="n"><b class="num">${d.getDate()}</b><button class="add" data-act="new" data-date="${di}" aria-label="Add a post on ${fmtShort(di)}">+</button></div>
-      ${ps.map(p=>`<button class="ev" style="--c:${PCOL[p.platform]||"#9AA3B5"}" data-act="edit" data-id="${p.id}" title="${esc(p.title)}">${photo(p)?`<img src="${photo(p)}" alt="">`:`<span class="sq">drop a photo here</span>`}<span class="tt">${esc(p.title)}</span><span class="mt">${fmtTime(p.time)} · ${esc(p.platform)} ${stChip(p.status)}</span></button>`).join("")}</div>`}).join("")}
+      ${ps.map(p=>`<button class="ev" style="--c:${PCOL[p.platform]||"#9AA3B5"}" data-act="edit" data-id="${p.id}" title="${esc(p.title)}"><span class="evph">${photo(p)?`<img src="${photo(p)}" alt="">`:`<span class="sq">drop a photo here</span>`}${multiTag(p)}</span><span class="tt">${esc(p.title)}</span><span class="mt">${fmtTime(p.time)} · ${esc(p.platform)} ${stChip(p.status)}</span></button>`).join("")}</div>`}).join("")}
     </div>
     <div class="legend"><b style="color:var(--ink)">${mp.length} posts</b>${counts.map(([s,n])=>`${stChip(s)}<span class="num">${n}</span>`).join("")}</div>
   </section>`;
@@ -1097,7 +1128,7 @@ function vFeed(){
     <div class="phone"><div class="scr">
       <div class="prof"><img src="${avatar()}" alt=""><div class="stats"><div><b class="num">${posted}</b>posts</div><div><b class="num">${k(fol)}</b>followers</div><div><b class="num">318</b>following</div></div></div>
       <div class="bio"><b>${esc(S.settings.brand)}</b>${esc(S.settings.bio||"")}</div>
-      <div class="fgrid">${all.length?all.map(p=>`<button data-act="edit" data-id="${p.id}" class="${p.status!=="Posted"?"planned":""}" data-d="${fmtShort(p.date).slice(4)}" style="${photo(p)?`background-image:url('${photo(p)}')`:""}" aria-label="${esc(p.title)}">${photo(p)?"":`<span class="nopic">${esc(p.title)}</span>`}</button>`).join(""):""}</div>
+      <div class="fgrid">${all.length?all.map(p=>`<button data-act="edit" data-id="${p.id}" class="${p.status!=="Posted"?"planned":""}" data-d="${fmtShort(p.date).slice(4)}" style="${photo(p)?`background-image:url('${photo(p)}')`:""}" aria-label="${esc(p.title)}">${photo(p)?"":`<span class="nopic">${esc(p.title)}</span>`}${multiTag(p)}</button>`).join(""):""}</div>
       ${all.length?"":`<p class="next" style="padding:20px">No ${feedPlat} feed posts yet.</p>`}
     </div></div>
     <div class="side-notes">
@@ -1223,16 +1254,16 @@ function vStudio(){
 }
 
 /* ---------- POST EDITOR ---------- */
-let editing=null, pendingPhoto=null;
+let editing=null, pendingPhoto=null, edPhotos=[];
+const MAXPH=10;
 function openEditor(p,isNew){
-  editing={p:JSON.parse(JSON.stringify(p)),isNew};pendingPhoto=null;
+  editing={p:JSON.parse(JSON.stringify(p)),isNew};pendingPhoto=null;edPhotos=allPhotos(p);
   const s=S.settings;const e=editing.p;
   const opt=(arr,v)=>{const a=arr.includes(v)||!v?arr:[v,...arr];return a.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")};
   $("#dlgForm").innerHTML=`<span class="tape"></span>
    <div class="eyebrow">${isNew?"New post":"Post"}</div><h2>${isNew?"Plan a post":esc(e.title||"Untitled")}</h2>
    <div class="edgrid">
-     <div><label class="photo-drop" id="drop">${photo(e)?`<img src="${photo(e)}" alt="">`:`<span>Add the post photo<br><small>Click or drop an image</small></span>`}<input type="file" accept="image/*" id="ePhoto" aria-label="Post photo"></label>
-       ${photo(e)?`<button type="button" class="btn ghost sm" style="margin-top:8px" data-act="rmphoto">Remove photo</button>`:""}</div>
+     <div id="phBox"></div>
      <div class="form">
        <label class="two">Title<input class="inp" id="eTitle" value="${esc(e.title)}" required></label>
        <label>Status<select class="inp" id="eStatus">${opt(STATUSES,e.status)}</select></label>
@@ -1253,7 +1284,29 @@ function openEditor(p,isNew){
    </div>
    <div class="dlgbar"><div class="left" id="delBox">${isNew?"":`<button type="button" class="btn danger sm" data-act="askdel">${ICON.trash} Delete</button>`}</div>
      <button type="button" class="btn ghost" data-act="close">Cancel</button><button type="submit" class="btn pink" value="save">${ICON.check} Save post</button></div>`;
+  drawPhotos();
   $("#dlg").showModal();
+}
+function drawPhotos(at){
+  const box=$("#phBox");if(!box)return;const L=edPhotos,n=L.length;
+  box.innerHTML=n?`<div class="ph-car">
+      <div class="ph-track" id="drop">${L.map((v,i)=>`<figure><img src="${pv(v)}" alt="Photo ${i+1} of ${n}">${i===0&&n>1?`<span class="ph-cov">Cover</span>`:""}</figure>`).join("")}</div>
+      ${n>1?`<button type="button" class="ph-arr l" data-act="phgo" data-d="-1" aria-label="Previous photo">‹</button><button type="button" class="ph-arr r" data-act="phgo" data-d="1" aria-label="Next photo">›</button><div class="ph-dots">${L.map((v,i)=>`<i${i===0?' class="on"':""}></i>`).join("")}</div>`:""}
+    </div>
+    <div class="ph-strip">${L.map((v,i)=>`<div class="ph-th${i===0?" cov":""}"><button type="button" class="ph-pick" data-act="phshow" data-i="${i}" aria-label="Show photo ${i+1}"><img src="${pv(v)}" alt=""></button>${i?`<button type="button" class="ph-mk" data-act="phcover" data-i="${i}" title="Make this the cover">Cover</button>`:""}<button type="button" class="ph-x" data-act="phdel" data-i="${i}" aria-label="Remove photo ${i+1}" title="Remove">×</button></div>`).join("")}
+      ${n<MAXPH?`<label class="ph-add" title="Add more photos">+<input type="file" accept="image/*" multiple id="ePhoto" aria-label="Add more photos"></label>`:""}</div>
+    <p class="ph-hint">${n>1?`${n} photos. Swipe to see them all. The first one is the cover.`:"Tap + to add more photos and make a carousel (up to "+MAXPH+")."}</p>`
+  :`<label class="photo-drop" id="drop"><span>Add the post photos<br><small>Click or drop images. Pick several for a carousel.</small></span><input type="file" accept="image/*" multiple id="ePhoto" aria-label="Post photos"></label>`;
+  const tr=$("#phBox .ph-track");
+  if(tr){tr.addEventListener("scroll",()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);box.querySelectorAll(".ph-dots i").forEach((d,j)=>d.classList.toggle("on",j===i))},{passive:true});
+    if(at)requestAnimationFrame(()=>{tr.scrollLeft=tr.clientWidth*at})}
+}
+function addEdPhotos(files){
+  const all=[...files].filter(f=>/^image\//.test(f.type));const fs=all.slice(0,MAXPH-edPhotos.length);
+  if(all.length>fs.length)toast("A post can hold up to "+MAXPH+" photos");
+  if(!fs.length)return;
+  const start=edPhotos.length;let left=fs.length;const out=new Array(fs.length);
+  fs.forEach((f,i)=>resizeImage(f,520,u=>{out[i]=u;if(--left===0){edPhotos.push(...out.filter(Boolean));pendingPhoto=true;drawPhotos(start)}}));
 }
 function resizeImage(file,max,cb){
   const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);let u=c.toDataURL("image/webp",.82);if(!u.startsWith("data:image/webp"))u=c.toDataURL("image/jpeg",.82);cb(u)};im.src=fr.result};fr.readAsDataURL(file);
@@ -1265,15 +1318,15 @@ $("#dlgForm").addEventListener("submit",ev=>{
   e.title=$("#eTitle").value.trim()||"Untitled post";e.status=$("#eStatus").value;e.date=$("#eDate").value||todayIso();e.time=$("#eTime").value;
   e.platform=$("#ePlat").value;e.type=$("#eType").value;e.pillar=$("#ePill").value;e.tags=$("#eTags").value;e.caption=$("#eCap").value;e.link=$("#eLink").value;e.inFeed=$("#eFeed").checked;
   ["reach","likes","comments","saves","shares"].forEach(f=>e[f]=$("#r_"+f).value);
-  if(pendingPhoto!==null)e.photo=pendingPhoto;
+  if(pendingPhoto!==null){e.photo=edPhotos[0]||"";e.more=edPhotos.slice(1)}
   const i=S.posts.findIndex(p=>p.id===e.id);if(i>=0)S.posts[i]=e;else S.posts.push(e);
   save();$("#dlg").close();render();toast(editing.isNew?"Post added":"Post saved");editing=null;
 });
-$("#dlgForm").addEventListener("dragover",ev=>{if(ev.target.closest("#drop"))ev.preventDefault()});
-$("#dlgForm").addEventListener("drop",ev=>{const d=ev.target.closest("#drop");const f=ev.dataTransfer&&ev.dataTransfer.files[0];if(!d||!f)return;ev.preventDefault();resizeImage(f,520,u=>{pendingPhoto=u;const old=d.querySelector("span,img");if(old)d.removeChild(old);const im=document.createElement("img");im.src=u;im.alt="";d.prepend(im)})});
+$("#dlgForm").addEventListener("dragover",ev=>{if(ev.target.closest("#phBox"))ev.preventDefault()});
+$("#dlgForm").addEventListener("drop",ev=>{const d=ev.target.closest("#phBox");const fl=ev.dataTransfer&&ev.dataTransfer.files;if(!d||!fl||!fl.length)return;ev.preventDefault();addEdPhotos(fl)});
 $("#dlgForm").addEventListener("change",ev=>{
   if(ev.target.id==="eStatus"){const po=ev.target.value==="Posted";$("#resBox").hidden=!po;$("#resHint").hidden=po}
-  if(ev.target.id==="ePhoto"&&ev.target.files[0]){resizeImage(ev.target.files[0],520,u=>{pendingPhoto=u;$("#drop").querySelector("span,img")?.remove();const im=document.createElement("img");im.src=u;im.alt="";$("#drop").prepend(im)})}
+  if(ev.target.id==="ePhoto"&&ev.target.files.length){addEdPhotos(ev.target.files)}
 });
 
 
@@ -1318,7 +1371,7 @@ function dataUrlToBlob(u){const [h,b]=u.split(",");const mime=(h.match(/data:([^
 async function uploadPending(){
   if(!sb||!user)return false;let changed=false;
   const jobs=[];
-  S.posts.forEach(p=>{if(p.photo&&p.photo.startsWith("data:"))jobs.push([p,"photo",p.id])});
+  S.posts.forEach(p=>{if(p.photo&&p.photo.startsWith("data:"))jobs.push([p,"photo",p.id]);(p.more||[]).forEach((v,i)=>{if(v&&v.startsWith("data:"))jobs.push([p.more,i,p.id+"-"+(i+2)])})});
   if(S.settings.avatar&&S.settings.avatar.startsWith("data:"))jobs.push([S.settings,"avatar","avatar"]);
   for(const [obj,f,name] of jobs){
     const u=obj[f];const blob=dataUrlToBlob(u);const ext=blob.type==="image/jpeg"?"jpg":blob.type==="image/png"?"png":"webp";
@@ -1330,7 +1383,7 @@ async function uploadPending(){
 }
 async function signPhotos(){
   if(!sb||!user)return;
-  const paths=[];S.posts.forEach(p=>{if(p.photo&&p.photo.startsWith("sb:")&&!SIGNED[p.photo.slice(3)])paths.push(p.photo.slice(3))});
+  const paths=[];S.posts.forEach(p=>allPhotos(p).forEach(v=>{if(v.startsWith("sb:")&&!SIGNED[v.slice(3)])paths.push(v.slice(3))}));
   const a=S.settings.avatar;if(a&&a.startsWith("sb:")&&!SIGNED[a.slice(3)])paths.push(a.slice(3));
   if(!paths.length)return;
   for(let i=0;i<paths.length;i+=100){const {data}=await sb.storage.from("photos").createSignedUrls(paths.slice(i,i+100),60*60*24*7);(data||[]).forEach(d=>{if(d.signedUrl)SIGNED[d.path]=d.signedUrl})}
@@ -1463,7 +1516,10 @@ document.addEventListener("click",ev=>{
   else if(a==="wsample"){S.welcomed=true;save();$("#welcome").hidden=true;render();toast("Enjoy the tour. Start your own planner from the banner.")}
   else if(a==="wclose"){$("#welcome").hidden=true}
   else if(a==="close"){$("#dlg").close();editing=null}
-  else if(a==="rmphoto"){pendingPhoto="";$("#drop").innerHTML=`<span>Add the post photo<br><small>Click or drop an image</small></span><input type="file" accept="image/*" id="ePhoto" aria-label="Post photo">`;b.remove()}
+  else if(a==="phdel"){edPhotos.splice(+b.dataset.i,1);pendingPhoto=true;drawPhotos(Math.max(0,+b.dataset.i-1))}
+  else if(a==="phcover"){const [v]=edPhotos.splice(+b.dataset.i,1);edPhotos.unshift(v);pendingPhoto=true;drawPhotos(0);toast("Cover photo changed")}
+  else if(a==="phshow"){const tr=$("#phBox .ph-track");if(tr)tr.scrollTo({left:tr.clientWidth*(+b.dataset.i),behavior:"smooth"})}
+  else if(a==="phgo"){const tr=$("#phBox .ph-track");if(tr){const n=edPhotos.length,i=(Math.round(tr.scrollLeft/tr.clientWidth)+Number(b.dataset.d)+n)%n;tr.scrollTo({left:tr.clientWidth*i,behavior:"smooth"})}}
   else if(a==="askdel"){$("#delBox").innerHTML=`Delete this post? <button type="button" class="btn danger sm" data-act="del">Yes, delete</button><button type="button" class="btn ghost sm" data-act="nodel">Keep</button>`}
   else if(a==="nodel"){$("#delBox").innerHTML=`<button type="button" class="btn danger sm" data-act="askdel">${ICON.trash} Delete</button>`}
   else if(a==="del"&&editing){S.posts=S.posts.filter(p=>p.id!==editing.p.id);save();$("#dlg").close();editing=null;render();toast("Post deleted")}
