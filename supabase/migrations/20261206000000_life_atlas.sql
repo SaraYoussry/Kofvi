@@ -1,0 +1,5 @@
+-- Life Atlas 2027 (kofvi.com/planner/life/).
+-- Nothing new to create: the plan uses the existing planners table (product 'life-atlas')
+-- and photos use the existing private planner-files bucket (from the ADHD planner migration).
+-- The Etsy access code is added separately (not stored in this public repo):
+-- insert into public.access_codes (code, product, note) values ('KOFVI-LIFE-.....', 'life-atlas', 'Life Atlas 2027 Etsy PDF');
