@@ -17,7 +17,7 @@ html body[data-theme="chambray"][data-look="persdk"]:not(#_){
 /* italic serif display type, like the swatch: page titles, section titles and card titles */
 html body[data-theme="chambray"]:not(#_) :is(h1,h2,.bandhd h3,.chapter>div>h3,.cdh>b){font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:500!important;letter-spacing:-.01em!important}
 html body[data-theme="chambray"]:not(#_) h1{font-weight:500!important}
-html body[data-theme="chambray"]:not(#_) .stck{background:#79A3C3!important;border-color:#79A3C3!important}
+html body[data-theme="chambray"]:not(#_) .ststep.done .stck{background:#79A3C3!important;border-color:#79A3C3!important}
 /* main Add button in espresso so its label reads clearly; chambray stays the accent */
 html body[data-theme="chambray"][data-look="pers"]:not(#_) .qabtn{background:#3A2119!important;color:#F6EDE4!important;box-shadow:0 8px 20px -10px rgba(58,33,25,.55)!important}
 html body[data-theme="chambray"][data-look="pers"]:not(#_) .qabtn kbd{background:#ffffff22!important;color:#EBCDB7!important}
