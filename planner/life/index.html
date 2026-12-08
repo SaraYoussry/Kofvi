@@ -853,6 +853,19 @@ textarea.j{background:#FBFAF8;border-color:#EEEAE4;min-height:132px}
 #app[data-pal=latte] .txcard{background:#F3EAE2!important}#app[data-pal=latte] .jarcard{background:#E2ECF6!important}
 @media(max-width:700px){.catwrap{flex-direction:column;align-items:center}.cattab{width:100%}.tx thead{display:none}}
 .gfill{display:block;width:100%;margin:6px 0 10px;background:#fff;border:1px dashed rgba(60,40,20,.25);border-radius:12px;padding:9px 12px;font-weight:700;font-size:13px;color:#3B271D;text-align:left}.gfill:hover{background:#3B271D;color:#fff}
+
+.sgrid{margin-top:12px;background:#fff;border-radius:16px;padding:10px 12px;overflow:hidden}
+.sg-h,.sg-r{display:grid;grid-template-columns:minmax(120px,1.4fr) repeat(var(--n),minmax(0,1fr)) 40px;gap:4px;align-items:center}
+.sg-h span{font-size:10.5px;font-weight:800;color:#7A6B60;text-align:center;line-height:1.1}.sg-h span b{display:block;font-size:12px;color:#3B271D}.sg-h span.td b{background:#3B271D;color:#fff;border-radius:99px;width:20px;height:20px;line-height:20px;margin:1px auto 0}
+.sg-h span:first-child,.sg-n{text-align:left}.sg-h span:last-child,.sg-t{text-align:right}
+.sg-r{padding:5px 0;border-top:1px solid rgba(60,40,20,.06)}.sg-n{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sg-n i{font-style:normal;font-size:16px}
+.sg-c{height:24px;width:24px;max-width:100%;justify-self:center;border-radius:50%;background:#F4EEE7;border:0;transition:transform .15s}.sg-c:hover{transform:scale(1.15);background:#E9DFD4}.sg-c.td{box-shadow:inset 0 0 0 1.5px #3B271D}.sg-c.on{background:var(--c);box-shadow:0 2px 6px rgba(60,40,20,.15)}
+.sg-t{font-family:'Instrument Serif',serif;font-size:20px}
+.symq{align-items:center}.symq button.on{background:#3B271D;color:#fff;border-color:#3B271D}
+.symn{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:#5C4E44}.symn b{color:#3B271D}
+@media(max-width:700px){.sg-h .old,.sg-r .old{display:none}.sg-h,.sg-r{grid-template-columns:minmax(96px,1.3fr) repeat(7,minmax(0,1fr)) 26px}.sg-n{font-size:12px}}
+.sg-c{height:auto;aspect-ratio:1;width:100%;max-width:24px}.sg-n i{width:20px;flex:none;text-align:center}
+@media(max-width:700px){.sg-c{max-width:22px}.sg-n{gap:5px}}
 </style></head><body>
 <div id="pv">Sample preview <span class="seg"><button class="on" data-pv="desk">Computer</button><button data-pv="phone">Phone</button></span><button data-reset style="text-decoration:underline;font-weight:600">Reset sample</button></div>
 <div id="frame" class="desk"><div id="app"><div class="shell"><aside class="side" id="side"></aside><main id="main"></main></div>
@@ -1195,7 +1208,7 @@ const XS=()=>{const L=S.L||(S.L={});if(S.sample&&!S._st){S._st=1;S.tasks.slice(0
  d('r_Bathroom',[{t:'Scrub the shower',s:'Weekly',done:false},{t:'New towels out',s:'Weekly',done:true}]);
  d('am',[{t:'Glass of water',done:true},{t:'Make the bed',done:true},{t:'Stretch 5 min',done:false},{t:'Check today’s big three',done:false}]);
  d('pm',[{t:'Tidy for 10 min',done:false},{t:'Lay out tomorrow’s clothes',done:false},{t:'Phone on charge outside bedroom',done:false},{t:'Read 10 pages',done:false}]);
- d('sym',[{t:'Cramps',s:'mild',d:ymd(dadd(-2))},{t:'Low energy',s:'after lunch',d:ymd(dadd(-4))},{t:'Headache',s:'',d:ymd(dadd(-9))}]);
+ d('sym',[[0,'Low energy'],[2,'Cramps','mild'],[3,'Cramps'],[3,'Bloating'],[4,'Low energy','after lunch'],[6,'Headache'],[7,'Trouble sleeping'],[9,'Headache'],[10,'Low energy'],[12,'Cravings']].map(([o,t,n])=>({t,s:n||'',d:ymd(dadd(-o))})));
  d('plants',[{t:'Monstera',s:'Every Sunday',done:true},{t:'Pothos',s:'Every 10 days',done:false},{t:'Herb pots',s:'Every 2 days',done:false}]);
  d('pets',[{t:'Luna: flea + tick meds',s:'1st of every month',done:true},{t:'Luna: vet check-up',s:'Jan 14, 10:30 AM',done:false},{t:'Order cat food',s:'Every 3 weeks',done:false}]);
  d('learn',[{t:'Watercolor basics',s:'Lesson 4 of 10'},{t:'Spanish on the go',s:'Day 23 streak'}]);
@@ -1216,11 +1229,20 @@ const SEC=t=>`<h3 class="sh sec">${t}</h3>`;
 const hubOf=id=>HUBS.find(h=>h.id===id);
 
 const SYMS=['Headache','Cramps','Bloating','Low energy','Back pain','Anxious','Cravings','Breakouts','Trouble sleeping'];
-function symCard(){XS();const L=S.L.sym||(S.L.sym=[]),cut=ymd(dadd(-30)),rec=L.filter(x=>x.d&&x.d>=cut),cnt={};rec.forEach(x=>cnt[x.t]=(cnt[x.t]||0)+1);const top=Object.entries(cnt).filter(e=>e[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,4);
- return `<div class="card symc"><div class="lbl">Symptoms <span class="tiny">tap one to log it for today</span></div><div class="symq">${SYMS.map(t=>`<button data-sym="${esc(t)}">${esc(t)}</button>`).join('')}</div>
- <div class="chead" style="margin-top:12px">${rec.length?`${rec.length} logged in the last 30 days${top.length?' · most often: '+top.map(([t,n])=>`${esc(t)} (${n})`).join(', '):''}`:'Nothing logged in the last 30 days'}</div>
- <div class="ll">${L.slice(0,6).map((x,i)=>`<div class="lrow"><div class="lt"><b>${esc(x.t)}</b><small>${x.d?DAYN[pd(x.d).getDay()].slice(0,3)+' · '+MON[pd(x.d).getMonth()].slice(0,3)+' '+pd(x.d).getDate():''}${x.s?' · '+esc(x.s):''}</small></div><button class="vdel" data-ld="sym|${i}" aria-label="Remove">×</button></div>`).join('')}</div>
- <form class="vadd" data-la="sym"><input placeholder="Something else…" aria-label="Symptom"><input placeholder="Notes, e.g. mild" aria-label="Notes"><button class="btn sm">Log</button></form></div>`}
+const SYME={Headache:'🤕',Cramps:'😣',Bloating:'🎈','Low energy':'🪫','Back pain':'💢',Anxious:'😟',Cravings:'🍫',Breakouts:'🫧','Trouble sleeping':'🌙'};
+const SYMC=['#C98B7A','#8EAFD0','#B9A0C9','#D4B06A','#9DBB93','#D79AA8','#A08670','#7FB3AE','#9AA6C9'];
+function symCard(){XS();const L=S.L.sym||(S.L.sym=[]),N=14,days=Array.from({length:N},(_,k)=>ymd(dadd(-(N-1-k)))),first=days[0];
+ const rec=L.filter(x=>x.d&&x.d>=first),names=[...new Set([...rec.map(x=>x.t),...(S.symPin||[])])].sort((a,b)=>{const ia=SYMS.indexOf(a),ib=SYMS.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
+ const cnt=n=>rec.filter(x=>x.t===n).length,top=names.slice().sort((a,b)=>cnt(b)-cnt(a))[0];
+ const col=n=>{const k=SYMS.indexOf(n);return SYMC[(k<0?n.length:k)%SYMC.length]};
+ const head=rec.length?`${rec.length} time${rec.length===1?'':'s'} in the last 2 weeks${top&&cnt(top)>1?` · most often ${esc(top)} (${cnt(top)} days)`:''}`:'Nothing logged in the last 2 weeks. Tap a symptom below when you feel it.';
+ const notes=L.filter(x=>x.s&&x.d>=first).slice(0,3);
+ return `<div class="card symc"><div class="lbl">Symptoms <span class="tiny">last 2 weeks · tap a day to add or remove</span></div><div class="chead">${head}</div>
+ ${names.length?`<div class="sgrid" style="--n:${N}"><div class="sg-h"><span></span>${days.map((d,k)=>{const x=pd(d);return `<span class="${k<N-7?'old':''} ${d===ymd(TODAY)?'td':''}">${'SMTWTFS'[x.getDay()]}<b>${x.getDate()}</b></span>`}).join('')}<span>Days</span></div>
+ ${names.map(n=>`<div class="sg-r"><span class="sg-n"><i>${SYME[n]||'🔹'}</i>${esc(n)}</span>${days.map((d,k)=>{const on=rec.some(x=>x.t===n&&x.d===d);return `<button class="sg-c ${k<N-7?'old':''} ${on?'on':''} ${d===ymd(TODAY)?'td':''}" data-symc="${esc(n)}|${d}" aria-label="${esc(n)} ${d}" style="--c:${col(n)}"></button>`}).join('')}<span class="sg-t">${cnt(n)}</span></div>`).join('')}</div>`:''}
+ <div class="symq"><span class="tiny mute">Log for today:</span>${SYMS.map(t=>{const on=L.some(x=>x.t===t&&x.d===ymd(TODAY));return `<button class="${on?'on':''}" data-symc="${esc(t)}|${ymd(TODAY)}">${SYME[t]} ${esc(t)}</button>`}).join('')}</div>
+ ${notes.length?`<div class="symn">${notes.map(x=>`<span><b>${MON[pd(x.d).getMonth()].slice(0,3)} ${pd(x.d).getDate()}</b> ${esc(x.t)}: ${esc(x.s)}</span>`).join('')}</div>`:''}
+ <form class="vadd" data-la="sym"><input placeholder="Something else, e.g. Dizzy" aria-label="Symptom"><input placeholder="Note, e.g. mild, after lunch" aria-label="Notes"><button class="btn sm">Log today</button></form></div>`}
 /* PRODUCTIVITY */
 let FT={left:25*60,len:25,run:false,iv:null};
 const ftTxt=()=>`${String(Math.floor(FT.left/60)).padStart(2,'0')}:${String(FT.left%60).padStart(2,'0')}`;
@@ -1454,7 +1476,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go]
  if(d.pv){S.pv=d.pv;save();render();return}
  if(d.pm!=null){S.pmOff=d.pm==='0'?0:(S.pmOff||0)+(+d.pm);save();render();return}
  if(d.pday){const t0=dadd(-TODAY.getDay()),p=pd(d.pday);S.wOff=Math.round((new Date(p.getFullYear(),p.getMonth(),p.getDate()-p.getDay())-t0)/6048e5);S.pv='week';save();render();return}
- if(d.sym){XS();change(()=>S.L.sym.unshift({t:d.sym,s:'',d:ymd(TODAY)}),d.sym+' logged for today');return}
+ if(d.symc){XS();const [n,dd]=d.symc.split('|'),L=S.L.sym,ix=L.findIndex(x=>x.t===n&&x.d===dd);change(()=>{if(ix>=0)L.splice(ix,1);else L.unshift({t:n,s:'',d:dd})},ix>=0?n+' removed':n+' logged');return}
  if(d.txall){S.txAll=!S.txAll;save();render();return}
  if(d.w!=null){S.wOff=d.w==='0'?0:S.wOff+(+d.w);save();render();return}
  if(d.lim!=null){const c=S.cats[+d.lim];modal(`<div class="in"><h2>${esc(c.n)} <span class="it">limit</span></h2><form id="limf" class="fld">Monthly limit<input name="v" inputmode="decimal" value="${c.l}"></form><button class="btn" form="limf">Save</button></div>`);$('#limf').onsubmit=ev=>{ev.preventDefault();const v=parseFloat($('#limf [name=v]').value);if(v>0){change(()=>c.l=v,'Limit saved');closeM()}};return}
