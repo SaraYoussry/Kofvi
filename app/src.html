@@ -715,6 +715,39 @@ html[data-style="bold"] .ribbon .btn{background:var(--blush);color:#2E2E31}
 .ph-add input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .ph-hint{font-size:12px;color:var(--muted);margin:6px 0 0}.ph-size{font-size:11px;opacity:.85}
 @media (max-width:700px){#phBox{width:100%;max-width:340px;margin:0 auto}}
+/* what's new pop-up (Dec 2026: several photos per post) */
+#wnWrap{position:fixed;inset:0;z-index:70;background:rgba(31,47,92,.42);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#wnWrap[hidden]{display:none}
+.wnbox{position:relative;background:var(--paper);width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:30px 30px 24px;box-shadow:0 30px 60px -20px rgba(20,20,50,.5);animation:wnin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes wnin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.wnbox>.tape{top:-12px;left:50%;margin-left:-48px;transform:rotate(-2deg)}
+.wnx{position:absolute;right:12px;top:12px;width:36px;height:36px;border:0;background:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer}
+.wnkick{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--rose);padding:5px 11px;border-radius:999px}
+.wnbox h2{font-size:clamp(26px,4vw,34px);line-height:1.05;margin:12px 0 6px;padding-right:24px}
+.wnbox h2 em{font-family:var(--accent);color:var(--rose)}
+.wnlead{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.wnpics{position:relative;height:190px;margin:4px auto 18px;width:260px}
+.wnpics figure{position:absolute;top:10px;width:126px;aspect-ratio:4/5;margin:0;background:#fff;padding:5px;box-shadow:0 6px 18px rgba(20,20,50,.22)}
+.wnpics figure img{width:100%;height:100%;object-fit:cover;display:block}
+.wnpics figure:nth-child(1){left:2px;transform:rotate(-8deg)}
+.wnpics figure:nth-child(2){left:120px;transform:rotate(7deg)}
+.wnpics figure:nth-child(3){left:61px;top:0;transform:rotate(-1deg);z-index:2}
+.wnpics .multi{right:9px;top:9px}
+.wnpics .wndots{position:absolute;z-index:3;left:0;right:0;bottom:-2px;display:flex;justify-content:center;gap:5px}
+.wnpics .wndots i{width:7px;height:7px;border-radius:50%;background:var(--sky)}.wnpics .wndots i:first-child{background:var(--navy)}
+.wnlist{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.wnlist li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;line-height:1.4}
+.wnlist li b{display:block;color:var(--navy)}
+.wnlist .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blush);color:var(--rose-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-top:1px}
+.wnfoot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}
+@media (max-width:520px){.wnbox{padding:26px 18px 18px}.wnpics{transform:scale(.88);margin-top:-6px;margin-bottom:8px}}
+.frq{margin-top:16px;padding:14px;border:1.5px dashed var(--sky);background:#F6F8FC}
+.frq label{display:block;font-size:14.5px;color:var(--navy);margin-bottom:6px}.frq .hint{font-weight:400;color:var(--muted);font-size:12.5px}
+.frq textarea{width:100%;resize:vertical;min-height:70px}
+.frqbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:8px;flex-wrap:wrap}
+.frqmsg{flex:1;min-width:160px;font-size:13px;color:var(--rose-ink)}
+.setcard .frq{margin-top:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 
 <div class="app">
@@ -743,6 +776,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const PRODUCT="social-media-planner";
 const DEMO=/[?&]demo\b/.test(location.search);
 const KEY=DEMO?"kofvi-social-demo":"miarose-planner-v1";
+const WNVER="2026-12-photos",WNKEY="kofvi-social-new";
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const STATUSES=["Idea","Writing","Creating","Scheduled","Posted"];
@@ -1229,6 +1263,7 @@ function vStudio(){
         <label class="full">Post types<textarea class="inp" id="sTypes">${esc(s.types.join(", "))}</textarea></label>
         <label class="full">Content pillars<textarea class="inp" id="sPill">${esc(s.pillars.join(", "))}</textarea></label>
       </div></section>
+    <section class="setcard wide paper"><h2 style="font-size:24px">Suggest a feature</h2><p style="margin:6px 0 10px;color:var(--muted);max-width:70ch">Missing something? I read every idea and add the most-wanted ones to the planner.</p><div class="frq"><label for="frStudio"><span class="sr">Your idea</span></label><textarea class="inp" id="frStudio" maxlength="2000" rows="3" placeholder="Tell me what would make your planning easier..."></textarea><div class="frqbar"><span class="frqmsg" aria-live="polite"></span><button type="button" class="btn sm" data-fr="frStudio">Send my idea</button></div></div></section>
     <section class="setcard wide paper grid-paper torn"><span class="tape cream" style="top:-12px;left:50%"></span>
       ${window.__cloud&&user?`<div class="acct"><span>Signed in as <b>${esc(user.email||"")}</b>. Your planner syncs to this account on every device.</span><button class="btn ghost sm" data-act="signout">Sign out</button></div>`:""}
       <h2 style="font-size:24px">Keep your plan safe</h2>
@@ -1348,7 +1383,7 @@ function showWelcome(focusForm){
 function startOwn(brand,handle){
   const keep=S.settings;
   const tags=sample().hashtags.filter(h=>["Branding","Behind the scenes","Tips"].includes(h.name));
-  S={v:1,isSample:false,welcomed:true,settings:{brand,handle:handle?(handle.startsWith("@")?handle:"@"+handle):"",bio:"",today:"",weekStart:keep.weekStart??1,avatar:"",platforms:keep.platforms,types:keep.types,pillars:keep.pillars},posts:[],ideas:[],hashtags:tags};
+  S={v:1,isSample:false,welcomed:true,seenNew:WNVER,settings:{brand,handle:handle?(handle.startsWith("@")?handle:"@"+handle):"",bio:"",today:"",weekStart:keep.weekStart??1,avatar:"",platforms:keep.platforms,types:keep.types,pillars:keep.pillars},posts:[],ideas:[],hashtags:tags};
   save();calMonth=resMonth=null;postFilter={month:null,status:"All",platform:"All"};$("#welcome").hidden=true;
   if(location.hash!=="#today")location.hash="today";else render();
   toast("Your planner is ready. Plan your first post!");
@@ -1574,5 +1609,52 @@ $("#dlg").addEventListener("close",()=>{editing=null});
 window.addEventListener("hashchange",route);
 if(!DEMO&&CFG.supabaseUrl&&CFG.supabaseKey&&window.supabase){route();$("#welcome").innerHTML='<div class="wcard"><p class="lead">Opening your planner…</p></div>';$("#welcome").hidden=false;cloudBoot()}
 else{if(DEMO)S.welcomed=true;save();route();if(!S.welcomed)showWelcome(false);}
+/* ---------- feature ideas ("Suggest a feature"), saved to Supabase feature_requests ---------- */
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-fr]");if(!b)return;
+  const ta=document.getElementById(b.dataset.fr),box=b.closest(".frq"),msg=box.querySelector(".frqmsg");const text=(ta.value||"").trim();
+  if(text.length<3){msg.textContent="Write a few words first.";ta.focus();return}
+  if(DEMO||!sb||!user){msg.textContent="This is the demo, so nothing was sent. In your own planner it goes straight to me.";return}
+  b.disabled=true;b.textContent="Sending…";msg.textContent="";
+  const {error}=await sb.from("feature_requests").insert({product:PRODUCT,email:user.email||null,message:text.slice(0,2000)});
+  b.disabled=false;b.textContent="Send my idea";
+  if(error){msg.textContent="Couldn't send it right now. Check your connection and try again.";return}
+  ta.value="";msg.textContent="Thank you! I got your idea 💕";toast("Thanks for your idea!")});
+
+/* ---------- what's new (Dec 2026): one-time pop-up for people who already use the planner.
+   New planners never see it (startOwn marks it seen). ?whatsnew shows it, for testing. ---------- */
+function wnSeen(){try{return S.seenNew===WNVER||localStorage.getItem(WNKEY)===WNVER}catch(e){return S.seenNew===WNVER}}
+function wnMark(){S.seenNew=WNVER;try{localStorage.setItem(WNKEY,WNVER)}catch(e){}save()}
+function wnDraw(){let w=$("#wnWrap");if(!w){w=document.createElement("div");w.id="wnWrap";document.body.appendChild(w)}
+  const mine=S.posts.map(photo).filter(Boolean).slice(-3),pics=mine.length===3?mine:[PHOTOS.p05,PHOTOS.p09,PHOTOS.p02];
+  w.innerHTML=`<div class="wnbox paper" role="dialog" aria-modal="true" aria-labelledby="wnT"><span class="tape"></span><button type="button" class="wnx" data-wn="close" aria-label="Close">×</button>
+    <span class="wnkick">New update</span>
+    <h2 id="wnT">Your posts can now hold <em>more than one photo</em></h2>
+    <p class="wnlead">Perfect for carousels. Everything you planned is safe and right where you left it.</p>
+    <div class="wnpics" aria-hidden="true">${pics.map((u,i)=>`<figure><img src="${u}" alt="">${i===2?`<span class="multi">3</span>`:""}</figure>`).join("")}<div class="wndots"><i></i><i></i><i></i></div></div>
+    <ul class="wnlist">
+      <li><span class="n">1</span><span><b>Add up to 10 photos</b>Open any post and tap the + under the photo. You can pick several at once.</span></li>
+      <li><span class="n">2</span><span><b>Swipe through them</b>Swipe or use the arrows to see every photo in the post.</span></li>
+      <li><span class="n">3</span><span><b>Choose your cover</b>Tap "Cover" on any photo. The cover shows in your calendar and feed preview.</span></li>
+      <li><span class="n">4</span><span><b>A truer feed preview</b>Your grid now shows taller 3:4 tiles, like Instagram profiles do today.</span></li>
+    </ul>
+    <div class="frq"><label for="frWn"><b>Is there a feature you'd love?</b> <span class="hint">Optional</span></label><textarea class="inp" id="frWn" maxlength="2000" rows="3" placeholder="Tell me what would make your planning easier..."></textarea><div class="frqbar"><span class="frqmsg" aria-live="polite"></span><button type="button" class="btn sm" data-fr="frWn">Send my idea</button></div></div>
+    <div class="wnfoot"><button type="button" class="btn ghost" data-wn="close">Got it</button><button type="button" class="btn pink" data-wn="try">${ICON.plus} Plan a carousel</button></div></div>`;
+  w.hidden=false}
+function wnClose(){const w=$("#wnWrap");if(w){w.hidden=true;w.innerHTML=""}wnMark()}
+document.addEventListener("click",ev=>{const w=$("#wnWrap");if(!w||w.hidden)return;
+  if(ev.target===w){wnClose();return}
+  const b=ev.target.closest("[data-wn]");if(!b)return;
+  if(b.dataset.wn==="close")wnClose();
+  else if(b.dataset.wn==="try"){wnClose();const types=S.settings.types||[];openEditor(P(todayIso(),"12:00",S.settings.platforms[0],types.includes("Carousel")?"Carousel":types[0],S.settings.pillars[0],"Idea","","","","",true),true)}});
+document.addEventListener("keydown",ev=>{const w=$("#wnWrap");if(ev.key==="Escape"&&w&&!w.hidden)wnClose()});
+{const force=/[?&]whatsnew\b/.test(location.search);let tries=0;
+ const t=setInterval(()=>{if(++tries>60){clearInterval(t);return}
+  try{
+    const wel=$("#welcome");if((wel&&!wel.hidden)||$("#dlg").open||pulling)return;
+    if(force){clearInterval(t);wnDraw();return}
+    if(DEMO||wnSeen()){clearInterval(t);return}
+    if(!S.welcomed)return;
+    if(window.__cloud&&!granted)return;
+    clearInterval(t);wnDraw()}catch(e){}},700)}
 })();
 </script>
