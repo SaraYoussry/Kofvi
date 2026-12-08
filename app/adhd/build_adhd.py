@@ -23,6 +23,10 @@ src+='\n<style id="cycle">'+(cyd/"cycle.css").read_text(encoding="utf-8")+'</sty
 exd=root/"app/adhd/extras"
 src=src.replace('\nreadHash();\n','\n'+(exd/"extras.js").read_text(encoding="utf-8")+'\nreadHash();\n')
 src+='\n<style id="extras">'+(exd/"extras.css").read_text(encoding="utf-8")+'</style>'
+# What's new pop-up for people already using the planner (Sara 2026-12-08): app/adhd/whatsnew/
+wnd=root/"app/adhd/whatsnew"
+src=src.replace('\nreadHash();\n','\n'+(wnd/"whatsnew.js").read_text(encoding="utf-8")+'\nreadHash();\n')
+src+='\n<style id="whatsnew">'+(wnd/"whatsnew.css").read_text(encoding="utf-8")+'</style>'
 # Chambray colour theme (Sara 2026-12-08): add it to the theme picker and layer its look on top (app/adhd/chambray/).
 T='["sun","Sunshine","#D99A00","#FFF3CC","#FFFCF0","#FFC93C"]]'
 assert src.count(T)==1

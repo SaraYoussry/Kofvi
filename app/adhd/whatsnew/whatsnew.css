@@ -1,0 +1,17 @@
+#wnWrap{position:fixed;inset:0;z-index:95;background:rgba(20,14,10,.42);display:grid;place-items:center;padding:16px;backdrop-filter:blur(2px)}
+#wnWrap[hidden]{display:none}
+.wnbox{position:relative;width:min(540px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);color:var(--ink);border-radius:26px;padding:24px 24px 20px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:frin .35s cubic-bezier(.2,.8,.2,1)}
+.wnx{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink);opacity:.6}
+.wnkick{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pri);background:color-mix(in srgb,var(--pri) 14%,transparent);border-radius:999px;padding:5px 12px}
+.wnbox h2{font-size:26px;line-height:1.15;margin:12px 0 4px;padding-right:30px}.wnbox h2 em{color:var(--pri)}
+.wnlead{font-size:14.5px;opacity:.75;margin:0 0 12px}
+.wnlist{display:grid;gap:8px}
+.wnit{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:11px 12px;border-radius:16px;background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink)}
+.wnit:hover{background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.wnit b,.wnlook b{display:block;font-size:15px}.wnit small,.wnlook small{display:block;font-size:13px;opacity:.72;line-height:1.35;margin-top:2px}
+.wnic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 18%,transparent);color:var(--pri)}
+.wnlook{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--pri) 45%,transparent)}
+.wnsw{display:flex;flex:none}.wnsw i{width:18px;height:18px;border-radius:50%;margin-left:-5px;border:2px solid var(--card)}.wnsw i:first-child{margin-left:0}
+.wnfoot{display:flex;justify-content:flex-end;margin-top:16px}
+.wnit .grow,.wnlook .grow{flex:1;min-width:0}
+@media (max-width:520px){.wnbox{padding:20px 16px 16px}.wnbox h2{font-size:22px}}
