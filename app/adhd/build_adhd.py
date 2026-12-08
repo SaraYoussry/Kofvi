@@ -14,6 +14,22 @@ head = ('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-co
 libs = ('<script src="/planner/config.js"></script>\n'
         '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>\n')
 assert src.startswith('<meta charset="utf-8">')
+# Period tracker (Sara 2026-12-08): Wellness > Period tracker, optional (app/adhd/cycle/).
+cyd=root/"app/adhd/cycle"
+assert src.count('\nreadHash();\n')==1
+src=src.replace('\nreadHash();\n','\n'+(cyd/"cycle.js").read_text(encoding="utf-8")+'\nreadHash();\n')
+src+='\n<style id="cycle">'+(cyd/"cycle.css").read_text(encoding="utf-8")+'</style>'
+# Chambray colour theme (Sara 2026-12-08): add it to the theme picker and layer its look on top (app/adhd/chambray/).
+T='["sun","Sunshine","#D99A00","#FFF3CC","#FFFCF0","#FFC93C"]]'
+assert src.count(T)==1
+src=src.replace(T,'["sun","Sunshine","#D99A00","#FFF3CC","#FFFCF0","#FFC93C"],["chambray","Chambray","#79A3C3","#E4EDF3","#F6F3EF","#8DB3D0"]]')
+chd=root/"app/adhd/chambray"
+R='\nreadHash();\n'
+assert src.count(R)==1
+src=src.replace(R,'\n'+(chd/"chambray.js").read_text(encoding="utf-8")+R)
+import sys; sys.dont_write_bytecode = True; sys.path.insert(0, str(chd)); import recolor
+src+='\n<style id="chambray-auto">'+recolor.build(src)+'</style>'
+src+='\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap">\n<style id="chambray">'+(chd/"chambray.css").read_text(encoding="utf-8")+'</style>\n'
 body = src.replace('<title>ADHD Life Planner App</title>', '<title>ADHD Life Planner · Kofvi</title>\n' + head, 1)
 i = body.index('<script>\n(functio')
 body = body[:i] + libs + body[i:]
