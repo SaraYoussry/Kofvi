@@ -1,0 +1,24 @@
+/* ===== CHAMBRAY edition (2026-12-08): chambray blue + espresso + glacier + bisque + clay, italic serif headings ===== */
+html body[data-theme="chambray"]:not(#_){--r:22px}
+html body[data-theme="chambray"][data-look="pers"]:not(#_){
+ --pri:#79A3C3;--pri2:#E4EDF3;--hi:#79A3C3;--hi2:#E4EDF3;--hi3:#D2E2EC;--hi4:#5F8DB1;--hand:#957662;--dk:#3A2119;
+ --ground:#F6F3EF;--dot:transparent;--card:#FFFFFF;--card2:#F3EEE9;--line:#EADFD5;--ink:#3A2119;--soft:#86705F;--faint:#C9B8A8;
+ --nav:#FFFFFF;--navpill:#E4EDF3;--navink:#6E5446;--power:#3A2119;--power2:#4A2E24;--powerink:#F6EDE4;
+ --lemon:#EBCDB7;--lemon2:#F5E6DA;--lemonink:#6B4A38;--orange:#79A3C3;--green:#3A2119;--purple:#3A2119;
+ --peach:#F2E2D3;--peachink:#6B4A38;--sky2:#E4EDF3;--skyink:#3E6A8F;--mint2:#E6EEF3;--lime:#EFE5DC;--limeink:#6B4A38;--purple2:#E4EDF3;--coral2:#F4E3D6;--cyan:#79A3C3;--cyan2:#D2E2EC;
+ --sh:0 1px 2px rgba(58,33,25,.05),0 10px 26px rgba(58,33,25,.07);--sh2:0 1px 2px rgba(58,33,25,.05),0 4px 12px rgba(58,33,25,.07)}
+html body[data-theme="chambray"][data-look="persdk"]:not(#_){
+ --pri:#8DB3D0;--pri2:#3A4652;--hi:#8DB3D0;--hi2:#3A4652;--hi3:#44525F;--hi4:#8DB3D0;--hand:#EBCDB7;--dk:#F6EDE4;
+ --ground:#22140F;--dot:transparent;--card:#2F1C15;--card2:#3A251C;--line:#4A3226;--ink:#F6EDE4;--soft:#C7B2A2;--faint:#7D6355;
+ --nav:#2F1C15;--navpill:#3A4652;--navink:#DCC8B8;--power:#170C08;--power2:#2A1811;--powerink:#F6EDE4;
+ --lemon:#4A3226;--lemon2:#3A251C;--lemonink:#EBCDB7;--orange:#8DB3D0;--green:#8DB3D0;--purple:#8DB3D0;
+ --peach:#45302A;--sky2:#3A4652;--mint2:#33393D;--lime:#3D2D24;--purple2:#3A4652;--coral2:#45302A;
+ --sh:none;--sh2:none}
+/* italic serif display type, like the swatch: page titles, section titles and card titles */
+html body[data-theme="chambray"]:not(#_) :is(h1,h2,.bandhd h3,.chapter>div>h3,.cdh>b){font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:500!important;letter-spacing:-.01em!important}
+html body[data-theme="chambray"]:not(#_) h1{font-weight:500!important}
+html body[data-theme="chambray"]:not(#_) .ststep.done .stck{background:#79A3C3!important;border-color:#79A3C3!important}
+/* main Add button in espresso so its label reads clearly; chambray stays the accent */
+html body[data-theme="chambray"][data-look="pers"]:not(#_) .qabtn{background:#3A2119!important;color:#F6EDE4!important;box-shadow:0 8px 20px -10px rgba(58,33,25,.55)!important}
+html body[data-theme="chambray"][data-look="pers"]:not(#_) .qabtn kbd{background:#ffffff22!important;color:#EBCDB7!important}
+html body[data-theme="chambray"][data-look="pers"]:not(#_) .btn:not(.ghost){background:#5F8DB1}
