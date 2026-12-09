@@ -27,6 +27,18 @@ src+='\n<style id="extras">'+(exd/"extras.css").read_text(encoding="utf-8")+'</s
 wnd=root/"app/adhd/whatsnew"
 src=src.replace('\nreadHash();\n','\n'+(wnd/"whatsnew.js").read_text(encoding="utf-8")+'\nreadHash();\n')
 src+='\n<style id="whatsnew">'+(wnd/"whatsnew.css").read_text(encoding="utf-8")+'</style>'
+# Calendar sync (Sara 2026-12-09): link Google/Outlook/Apple calendars in, private calendar link out,
+# better .ics file import, and a "use it like an app" bar on phones (app/adhd/calsync/).
+csd=root/"app/adhd/calsync"
+for a,b in [('<button data-act="icsout">${I("down",15)} Send to my phone calendar</button>',
+             '<button data-cs="open">${I("plan",15)} Sync with Google, Outlook or Apple</button><button data-act="icsout">${I("down",15)} Send to my phone calendar</button>'),
+            ('<b>Phone, Google or Outlook calendar</b><span>Download a calendar file of your plan, or import events</span></div><button class="btn sm" data-act="icsout">Export</button><label class="btn ghost sm" style="cursor:pointer">Import<input type="file" accept=".ics,text/calendar" id="icsIn" hidden></label>',
+             '<b>Google, Outlook or Apple Calendar</b><span>See your calendars here, and your planner in your calendar</span></div><button class="btn sm" data-cs="open">Set up sync</button>'),
+            ('Plan page → Add to my calendar, or import a .ics file','Settings → Calendar sync: link Google, Outlook or Apple Calendar')]:
+    assert src.count(a)==1, a
+    src=src.replace(a,b)
+src=src.replace('\nreadHash();\n','\n'+(csd/"calsync.js").read_text(encoding="utf-8")+'\nreadHash();\n')
+src+='\n<style id="calsync">'+(csd/"calsync.css").read_text(encoding="utf-8")+'</style>'
 # Chambray colour theme (Sara 2026-12-08): add it to the theme picker and layer its look on top (app/adhd/chambray/).
 T='["sun","Sunshine","#D99A00","#FFF3CC","#FFFCF0","#FFC93C"]]'
 assert src.count(T)==1
