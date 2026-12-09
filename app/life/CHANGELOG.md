@@ -2,6 +2,14 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.3 (Dec 10, 2026)
+- Planning week view is now an hour-by-hour grid with an all-day row.
+- Drag events to another day/time (Week, Month, Home Today's plan), pull the bottom edge to change the length. On phones: hold, then drag.
+- Tap an event to edit or delete it; click or drag an empty spot to add one. Synced events stay read-only.
+- Focus timer: tap the task name to rename it or pick one of today's tasks.
+- Hub tiles on Home: the icon no longer hides under the photo on hover.
+- Add a song list: Play / Remove aligned.
+
 ## 1.2 (Dec 10, 2026)
 - New Home: week strip, "Olivia, it's Wednesday" header, Start my day / Quick add / Word of the year / Focus, 4 tiles, big three + to-dos next to an hour-by-hour Today's plan.
 - Same band header on every hub page.
