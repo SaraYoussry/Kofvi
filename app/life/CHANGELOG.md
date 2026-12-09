@@ -2,6 +2,11 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.7 (Dec 10, 2026)
+- Edit everything (QA pass): tap any task (Home + Productivity), project card, book, goal (new Edit button; delete inside), brain-dump note or list item (routines, courses, maintenance, plants, pets, pantry, records, rooms…) to rename / change details / delete. Vision board captions open on tap (pencil no longer on top of the camera).
+- Fitness: several workouts on one day: "Workout 1 of 2" + tap a name to switch the card. Active tile shows % or ✓ and minutes left.
+- Sample "My goal right now" = Earn $3k per month. Phone: long amounts in Transactions no longer push the page sideways.
+
 ## 1.6 (Dec 10, 2026)
 - Fitness: workout days (Back day, Leg day, Gentle stretch…) with type tag, photo (or your own) and minutes. Repeat on chosen weekdays, one date, or no set day. Day strip, today's workout card, exercise list, streak / minutes / completed stats. Workouts show in the Planning week (all-day row) and in Home "My day".
 - Set logger: weight and reps with − / +, Complete set, automatic rest countdown (+15s / Skip), progress dots, finish summary (sets, time, lb lifted).
