@@ -2,6 +2,9 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.5 (Dec 10, 2026)
+- Recipes: tap a recipe for a full page (photo, ingredient checklist, numbered steps, notes, link). Add or edit recipes with your own photo, ingredients, steps and link. "Add to grocery list" sends the ingredients to Grocery.
+
 ## 1.4 (Dec 10, 2026)
 - Home "My day": Morning / During the day / Evening cards with routines, medicines (sorted by the time words in their note), habits, water, next meeting, mood and 3 reflection prompts (saved into journal history at midnight).
 - Calmer Growth: word of the year on a photo, photo on every goal (camera to use your own), one next small step per goal, life balance folded.
