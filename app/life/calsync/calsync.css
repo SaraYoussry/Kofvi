@@ -1,0 +1,103 @@
+/* Life Atlas calendar sync window (styles shared with the ADHD planner's) */
+#csWrap{--pri:#3B271D;--card:#FFFDFA;--ink:#231B16;font-family:"Inter Tight",system-ui,sans-serif}
+@keyframes frin{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.csbox .btn{display:inline-flex;align-items:center;gap:6px}
+.csclose{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:#F2E9DC;display:grid;place-items:center;color:#3B271D}
+.cskick{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8A6248}
+.csbox h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:32px}.csbox h2 em{font-style:italic;color:#8A6248}
+.wnlead{font-size:14.5px;color:#6B5A4D;line-height:1.5;margin:0 0 10px}
+.csx{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff}
+.csdot{background:#A9C6E3}
+.grow{flex:1;min-width:0}
+#csWrap{position:fixed;inset:0;z-index:96;background:rgba(20,14,10,.42);display:grid;place-items:center;padding:16px;backdrop-filter:blur(2px)}
+#csWrap[hidden]{display:none}
+.csbox{position:relative;width:min(600px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);color:var(--ink);border-radius:26px;padding:24px 24px 20px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:frin .35s cubic-bezier(.2,.8,.2,1)}
+.csbox h2{font-size:26px;line-height:1.15;margin:12px 0 8px;padding-right:30px}.csbox h2 em{color:var(--pri)}
+.csh{display:flex;align-items:center;gap:8px;font-size:16px;margin:18px 0 4px;color:var(--ink)}
+.csh svg{color:var(--pri)}
+.csbox .wnlead{margin-bottom:10px}
+.cslist{display:grid;gap:8px;margin-bottom:10px}
+.csit{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.csit b{display:block;font-size:15px}.csit small{display:block;font-size:13px;opacity:.75}
+.csit .grow,.csfile .grow,.csapp .grow{flex:1;min-width:0}
+.csdot{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18)}
+.cserr{color:#C0392B;opacity:1}
+.csform{display:grid;gap:10px;padding:12px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--pri) 45%,transparent)}
+.csform label>span,.cscol>span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.csform input[type=url],.csform input[name=n]{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 16%,transparent);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.csrow{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.csswatch{display:flex;gap:6px;padding-bottom:6px}
+.csswatch label{cursor:pointer}.csswatch input{position:absolute;opacity:0;pointer-events:none}
+.csswatch i{display:block;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.15)}
+.csswatch input:checked+i{box-shadow:0 0 0 2.5px var(--card),0 0 0 4.5px var(--pri)}
+.csswatch input:focus-visible+i{outline:2px solid var(--pri);outline-offset:3px}
+.csform .btn{justify-self:start}
+.csnote{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--pri) 10%,transparent);font-size:14px}
+.cshelp{margin:12px 0 4px;font-size:14px}
+.cshelp summary{cursor:pointer;font-weight:700;color:var(--pri);padding:6px 0}
+.cshelp>div{padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.cshelp>div b{font-size:14px}.cshelp p{margin:3px 0 0;line-height:1.45;opacity:.85}
+.cssmall{font-size:12.5px;opacity:.72;line-height:1.45;margin:8px 0 0}
+.csbtns{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.csbtns .btn{text-decoration:none}
+.cslink{display:flex;gap:8px;align-items:center}
+.cslink input{flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--ink);font:12.5px/1.2 ui-monospace,Menlo,monospace}
+.csinc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:14px}
+.csinc label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.cslinkbtn{background:none;border:0;padding:0;color:var(--pri);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.csfile{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.csfile b{display:block;font-size:15px}.csfile small{display:block;font-size:13px;opacity:.72}
+.csbox .ksteps{margin:8px 0 0;padding-left:22px;line-height:1.6}
+.csapp{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border-radius:18px;background:color-mix(in srgb,var(--pri) 12%,var(--card));border:1.5px solid color-mix(in srgb,var(--pri) 30%,transparent)}
+.csapp b{display:block;font-size:14.5px}.csapp small{display:block;font-size:12.5px;opacity:.75;line-height:1.3}
+.csappic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--pri);color:#fff}
+@media (max-width:520px){.csbox{padding:20px 16px 16px}.csbox h2{font-size:22px}.csbtns .btn{flex:1 1 100%;justify-content:center;text-align:center}}
+/* two tabs + numbered steps (Sara 2026-12-09: "too much is happening") */
+.cstabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent);margin:6px 0 16px}
+.cstabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:11px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);opacity:.7;background:none;border:0;cursor:pointer}
+.cstabs button[aria-selected="true"]{background:var(--card);opacity:1;box-shadow:0 1px 4px rgba(0,0,0,.12);color:var(--pri)}
+.csstep{display:flex;gap:12px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.cspanel>.csstep:first-of-type{border-top:0}
+.csn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;background:var(--pri);color:#fff}
+.cst{display:block;font-size:15.5px;margin:3px 0 8px}
+.cspick{display:flex;flex-wrap:wrap;gap:8px}
+.cspb{padding:9px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 16%,transparent);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.cspb[aria-pressed="true"]{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 14%,var(--card));color:var(--pri)}
+.csol{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.5}.csol li{margin:2px 0}
+.csbox .csform{border:0;padding:0;gap:8px}
+.csmsg{margin:0;font-size:13.5px;line-height:1.4}
+.cssub{font-size:13px;font-weight:700;opacity:.7;margin:0 0 4px}
+.csalt{font-size:13.5px;opacity:.8;margin:14px 0 0;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.csalt label.cslinkbtn{cursor:pointer}
+.cs0{margin-top:0}
+.csmore{margin:6px 0;font-size:14px;border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);padding-top:8px}
+.csmore summary,.cshelp summary{cursor:pointer;font-weight:700;color:var(--pri);padding:4px 0;border-radius:8px}
+.csmore summary:focus,.cshelp summary:focus{outline:none}.csmore summary:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.csmore .cslink{margin-top:6px}
+.csbtns{margin:0 0 4px}
+.cssync{position:absolute;top:3px;right:3px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);color:#1b1b1b;box-shadow:0 0 0 1px rgba(0,0,0,.12);pointer-events:none;z-index:1}
+.cs-synced{padding-right:18px!important}
+@media (max-width:520px){.cstabs button{font-size:13px;padding:9px 6px}.cstabs button svg{display:none}}
+.csok{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 14px;border-radius:16px;background:#E6F6EC;color:#14532D;border:1.5px solid #8FD3A8;animation:frin .3s ease}
+.csok b{display:block;font-size:15.5px}.csok small{display:block;font-size:13px;line-height:1.35;opacity:.9}
+.csokic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#22A55A;color:#fff}
+@media (max-width:520px){.csok{flex-wrap:wrap}.csok .btn{margin-left:46px}}
+#toast{z-index:99}
+.csdone{text-align:center;padding:18px 8px 6px}
+.csdoneic{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#22A55A;color:#fff;animation:frin .35s cubic-bezier(.2,.8,.2,1)}
+.csdone h3{font-size:21px;margin:0 0 6px}
+.csdone p{font-size:15px;line-height:1.5;margin:0 auto 16px;max-width:420px;opacity:.85}
+.csdone .btn{display:inline-flex;margin-bottom:10px}.csdone .cslinkbtn{display:block;margin:0 auto}
+.csform.busy{opacity:.7;pointer-events:none}
+.csbox .csmsg{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FDECEC!important;color:#9B1C1C!important;border:1.5px solid #F5B5B5;font-weight:600;opacity:1}
+.csbox .csmsg::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:#D93636;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;line-height:1}
+
+.csshot{margin:10px 0 12px;padding:0}.csshot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:#fff}.csshot figcaption{font-size:12.5px;opacity:.75;margin-top:6px}
+
+#csNote{position:fixed;inset:0;z-index:97;background:rgba(20,14,10,.38);display:grid;place-items:center;padding:16px}
+#csNote[hidden]{display:none}
+.csnbox{width:min(400px,100%);background:var(--card);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.28);text-align:center}
+.csnic{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:color-mix(in srgb,var(--pri) 16%,transparent);color:var(--pri)}
+.csnbox h3{margin:10px 0 6px;font-size:19px}.csnbox p{margin:0;font-size:14.5px;line-height:1.45;opacity:.85}
+.csnfoot{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.cs-synced{cursor:pointer}
