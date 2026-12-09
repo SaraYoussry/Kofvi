@@ -22,3 +22,4 @@
 .wnfoot{gap:8px}
 .card.wnset{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;text-align:left}.card.wnset>*{margin:0}
 .wnset .grow{flex:1;min-width:200px}.wnset b{display:block;font-size:15px}.wnset span:not(.wnic){display:block;font-size:13px;opacity:.72;margin-top:2px}
+body:has(#wnWrap:not([hidden])) #tourChip,body:has(#csWrap:not([hidden])) #tourChip,body:has(#csNote:not([hidden])) #tourChip{display:none!important}
