@@ -2365,6 +2365,26 @@ function nOpen(){const L=NOTI(),nw=new Set(nNew().map(x=>x.id));modal(`<div clas
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="noti"]');if(!b)return;e.stopPropagation();nOpen()},true);
 document.addEventListener('click',e=>{if(e.target.closest('.nrow'))closeM()});
 
+/* ===== edit anything (QA pass 2026-12-10: every item a buyer adds can be changed or removed) ===== */
+const ef=(n,l,v,o='')=>`<label>${l}<input name="${n}" value="${esc(v??'')}" ${o}></label>`;
+function editM(title,body,id,del){modal(`<div class="in"><h2>Edit <span class="it">${title}</span></h2><form id="anyf" class="fld evf" data-k="${id}">${body}<div class="evbtns"><button class="btn">Save</button>${del?`<button type="button" class="btn ghost evdel" data-anydel="${id}">Delete</button>`:''}<button type="button" class="btn ghost2" data-act="closem2">Cancel</button></div></form></div>`)}
+const ANY={
+ le:k=>{const [l,i]=k.split('|'),x=S.L[l][+i];return [x,`${ef('t','Name',x.t,'required')}${x.s!=null||1?ef('s','Details',x.s,'placeholder="optional"'):''}${x.tag!=null?ef('tag','Tag',x.tag):''}`,v=>{x.t=v.t;x.s=v.s||undefined;if(x.tag!=null)x.tag=v.tag},()=>S.L[l].splice(+i,1),'item']},
+ bk:k=>{const b=S.books[+k];return [b,`${ef('t','Title',b.t,'required')}${ef('a','Author',b.a)}${ef('p','Read so far (%)',b.p,'type="number" min="0" max="100" inputmode="numeric"')}`,v=>{b.t=v.t;b.a=v.a;b.p=Math.max(0,Math.min(100,+v.p||0))},()=>S.books.splice(+k,1),'book']},
+ pj:k=>{const p=S.projects.find(x=>x.id===k);return [p,`${ef('n','Project',p.n,'required')}<div class="evrow">${ef('due','Due',p.due,'placeholder="e.g. Jan 20"')}${ef('steps','Steps',p.steps,'type="number" min="0" inputmode="numeric"')}<label>Status<select name="s">${[['todo','To do'],['doing','In progress'],['done','Done']].map(([a,b])=>`<option value="${a}" ${p.s===a?'selected':''}>${b}</option>`).join('')}</select></label></div>`,v=>{p.n=v.n;p.due=v.due;p.steps=+v.steps||0;p.s=v.s},()=>{S.projects=S.projects.filter(x=>x!==p)},'project']},
+ tk:k=>{const t=S.tasks.find(x=>x.id===k);return [t,`${ef('t','Task',t.t,'required')}<div class="evrow"><label>Area<select name="a">${Object.keys(CAT).filter(c=>c!=='Synced').map(c=>`<option ${c===t.a?'selected':''}>${c}</option>`).join('')}</select></label>${ef('min','Minutes',t.min,'type="number" min="1" inputmode="numeric"')}<label>When<select name="when">${[['today','Today'],['later','Later'],['overdue','Carried over']].map(([a,b])=>`<option value="${a}" ${t.when===a?'selected':''}>${b}</option>`).join('')}</select></label></div>`,v=>{t.t=v.t;t.a=v.a;t.min=+v.min||10;t.when=v.when},()=>{S.tasks=S.tasks.filter(x=>x!==t)},'task']},
+ gl:k=>{const g=S.goals[+k];return [g,`${ef('t','Goal',g.t,'required')}<div class="evrow">${ef('v','Done so far',g.v,'type="number" min="0" inputmode="decimal"')}${ef('of','Target',g.of,'type="number" min="1" inputmode="decimal"')}${ef('u','Counted in',g.u,'placeholder="km, books, $"')}</div>${ef('next','Next small step',g.next)}`,v=>{g.t=v.t;g.v=+v.v||0;g.of=Math.max(1,+v.of||1);g.u=v.u;g.next=v.next},()=>{S.goals.splice(+k,1);S.gFocus=0},'goal']}};
+function anyOpen(type,k){const r=ANY[type](k);if(!r||!r[0])return;editM(r[4],r[1],type+':'+k,true)}
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('#mbox')&&!t.closest('[data-anydel]'))return;
+ const le=t.closest('[data-le]');if(le&&!t.closest('.cb,.vdel')){e.stopPropagation();anyOpen('le',le.dataset.le);return}
+ const bk=t.closest('[data-bke]');if(bk){e.stopPropagation();anyOpen('bk',bk.dataset.bke);return}
+ const pj=t.closest('[data-proj]');if(pj&&!document.body.classList.contains('caldrag')){e.stopPropagation();anyOpen('pj',pj.dataset.proj);return}
+ const tk=t.closest('[data-tke]');if(tk){e.stopPropagation();anyOpen('tk',tk.dataset.tke);return}
+ const gl=t.closest('[data-gedit]');if(gl){e.stopPropagation();anyOpen('gl',gl.dataset.gedit);return}
+ const dl=t.closest('[data-anydel]');if(dl){e.stopPropagation();const [ty,...kk]=dl.dataset.anydel.split(':');const r=ANY[ty](kk.join(':'));change(r[3],'Deleted · tap ↶ to undo');closeM();return}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-le],[data-bke],[data-tke]'))e.target.click()});
+document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='anyf')return;e.preventDefault();e.stopImmediatePropagation();const [ty,...kk]=f.dataset.k.split(':');const r=ANY[ty](kk.join(':'));const v={};f.querySelectorAll('[name]').forEach(x=>v[x.name]=x.value.trim());change(()=>r[2](v),'Saved');closeM()},true);
+
 /* render */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('#main [data-task],#main [data-hb],#main [data-gl],#main [data-mood],#main [data-wd],#main button,#main .hd,#main .cb');if(!b){window.__tap=null;return}const at=[...b.attributes].find(x=>x.name.startsWith('data-')&&x.name!=='data-tip');window.__tap=at?{k:at.name,v:at.value,t:Date.now()}:null},true);
 function render(){
