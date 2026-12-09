@@ -2,6 +2,16 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.6 (Dec 10, 2026)
+- Fitness: workout days (Back day, Leg day, Gentle stretch…) with type tag, photo (or your own) and minutes. Repeat on chosen weekdays, one date, or no set day. Day strip, today's workout card, exercise list, streak / minutes / completed stats. Workouts show in the Planning week (all-day row) and in Home "My day".
+- Set logger: weight and reps with − / +, Complete set, automatic rest countdown (+15s / Skip), progress dots, finish summary (sets, time, lb lifted).
+- Home: "My goal right now" sticky note next to the photos. Change it, mark it reached, and see the history with dates added, changed and reached.
+- Monthly backup (on by default): once a month the whole planner is saved to the buyer's private folder (planner-files/<user>/life/backups/YYYY-MM.json). If it fails (offline etc.), Home shows a reminder bar with Try again / Download a copy. Settings: on/off, Back up now, Restore a monthly backup.
+- Home: new default banner photos (suit + laptop bag mirror selfie, and a money / keys / passport still life).
+- Cycle card: clearer words ("cycle day 3", "Period · day 3", started date + next period date) and a "My cycle is usually N days · change" setting.
+- Medicines: Dose box + When dropdown (Morning / Midday / Evening); old "1000 IU · morning" text is split automatically.
+- Planning: hovering an empty hour shows its time; a click adds a 1-hour event on the hour.
+
 ## 1.5 (Dec 10, 2026)
 - Recipes: tap a recipe for a full page (photo, ingredient checklist, numbered steps, notes, link). Add or edit recipes with your own photo, ingredients, steps and link. "Add to grocery list" sends the ingredients to Grocery.
 
