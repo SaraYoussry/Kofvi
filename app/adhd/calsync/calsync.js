@@ -142,7 +142,7 @@ const PROV={
   "On a computer, open <b>Google Calendar › Settings</b> (button below).",
   "On the left, under <b>Settings for my calendars</b>, click the calendar you want.",
   "Scroll down to <b>Integrate calendar</b>.",
-  "Copy <b>Secret address in iCal format</b> (click the eye, then copy). Not the “Public URL” and not the page address."]},
+  "You'll see several links there. Copy the <b>last</b> one, <b>Secret address in iCal format</b>: click the eye, then copy. It has <b>private-</b> in it. (The “Public address” above it won't work.)"]},
  outlook:{n:"Outlook",open:["Open Outlook calendar settings","https://outlook.live.com/calendar/0/options/calendar/SharedCalendars"],steps:[
   "Open <b>Outlook on the web › Settings › Calendar › Shared calendars</b> (button below).",
   "Under <b>Publish a calendar</b>, pick your calendar and <b>Can view all details</b>.",
@@ -166,7 +166,8 @@ function checkLink(raw){let u=String(raw||"").trim().replace(/^webcals?:\/\//i,"
  let x;try{x=new URL(u)}catch(e){return {err:"That isn't a full link. Copy it again."}}
  const h=x.hostname.toLowerCase(),path=x.pathname;
  if(/(^|\.)google\.com$/.test(h)){
-  if(/\/calendar\/ical\/.+\.ics$/i.test(path))return {url:u,prov:"google",pub:/\/public\/basic\.ics$/i.test(path)};
+  if(/\/public\/basic\.ics$/i.test(path))return {err:"That's the Public address. Scroll a little further down in Integrate calendar and copy the last link, “Secret address in iCal format” (it has private- in it)."};
+  if(/\/calendar\/ical\/.+\.ics$/i.test(path))return {url:u,prov:"google"};
   return {err:"That's the address of the Google Calendar page, not the calendar link. In Settings › your calendar › Integrate calendar, copy “Secret address in iCal format”."}}
  if(/(^|\.)(outlook\.live\.com|outlook\.office365\.com|outlook\.office\.com)$/.test(h)){
   if(/\/calendar\.html$/i.test(path)){u=u.replace(/\/calendar\.html(\?|$)/i,"/calendar.ics$1");return {url:u,prov:"outlook"}}
