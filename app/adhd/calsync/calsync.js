@@ -188,9 +188,9 @@ function friendly(m,chk){m=String(m||"");
 const step=(n,t,body)=>`<div class="csstep"><span class="csn">${n}</span><div class="grow"><b class="cst">${t}</b>${body}</div></div>`;
 function tabIn(c,on){const P=PROV[PICK];
  if(LOK)return `<div class="csdone" role="status"><span class="csdoneic">${I("check",30,3)}</span><h3>${esc(LOK.name)} is linked</h3><p>${LOK.n?`<b>${LOK.n} events</b> are now on your Plan calendar, each with a small sync icon. They update by themselves whenever you open the planner.`:"There are no events in the next 6 months yet. New ones will show up by themselves."}</p><button class="btn" data-cs="seecal">See my calendar</button><button class="cslinkbtn" data-cs="another">Link another calendar</button></div>`;
- return `${c.subs.length?`<div class="cslist">${c.subs.map(s=>`<div class="csit"><i class="csdot" style="background:${esc(s.c)}"></i><div class="grow"><b>${esc(s.name)}</b><small>${busy[s.id]?"Bringing in events…":s.err?`<span class="cserr">${esc(s.err)}</span>`:(s.n||0)+" events · updated "+rel(s.last)}</small></div><button class="btn ghost sm" data-cs="sync:${s.id}" ${busy[s.id]?"disabled":""}>Refresh</button><button class="round" data-cs="del:${s.id}" aria-label="Remove ${esc(s.name)}" style="width:32px;height:32px">${I("x",14)}</button></div>`).join("")}</div><p class="cssub">Add another calendar:</p>`:`<p class="wnlead">Your Google, Outlook or Apple events show up on your Plan calendar and Today, and update by themselves.</p>`}
+ return `${c.subs.length?`<div class="cslist">${c.subs.map(s=>`<div class="csit"><i class="csdot" style="background:${esc(s.c)}"></i><div class="grow"><b>${esc(s.name)}</b><small>${busy[s.id]?"Bringing in events…":s.err?`<span class="cserr">${esc(s.err)}</span>`:(s.n||0)+((s.n===1)?" event":" events")+" · updated "+rel(s.last)}</small></div><button class="btn ghost sm" data-cs="sync:${s.id}" ${busy[s.id]?"disabled":""}>Refresh</button><button class="round" data-cs="del:${s.id}" aria-label="Remove ${esc(s.name)}" style="width:32px;height:32px">${I("x",14)}</button></div>`).join("")}</div><p class="cssub">Add another calendar:</p>`:`<p class="wnlead">Your Google, Outlook or Apple events show up on your Plan calendar and Today, and update by themselves.</p>`}
  ${step(1,"Which calendar do you use?",`<div class="cspick">${Object.entries(PROV).map(([k,v])=>`<button class="cspb" data-cs="pick:${k}" aria-pressed="${PICK===k}">${v.n}</button>`).join("")}</div>`)}
- ${P?step(2,PICK==="booking"?"Send your bookings to a calendar":"Copy its private calendar link",`<ol class="csol">${P.steps.map(t=>`<li>${t}</li>`).join("")}</ol>${P.open?`<a class="btn ghost sm" href="${P.open[1]}" target="_blank" rel="noopener">${P.open[0]} ↗</a>`:""}`):""}
+ ${P?step(2,PICK==="booking"?"Send your bookings to a calendar":"Copy its private calendar link",`<ol class="csol">${P.steps.map(t=>`<li>${t}</li>`).join("")}</ol>${PICK==="google"?`<figure class="csshot"><img src="__GSHOT__" alt="Google Calendar: the Secret address in iCal format box, with the eye and copy buttons circled" width="700" height="97"><figcaption>Look for this box at the bottom. Click the eye, then the copy button.</figcaption></figure>`:""}${P.open?`<a class="btn ghost sm" href="${P.open[1]}" target="_blank" rel="noopener">${P.open[0]} ↗</a>`:""}`):""}
  ${P&&PICK!=="booking"?step(3,"Paste it here",on?`<form class="csform" data-csform><input name="u" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="${PICK==="google"?"https://calendar.google.com/calendar/ical/…/private-…/basic.ics":PICK==="outlook"?"https://outlook.live.com/owa/calendar/…/calendar.ics":"webcal://p…-caldav.icloud.com/published/2/…"}" aria-label="Calendar link">${LERR?`<p class="csmsg" role="alert">${esc(LERR)}</p>`:""}<button class="btn" type="submit">${I("plus",15,2.5)} Link this calendar</button></form><p class="cssmall">This link is private, like a password. Change these events in ${esc(P.n)}: the planner shows them and keeps them up to date.</p>`:`<div class="csnote">${isDemo?"This is the demo. In your own planner you paste your link here.":"Sign in to link your calendars."}</div>`):""}
  <p class="csalt">Have a calendar file (.ics) instead? <label class="cslinkbtn">Import it<input type="file" accept=".ics,text/calendar" id="icsIn" hidden></label></p>`}
 function tabOut(c,on){
@@ -263,6 +263,37 @@ function markSynced(){try{if(!(CS().subs||[]).length&&!document.querySelector(".
    const tip=el.getAttribute("data-tip");if(tip&&!/ · synced from /.test(tip))el.setAttribute("data-tip",tip+" · synced from "+srcName(src))}
   else if(!src&&has){el.classList.remove("cs-synced");const i=el.querySelector(":scope>.cssync");if(i)i.remove()}})}catch(e){}}
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;markSynced()})}).observe(document.body,{childList:true,subtree:true})}
+/* Synced events stay put (Sara 2026-12-09): the planner can't change Google/Outlook/Apple events,
+   so dragging one would only snap back at the next refresh. Block the drag and say where to change it. */
+function subOf(id){return (CS().subs||[]).find(z=>z.id===id)}
+function provOf(sub){const u=(sub&&sub.url)||"";
+ if(/google\.com/i.test(u))return ["Google Calendar","https://calendar.google.com/calendar/r"];
+ if(/outlook|office|live\.com|hotmail/i.test(u))return ["Outlook","https://outlook.live.com/calendar/"];
+ if(/icloud\.com/i.test(u))return ["Apple Calendar","https://www.icloud.com/calendar/"];
+ return [sub&&sub.name||"your other calendar",""]}
+function syncedNote(it){const sub=subOf(it.src),[pn,href]=provOf(sub);
+ let w=document.getElementById("csNote");if(!w){w=document.createElement("div");w.id="csNote";document.body.appendChild(w)}
+ w.hidden=false;w.innerHTML=`<div class="csnbox" role="dialog" aria-modal="true" aria-labelledby="csnT"><span class="csnic">${SYNC_SVG.replace(/width="11" height="11"/,'width="22" height="22"')}</span>
+ <h3 id="csnT">${esc(it.t||"Synced event")}</h3>
+ <p>This comes from <b>${esc(pn)}</b>${sub&&sub.name&&sub.name!==pn?` (${esc(sub.name)})`:""}. To move or change it, change it there and it updates here by itself.</p>
+ <div class="csnfoot">${href?`<a class="btn" href="${href}" target="_blank" rel="noopener" data-csn="close">Open ${esc(pn)} ↗</a>`:""}<button class="btn ${href?"ghost":""}" data-csn="close">Got it</button></div></div>`;
+ const f=w.querySelector(".btn");if(f)f.focus()}
+function closeNote(){const w=document.getElementById("csNote");if(w){w.hidden=true;w.innerHTML=""}}
+document.addEventListener("click",e=>{if(e.target.id==="csNote"||e.target.closest("[data-csn]"))setTimeout(closeNote,0)});
+document.addEventListener("keydown",e=>{const w=document.getElementById("csNote");if(e.key==="Escape"&&w&&!w.hidden)closeNote()});
+{let G=null;
+ const syncedEl=t=>{const el=t.closest&&t.closest(".cs-synced");if(!el)return null;const it=itemFor(el);return it&&it.src?{el,it}:null};
+ /* capture on window runs before the planner's own drag code on document */
+ window.addEventListener("pointerdown",e=>{const h=syncedEl(e.target);if(!h)return;
+  const ctl=e.target.closest("[data-act],input,label,.chk,.check");if(e.target.closest("[data-rsz]")||!(ctl&&ctl!==h.el&&h.el.contains(ctl))){e.stopImmediatePropagation();G={x:e.clientX,y:e.clientY,it:h.it,shown:false}}},true);
+ window.addEventListener("pointermove",e=>{if(!G||G.shown)return;if(Math.hypot(e.clientX-G.x,e.clientY-G.y)>8){G.shown=true;syncedNote(G.it)}},true);
+ window.addEventListener("pointerup",()=>{setTimeout(()=>{G=null},0)},true);
+ window.addEventListener("dragstart",e=>{if(syncedEl(e.target)){e.preventDefault();e.stopImmediatePropagation()}},true);
+ /* a tap opens the same note instead of the edit panel (edits would be overwritten too); ticks still work */
+ window.addEventListener("click",e=>{const h=syncedEl(e.target);if(!h)return;
+  const ctl=e.target.closest("[data-act],input,label,.chk,.check");if(ctl&&ctl!==h.el&&h.el.contains(ctl))return;
+  e.preventDefault();e.stopImmediatePropagation();if(!(G&&G.shown))syncedNote(h.it)},true)}
+
 
 /* ---------- "use it like an app": phones and tablets in a browser tab get a small, dismissible bar on Today ---------- */
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;

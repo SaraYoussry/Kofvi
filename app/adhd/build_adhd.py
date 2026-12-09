@@ -37,7 +37,9 @@ for a,b in [('<button data-act="icsout">${I("down",15)} Send to my phone calenda
             ('Plan page → Add to my calendar, or import a .ics file','Settings → Calendar sync: link Google, Outlook or Apple Calendar')]:
     assert src.count(a)==1, a
     src=src.replace(a,b)
-src=src.replace('\nreadHash();\n','\n'+(csd/"calsync.js").read_text(encoding="utf-8")+'\nreadHash();\n')
+import base64
+gshot='data:image/webp;base64,'+base64.b64encode((csd/"google-secret.webp").read_bytes()).decode()
+src=src.replace('\nreadHash();\n','\n'+(csd/"calsync.js").read_text(encoding="utf-8").replace('__GSHOT__',gshot)+'\nreadHash();\n')
 src+='\n<style id="calsync">'+(csd/"calsync.css").read_text(encoding="utf-8")+'</style>'
 # Chambray colour theme (Sara 2026-12-08): add it to the theme picker and layer its look on top (app/adhd/chambray/).
 T='["sun","Sunshine","#D99A00","#FFF3CC","#FFFCF0","#FFC93C"]]'
