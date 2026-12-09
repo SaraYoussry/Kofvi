@@ -6013,8 +6013,9 @@ function stats(){srt();const P=XX().periods,set=XX().cycleset,td=iso(TODAY);
  const recent=gaps.slice(-6),len=set.manual?+set.len||28:recent.length?Math.round(recent.reduce((a,b)=>a+b,0)/recent.length):+set.len||28;
  const pl=P.filter(p=>p.e).slice(-6).map(p=>diff(p.s,p.e)+1),plen=set.manualP?+set.plen||5:pl.length?Math.round(pl.reduce((a,b)=>a+b,0)/pl.length):+set.plen||5;
  const last=P.length?P[P.length-1]:null;
- const open=last&&!last.e&&diff(last.s,td)<12;
  const day=last?diff(last.s,td)+1:null;
+ /* not marked ended: counted as ended after the usual period length (Sara 2026-12-10) */
+ const open=last&&!last.e&&day<=plen;
  const next=last?addD(last.s,len):null;
  const late=last&&!open?diff(next,td):null; // >0 = days late
  const ov=last?addD(last.s,len-14):null,fs=ov?addD(ov,-5):null,fe=ov?addD(ov,1):null;
@@ -6054,12 +6055,13 @@ PAGES["well:cycle"]=()=>{const st=stats(),td=iso(TODAY),l=logFor(td)||{flow:"",s
  const action=st.open?`<button class="btn cybig" data-act="cyend">${I("check",16,2.6)} My period ended</button>`:`<button class="btn cybig" data-act="cystart">${I("drop",16,2.4)} My period started today</button>`;
  /* Clear wording (Sara 2026-12-10, same fix as Life Atlas): never "day 3 of 28"; say which day, when it started, when the next one is due */
  const started=st.last?`started ${fmt(parse(st.last.s))}`:"";
- const nextTxt=!st.last?"Log your next period to start predictions":st.inPeriod?`<b>Period · day ${st.day}</b> · ${started} · usually ${st.plen} days`:st.late>0?`<b>Expected ${fmt(parse(st.next))}</b> · last one ${started}`:`<b>Cycle day ${st.day}</b> · last period ${started}`;
+ const nextTxt=!st.last?"Log your next period to start predictions":st.inPeriod?`<b>Period · day ${st.day}</b> · ${started}`:st.late>0?`<b>Expected ${fmt(parse(st.next))}</b> · last one ${started}`:`<b>Cycle day ${st.day}</b> · last period ${started}`;
  const dueTxt=st.last&&!(st.late>0)?`<p class="cynext cydue">${I("drop",16)} <span>Next period expected <b>${fmt(parse(st.next))}</b>${daysTo(st.next)>=0?` (${relDay(daysTo(st.next)).toLowerCase()})`:""}</span></p>`:"";
+ const endTxt=st.open?`<p class="cylenrow">Usually lasts <b>${st.plen} days</b> (${st.day>=st.plen?"today is the last day":"until "+fmt(parse(addD(st.last.s,st.plen-1)))}). Ended sooner? Tap the button below. <button class="linkbtn" data-act="cygoset">Change period length</button></p>`:"";
  const lenTxt=st.last?`<p class="cylenrow">${set.manual?`Using your cycle length: <b>${st.len} days</b>.`:st.gaps.length?`Your cycles are about <b>${st.len} days</b>, from the periods you logged.`:`Based on a usual cycle of <b>${st.len} days</b>.`} <button class="linkbtn" data-act="cygoset">Change cycle length</button></p>`:"";
  return `<div class="grid cyc">${lateCard}
  <div class="card c7 cyhero"><div class="cyhero-in">${ringSvg(st)}<div class="cyside"><p class="kick">${st.phase?esc(st.phase):"Getting started"}</p><h2>${ph?ph[0]:"Track gently, see patterns"}</h2><p class="cysup">${ph?ph[1]:"Log when your period starts and ends. After a couple of cycles the planner predicts your next one and shows how each phase tends to feel for you."}</p>
-  <p class="cynext">${I("plan",16)} <span>${nextTxt}</span></p>${dueTxt}${lenTxt}${action}<details class="cyother"><summary>Started or ended on another day?</summary><form class="cyform" data-cyform="start"><label>Started on <input type="date" name="d" value="${td}" max="${td}"></label><button class="btn ghost" type="submit">Save start</button></form>${st.last?`<form class="cyform" data-cyform="end"><label>Ended on <input type="date" name="d" value="${td}" min="${st.last.s}" max="${td}"></label><button class="btn ghost" type="submit">Save end</button></form>`:""}</details></div></div></div>
+  <p class="cynext">${I("plan",16)} <span>${nextTxt}</span></p>${dueTxt}${endTxt}${lenTxt}${action}<details class="cyother"><summary>Started or ended on another day?</summary><form class="cyform" data-cyform="start"><label>Started on <input type="date" name="d" value="${td}" max="${td}"></label><button class="btn ghost" type="submit">Save start</button></form>${st.last?`<form class="cyform" data-cyform="end"><label>Ended on <input type="date" name="d" value="${td}" min="${st.last.s}" max="${td}"></label><button class="btn ghost" type="submit">Save end</button></form>`:""}</details></div></div></div>
  <div class="card c5 cytoday">${hd(fmt(TODAY),"How's today?","")}
   <p class="cysub">Flow</p><div class="cychips">${FLOWS.map(f=>`<button data-act="cyflow:${f}" aria-pressed="${l.flow===f}"><i class="fl fl${FLOWS.indexOf(f)}"></i>${f}</button>`).join("")}</div>
   <p class="cysub">How you feel</p><div class="cychips">${SYMS.map(f=>`<button data-act="cysym:${f}" aria-pressed="${(l.sym||[]).includes(f)}">${f}</button>`).join("")}</div>
@@ -6101,7 +6103,7 @@ document.addEventListener("submit",e=>{const f=e.target.closest("[data-cyform]")
 /* bell: late period, or a period that started but was never marked ended */
 const _nl=nList;nList=function(){const L=_nl();try{if(isHid("well","cycle"))return L;const st=stats(),td=iso(TODAY);
  if(st.late>0&&XX().cycleset.snooze!==td)L.unshift({k:"cylate"+st.next,ic:"drop",c:"pink",t:st.late===1?"Your period is a day late":`Your period is ${st.late} days late`,s:"Or did you forget to log it? Tap to check",href:"#well-cycle"});
- else if(st.open&&st.day>st.plen+3)L.unshift({k:"cyend"+st.last.s,ic:"drop",c:"pink",t:"Is your period over?",s:`It started ${st.day-1} days ago. Tap to log the end`,href:"#well-cycle"});
+ else if(st.last&&!st.last.e&&st.day>st.plen&&st.day<=st.plen+3)L.unshift({k:"cyend"+st.last.s,ic:"drop",c:"pink",t:"Did your period end?",s:`We counted it as ended after your usual ${st.plen} days. Tap to change the end day`,href:"#well-cycle"});
  else if(st.next&&!st.open){const n=daysTo(st.next);if(n>=0&&n<=2)L.push({k:"cysoon"+st.next,ic:"drop",c:"pink",t:n===0?"Your period may start today":`Your period may start in ${n} day${n>1?"s":""}`,s:"Pack what you need, plan a softer day",href:"#well-cycle"})}}catch(e){}return L};
 })();
 
@@ -6184,6 +6186,7 @@ const _nl2=nList;nList=function(){const L=_nl2();try{if(!isHid("house","plants")
 const VERSIONS=[
  {v:"1.3",date:"Dec 10, 2026",title:"Your period tracker, <em>clearer</em>",items:[
   ["drop","Clearer period card","It now says Period · day 3 or Cycle day 12, the day your last period started and when the next one is expected.","go:well-cycle"],
+  ["check","Mark when it ends","Tap My period ended, or set how long it usually lasts and it ends by itself.","go:well-cycle"],
   ["plan","Change your cycle length","Tap Change cycle length on the card. Your own number is then used for predictions, and you can switch back to your average any time.","go:well-cycle"]]},
  {v:"1.2",date:"Dec 9, 2026",title:"Your calendars, <em>all in one place</em>",items:[
   ["plan","Calendar sync","See your Google, Outlook or Apple Calendar events right inside your planner. They refresh by themselves.","sync:in"],
