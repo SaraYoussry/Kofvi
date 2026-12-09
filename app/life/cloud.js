@@ -46,6 +46,11 @@ async function kPull(){if(!KSB||!KUSER||!KGRANT)return;KPULL=true;
 /* ---- your photos: private bucket, shown with signed links ---- */
 window.__kPhoto=async(slot,dataUrl)=>{if(!KSB||!KUSER||!KGRANT)return null;try{const blob=await (await fetch(dataUrl)).blob();const path=`${KUSER.id}/life/${slot}-${Date.now()}.jpg`;
   const {error}=await KSB.storage.from(KBUCKET).upload(path,blob,{contentType:'image/jpeg',upsert:true});if(error)return null;const ref='kf:'+path;KURL[ref]=dataUrl;return ref}catch(e){return null}};
+/* ---- monthly backups: one JSON per month in your private folder (Sara 2026-12-10) ---- */
+window.__kBackupOk=()=>!!(KSB&&KUSER&&KGRANT&&navigator.onLine);
+window.__kBackup=async(month,json)=>{if(!window.__kBackupOk())return false;try{const {error}=await KSB.storage.from(KBUCKET).upload(`${KUSER.id}/life/backups/${month}.json`,new Blob([json],{type:'application/json'}),{contentType:'application/json',upsert:true});return !error}catch(e){return false}};
+window.__kBackups=async()=>{if(!window.__kBackupOk())return null;try{const {data,error}=await KSB.storage.from(KBUCKET).list(`${KUSER.id}/life/backups`,{limit:24,sortBy:{column:'name',order:'desc'}});return error?null:(data||[]).filter(f=>/\.json$/.test(f.name)).map(f=>f.name.replace('.json',''))}catch(e){return null}};
+window.__kBackupGet=async month=>{if(!window.__kBackupOk())return null;try{const {data,error}=await KSB.storage.from(KBUCKET).download(`${KUSER.id}/life/backups/${month}.json`);return error?null:JSON.parse(await data.text())}catch(e){return null}};
 window.__kUrl=ref=>{if(KURL[ref])return KURL[ref];if(!KSB||KURLP[ref])return null;KURLP[ref]=1;
   KSB.storage.from(KBUCKET).createSignedUrl(ref.slice(3),60*60*24*7).then(({data})=>{if(data&&data.signedUrl){KURL[ref]=data.signedUrl;render()}}).finally(()=>{delete KURLP[ref]});return null};
 
