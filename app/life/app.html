@@ -1000,6 +1000,9 @@ textarea.j{background:#FBFAF8;border-color:#EEEAE4;min-height:132px}
 body.mhon #main{padding-bottom:150px}
 
 .tev .tn{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+
+.mrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line,#EDE5DD)}.mrow .mrn{flex:1;min-width:0}.mrow .mrn b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrow .mrn small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.mrow .mrb{display:flex;gap:8px;flex:none}.mrow .mrb .tog{min-width:84px;justify-content:center;text-align:center}
+@media (max-width:560px){.mrow{gap:10px}.mrow .mrb{gap:6px}.mrow .mrb .tog{min-width:0;padding-left:14px;padding-right:14px}}
 </style></head><body>
 <div id="pv">Sample preview <span class="seg"><button class="on" data-pv="desk">Computer</button><button data-pv="phone">Phone</button></span><button data-reset style="text-decoration:underline;font-weight:600">Reset sample</button></div>
 <div id="frame" class="desk"><div id="app"><div class="shell"><aside class="side" id="side"></aside><main id="main"></main></div>
@@ -1648,7 +1651,7 @@ function musicCard(){const m=MU(),tr=m.list[m.i],yt=tr&&tr.k==='yt'?ytId(tr.u):n
  <div class="mctl"><button data-mu="prev" aria-label="Previous song">${TPI.prev}</button><button class="mpp" data-mu="toggle" aria-label="${MPLAY?'Pause':'Play'}">${MPLAY?TPI.pause:TPI.play}</button><button data-mu="next" aria-label="Next song">${TPI.next}</button></div></div>`}
 function musicModal(){const m=MU();modal(`<div class="in"><h2>Add <span class="it">a song</span></h2><p>Paste a YouTube link, or pick an MP3 from your device. MP3s stay on this device.</p>
  <form id="muf" class="fld">YouTube or MP3 link<input id="muu" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"><br>Name (optional)<input id="mut" placeholder="e.g. Sunday morning playlist"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn">Add link</button><label class="btn ghost" style="cursor:pointer">Choose an MP3<input type="file" id="mufile" accept="audio/*,.mp3" hidden></label></div></form>
- ${m.list.length?`<div class="lbl" style="margin-top:16px">Your songs</div>${m.list.map((x,i)=>`<div class="sup"><div><b>${esc(x.t)}</b><small>${x.k==='yt'?'YouTube':'MP3'}</small></div><button class="tog" data-mu="pick:${i}">Play</button><button class="tog warn" data-mu="del:${i}">Remove</button></div>`).join('')}`:''}<button class="btn ghost2" data-act="closem2" style="margin-top:12px">Done</button></div>`)}
+ ${m.list.length?`<div class="lbl" style="margin-top:16px">Your songs</div>${m.list.map((x,i)=>`<div class="mrow${i===m.i?' cur':''}"><div class="mrn"><b>${esc(x.t)}</b><small>${x.k==='yt'?'YouTube':'MP3'}</small></div><div class="mrb"><button class="tog" data-mu="pick:${i}">Play</button><button class="tog warn" data-mu="del:${i}">Remove</button></div></div>`).join('')}`:''}<button class="btn ghost2" data-act="closem2" style="margin-top:12px">Done</button></div>`)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mu]');if(!b)return;e.stopPropagation();const [a,i]=b.dataset.mu.split(':');const m=MU();
  if(a==='toggle'){MPLAY?mPause():mPlay()}else if(a==='next')mStep(1);else if(a==='prev')mStep(-1);else if(a==='stop')mStop();else if(a==='add')musicModal();
  else if(a==='pick'){m.i=+i;save();closeM();const h=document.getElementById('mhost');const f=h&&h.querySelector('iframe');if(f)f.remove();if(MAUD)MAUD.dataset.k='';mPlay();render()}
