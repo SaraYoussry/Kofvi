@@ -39,7 +39,12 @@ s = sub("const save=(msg)=>{", "const save=(msg)=>{setTimeout(()=>window.__kofvi
 # the sample preview bar is not part of the real app
 s = sub("/* preview toggle */\n$$(", "/* preview toggle */\nif(0)$$(", s)
 s = sub("$('#pv [data-reset]').onclick=", "if(0)$('#pv [data-reset]').onclick=", s)
-s = sub("render();if(!S.seen)setTimeout(welcome,400);", cloud + "\nrender();if(!S.seen&&!KCLOUD)setTimeout(welcome,400);", s)
+# Calendar sync (Sara 2026-12-10): app/life/calsync/, runs inside the cloud script so it can reach the account.
+csd = root / "app/life/calsync"
+gshot = "data:image/webp;base64," + base64.b64encode((csd / "google-secret.webp").read_bytes()).decode()
+calsync = (csd / "calsync.js").read_text(encoding="utf-8").replace("__GSHOT__", gshot)
+s = sub("render();if(!S.seen)setTimeout(welcome,400);", cloud + "\n" + calsync + "\nrender();if(!S.seen&&!KCLOUD)setTimeout(welcome,400);", s)
+s = s.replace("</head>", '<style id="calsync">' + (csd / "calsync.css").read_text(encoding="utf-8") + "</style>\n</head>", 1)
 (out / "index.html").write_text(s, encoding="utf-8")
 
 (out / "manifest.webmanifest").write_text('''{
