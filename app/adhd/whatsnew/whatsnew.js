@@ -38,7 +38,7 @@ function draw(){let w=document.getElementById("wnWrap");if(!w){w=document.create
   :`<h2 id="wnT">${top.title}</h2><p class="wnlead">Everything you added is safe. Here's what's new:</p><div class="wnlist">${top.items.map(row).join("")}</div>${top.look?lookCard():""}
    ${rest.map(x=>`<div class="wnver"><span class="wnvtag">${x.v}</span><b>Also new since your last visit</b></div><div class="wnlist">${x.items.map(row).join("")}</div>${x.look?lookCard():""}`).join("")}`;
  w.hidden=false;w.innerHTML=`<div class="wnbox" role="dialog" aria-modal="true" aria-labelledby="wnT"><button class="wnx" data-wn="close" aria-label="Close">${I("x",18,2.4)}</button>
- <div class="wnkick">${I("wand",15,2.2)} ${MODE==="all"?"Version history":`Update ${top.v} · ${top.date}`}</div>${body}
+ <div class="wnkick">${I("bell",15,2.2)} ${MODE==="all"?"Version history":`Update ${top.v} · ${top.date}`}</div>${body}
  <div class="wnfoot">${MODE==="all"?`<button class="btn ghost" data-wn="mode:new">Back</button>`:`<button class="btn ghost" data-wn="mode:all">All updates</button>`}<button class="btn" data-wn="close">Got it</button></div></div>`;
  w.querySelector(".wnbox").scrollTop=0}
 function close(){const w=document.getElementById("wnWrap");if(w){w.hidden=true;w.innerHTML=""}MODE="new";mark()}
@@ -55,7 +55,7 @@ document.addEventListener("click",e=>{if(e.target.id==="wnWrap"){close();return}
 document.addEventListener("keydown",e=>{const w=document.getElementById("wnWrap");if(e.key==="Escape"&&w&&!w.hidden)close()});
 /* Version line in Settings */
 if(typeof viewSettings==="function"){const _vs=viewSettings;viewSettings=function(){const h=_vs.apply(this,arguments),i=h.lastIndexOf("</div>");if(i<0)return h;
- return h.slice(0,i)+`<div class="card c12 wnset"><span class="wnic">${I("wand",18,2.2)}</span><div class="grow"><b>Planner version ${CUR}</b><span>Updated ${VERSIONS[0].date}. Updates arrive by themselves, your things stay put.</span></div><button class="btn sm" data-wn="open">What's new</button><button class="btn ghost sm" data-wn="history">All updates</button></div>`+h.slice(i)}}
+ return h.slice(0,i)+`<div class="card c12 wnset"><span class="wnic">${I("bell",18,2.2)}</span><div class="grow"><b>Planner version ${CUR}</b><span>Updated ${VERSIONS[0].date}. Updates arrive by themselves, your things stay put.</span></div><button class="btn sm" data-wn="open">What's new</button><button class="btn ghost sm" data-wn="history">All updates</button></div>`+h.slice(i)}}
 const isDemo=/[?&]demo\b/.test(location.search);let tries=0;
 const t=setInterval(()=>{tries++;if(tries>40){clearInterval(t);return}
  try{const busy=document.querySelector("#frWrap:not([hidden]) .frbox")||(()=>{const g=document.getElementById("kGate");return g&&!g.hidden&&getComputedStyle(g).display!=="none"})()||(typeof KPULL!=="undefined"&&KPULL);
