@@ -90,3 +90,6 @@
 .csnbox h3{margin:10px 0 6px;font-size:19px}.csnbox p{margin:0;font-size:14.5px;line-height:1.45;opacity:.85}
 .csnfoot{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .cs-synced{cursor:pointer}
+/* Settings > Integrations rows in dark looks: no second (lighter) box inside the card, readable subtitles (Sara 2026-12-10) */
+html body[data-look="persdk"] .lemon .item.intg,html body[data-look="night"] .lemon .item.intg{background:transparent!important}
+body[data-look="persdk"] .intg .grow span,body[data-look="night"] .intg .grow span{color:var(--soft,#9AA3B8)!important;opacity:1}
