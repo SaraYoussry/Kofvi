@@ -1,38 +1,68 @@
-/* ===== What's new (Dec 2026 update): a one-time pop-up for people who already use the planner.
-   New buyers never see it (the welcome flow marks it seen). ?whatsnew forces it, for testing. ===== */
+/* ===== What's new + version numbers (Sara 2026-12-09: "let users know about updates and start versioning").
+   Every update gets a version in VERSIONS (newest first) and a line in app/adhd/CHANGELOG.md.
+   People who already use the planner see a pop-up once per new version, listing everything they missed.
+   New buyers never see it (the welcome flow marks the current version as seen).
+   Settings shows the version with a "What's new" button. ?whatsnew forces the pop-up, for testing. ===== */
 (function(){
-const VER="2026-12",KEY="kofvi-adhd-new";
-const seen=()=>{try{return (S.x.seenNew===VER)||localStorage.getItem(KEY)===VER}catch(e){return S.x.seenNew===VER}};
-const mark=()=>{S.x.seenNew=VER;try{localStorage.setItem(KEY,VER)}catch(e){}save()};
-if(typeof wlOpen==="function"){const _wl=wlOpen;wlOpen=function(){try{S.x.seenNew=VER;localStorage.setItem(KEY,VER)}catch(e){}return _wl.apply(this,arguments)}}
+const VERSIONS=[
+ {v:"1.2",date:"Dec 9, 2026",title:"Your calendars, <em>all in one place</em>",items:[
+  ["plan","Calendar sync","See your Google, Outlook or Apple Calendar events right inside your planner. They refresh by themselves.","sync:in"],
+  ["csout","Your planner in your phone calendar","Tasks, events, birthdays and bills can show up in Google, Apple or Outlook Calendar.","sync:out"],
+  ["check","Synced events are marked","A tiny sync icon shows which events came from your other calendar.","go:plan-calendar"],
+  ["phone","Use it like an app","On your phone, add the planner to your Home Screen and it opens full screen, like an app.","go:today"]]},
+ {v:"1.1",date:"Dec 8, 2026",title:"Your planner just got <em>new pages</em>",look:true,items:[
+  ["drop","Period tracker","A gentle cycle ring, predictions and a kind nudge if you forgot to log. Optional, you can put it away.","go:well-cycle"],
+  ["heart","Symptoms log","Log how strong it was, what might have caused it and what helped.","go:well-symptoms"],
+  ["flame","Workout log","Sets, reps and weight in a tap, with your personal bests.","go:well-lifts"],
+  ["home","Plants & pets","Watering reminders for your plants, right next to your pets.","go:house-plants"]]},
+ {v:"1.0",date:"Nov 2026",title:"First release",items:[]}];
+const CUR=VERSIONS[0].v,KEY="kofvi-adhd-ver",OLDKEY="kofvi-adhd-new";
+window.KOFVI_ADHD_VERSION=CUR;
+const num=v=>v?v.split(".").reduce((a,b)=>a*1000+(+b||0),0):0;
+function lastSeen(){let v=S.x.seenVer;try{v=v||localStorage.getItem(KEY)}catch(e){}
+ if(!v){let o=S.x.seenNew;try{o=o||localStorage.getItem(OLDKEY)}catch(e){}if(o==="2026-12")v="1.1"}return v||""}
+const mark=()=>{S.x.seenVer=CUR;try{localStorage.setItem(KEY,CUR)}catch(e){}save()};
+if(typeof wlOpen==="function"){const _wl=wlOpen;wlOpen=function(){try{S.x.seenVer=CUR;localStorage.setItem(KEY,CUR)}catch(e){}return _wl.apply(this,arguments)}}
 const force=/[?&]whatsnew\b/.test(location.search);
-const ITEMS=[
- ["drop","Period tracker","A gentle cycle ring, predictions and a kind nudge if you forgot to log. Optional, you can put it away.","well-cycle"],
- ["heart","Symptoms log","Log how strong it was, what might have caused it and what helped.","well-symptoms"],
- ["flame","Workout log","Sets, reps and weight in a tap, with your personal bests.","well-lifts"],
- ["home","Plants & pets","Watering reminders for your plants, right next to your pets.","house-plants"]];
+let MODE="new";
+const row=([ic,t,s,a])=>`<button class="wnit" data-wn="${a}"><span class="wnic">${I(ic,18,2.2)}</span><span class="grow"><b>${t}</b><small>${s}</small></span>${I("right",16,2.4)}</button>`;
+function lookCard(){const th=(S.x.prefs||{}).theme==="chambray";
+ return `<div class="wnlook"><span class="wnsw"><i style="background:#79A3C3"></i><i style="background:#3A2119"></i><i style="background:#D2E2EC"></i><i style="background:#EBCDB7"></i></span><span class="grow"><b>New look: Chambray</b><small>Soft blue and espresso, with elegant headings.</small></span><button class="btn ${th?"ghost":""}" data-wn="look">${th?"Using it":"Try it"}</button></div>`}
 function draw(){let w=document.getElementById("wnWrap");if(!w){w=document.createElement("div");w.id="wnWrap";document.body.appendChild(w)}
- const th=(S.x.prefs||{}).theme==="chambray";
+ const seen=num(lastSeen());
+ let list=MODE==="all"?VERSIONS.filter(x=>x.items.length):VERSIONS.filter(x=>x.items.length&&(force||num(x.v)>seen));
+ if(!list.length)list=[VERSIONS[0]];
+ const top=list[0],rest=list.slice(1);
+ const body=MODE==="all"
+  ?`<h2 id="wnT">All updates</h2><p class="wnlead">You're on version ${CUR}. Everything you added is always kept.</p>${list.map(x=>`<div class="wnver"><span class="wnvtag">${x.v}</span><b>${x.date}</b></div><div class="wnlist">${x.items.map(row).join("")}</div>`).join("")}<div class="wnver"><span class="wnvtag">1.0</span><b>${VERSIONS[VERSIONS.length-1].date}</b><span class="wnold">First release</span></div>`
+  :`<h2 id="wnT">${top.title}</h2><p class="wnlead">Everything you added is safe. Here's what's new:</p><div class="wnlist">${top.items.map(row).join("")}</div>${top.look?lookCard():""}
+   ${rest.map(x=>`<div class="wnver"><span class="wnvtag">${x.v}</span><b>Also new since your last visit</b></div><div class="wnlist">${x.items.map(row).join("")}</div>${x.look?lookCard():""}`).join("")}`;
  w.hidden=false;w.innerHTML=`<div class="wnbox" role="dialog" aria-modal="true" aria-labelledby="wnT"><button class="wnx" data-wn="close" aria-label="Close">${I("x",18,2.4)}</button>
- <div class="wnkick">${I("wand",15,2.2)} New update</div><h2 id="wnT">Your planner just got <em>new pages</em></h2>
- <p class="wnlead">Everything you added is safe. Here's what's new:</p>
- <div class="wnlist">${ITEMS.map(([ic,t,s,h])=>`<button class="wnit" data-wn="go:${h}"><span class="wnic">${I(ic,18,2.2)}</span><span class="grow"><b>${t}</b><small>${s}</small></span>${I("right",16,2.4)}</button>`).join("")}</div>
- <div class="wnlook"><span class="wnsw"><i style="background:#79A3C3"></i><i style="background:#3A2119"></i><i style="background:#D2E2EC"></i><i style="background:#EBCDB7"></i></span><span class="grow"><b>New look: Chambray</b><small>Soft blue and espresso, with elegant headings.</small></span><button class="btn ${th?"ghost":""}" data-wn="look">${th?"Using it":"Try it"}</button></div>
- <div class="wnfoot"><button class="btn" data-wn="close">Got it</button></div></div>`}
-function close(){const w=document.getElementById("wnWrap");if(w){w.hidden=true;w.innerHTML=""}mark()}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-wn]");if(!b)return;const a=b.dataset.wn;
- if(a==="close"||e.target.id==="wnWrap")close();
+ <div class="wnkick">${I("wand",15,2.2)} ${MODE==="all"?"Version history":`Update ${top.v} · ${top.date}`}</div>${body}
+ <div class="wnfoot">${MODE==="all"?`<button class="btn ghost" data-wn="mode:new">Back</button>`:`<button class="btn ghost" data-wn="mode:all">All updates</button>`}<button class="btn" data-wn="close">Got it</button></div></div>`;
+ w.querySelector(".wnbox").scrollTop=0}
+function close(){const w=document.getElementById("wnWrap");if(w){w.hidden=true;w.innerHTML=""}MODE="new";mark()}
+function openNew(){MODE="new";draw()}
+window.kofviWhatsNew=openNew;
+document.addEventListener("click",e=>{if(e.target.id==="wnWrap"){close();return}const b=e.target.closest("[data-wn]");if(!b)return;const a=b.dataset.wn;
+ if(a==="close")close();
+ else if(a==="open"){MODE="new";draw()}
+ else if(a==="history"){MODE="all";draw()}
+ else if(a.startsWith("mode:")){MODE=a.slice(5);draw()}
  else if(a==="look"){S.x.prefs=S.x.prefs||{};S.x.prefs.theme=(S.x.prefs.theme==="chambray"?"":"chambray");save();applyPrefs();render();draw()}
- else if(a.startsWith("go:")){close();location.hash=a.slice(3)}});
-document.addEventListener("click",e=>{if(e.target.id==="wnWrap")close()});
+ else if(a.startsWith("go:")){close();location.hash=a.slice(3)}
+ else if(a.startsWith("sync:")){close();if(window.kofviCalSync)window.kofviCalSync(a.slice(5))}});
 document.addEventListener("keydown",e=>{const w=document.getElementById("wnWrap");if(e.key==="Escape"&&w&&!w.hidden)close()});
+/* Version line in Settings */
+if(typeof viewSettings==="function"){const _vs=viewSettings;viewSettings=function(){const h=_vs.apply(this,arguments),i=h.lastIndexOf("</div>");if(i<0)return h;
+ return h.slice(0,i)+`<div class="card c12 wnset"><span class="wnic">${I("wand",18,2.2)}</span><div class="grow"><b>Planner version ${CUR}</b><span>Updated ${VERSIONS[0].date}. Updates arrive by themselves, your things stay put.</span></div><button class="btn sm" data-wn="open">What's new</button><button class="btn ghost sm" data-wn="history">All updates</button></div>`+h.slice(i)}}
 const isDemo=/[?&]demo\b/.test(location.search);let tries=0;
 const t=setInterval(()=>{tries++;if(tries>40){clearInterval(t);return}
- try{const busy=document.querySelector("#frWrap:not([hidden]) .frbox")||(()=>{const g=document.getElementById("kGate");return g&&!g.hidden&&g.offsetParent!==null})()||(typeof KPULL!=="undefined"&&KPULL);
+ try{const busy=document.querySelector("#frWrap:not([hidden]) .frbox")||(()=>{const g=document.getElementById("kGate");return g&&!g.hidden&&getComputedStyle(g).display!=="none"})()||(typeof KPULL!=="undefined"&&KPULL);
   if(busy)return;
   if(force){clearInterval(t);draw();return}
   if(isDemo){clearInterval(t);return}
-  if(seen()){clearInterval(t);return}
+  if(lastSeen()===CUR){clearInterval(t);return}
   const user=S.x.welcomed||S.x.frDone;if(!user)return;
   clearInterval(t);draw()}catch(e){}},700);
 })();

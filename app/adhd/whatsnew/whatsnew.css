@@ -15,3 +15,10 @@
 .wnfoot{display:flex;justify-content:flex-end;margin-top:16px}
 .wnit .grow,.wnlook .grow{flex:1;min-width:0}
 @media (max-width:520px){.wnbox{padding:20px 16px 16px}.wnbox h2{font-size:22px}}
+
+.wnver{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:13.5px}
+.wnvtag{font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--pri);color:#fff}
+.wnold{opacity:.65}
+.wnfoot{gap:8px}
+.card.wnset{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;text-align:left}.card.wnset>*{margin:0}
+.wnset .grow{flex:1;min-width:200px}.wnset b{display:block;font-size:15px}.wnset span:not(.wnic){display:block;font-size:13px;opacity:.72;margin-top:2px}
