@@ -2,6 +2,11 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.4 (Dec 10, 2026)
+- Home "My day": Morning / During the day / Evening cards with routines, medicines (sorted by the time words in their note), habits, water, next meeting, mood and 3 reflection prompts (saved into journal history at midnight).
+- Calmer Growth: word of the year on a photo, photo on every goal (camera to use your own), one next small step per goal, life balance folded.
+- Water glasses look the same on every page.
+
 ## 1.3 (Dec 10, 2026)
 - Planning week view is now an hour-by-hour grid with an all-day row.
 - Drag events to another day/time (Week, Month, Home Today's plan), pull the bottom edge to change the length. On phones: hold, then drag.
