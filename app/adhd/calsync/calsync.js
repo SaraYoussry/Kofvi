@@ -157,7 +157,7 @@ const PROV={
   "In your booking app (Goldie, GlossGenius and others), turn on its <b>Google Calendar</b> or <b>Apple Calendar</b> sync.",
   "Your appointments now land in that calendar (Goldie makes its own calendar called “Goldie”).",
   "Pick <b>Google</b> or <b>Apple</b> above and link that calendar. New bookings then reach your planner too."]}};
-let TAB="in",PICK="",LERR="";
+let TAB="in",PICK="",LERR="",LOK=null,SENT="";
 function rel(ms){if(!ms)return "not yet";const m=Math.round((Date.now()-ms)/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
 /* catch the usual wrong pastes before asking the server */
 function checkLink(raw){let u=String(raw||"").trim().replace(/^webcals?:\/\//i,"https://").replace(/^http:\/\//i,"https://");
@@ -179,28 +179,30 @@ function checkLink(raw){let u=String(raw||"").trim().replace(/^webcals?:\/\//i,"
 function friendly(m,chk){m=String(m||"");
  if(/function .* does not exist|schema cache/i.test(m))return "Calendar links aren't switched on yet.";
  if(/signin|Sign in/i.test(m))return "Sign in to link your calendars.";
- if(/error (401|403|404|410)/.test(m))return chk&&chk.pub?"Google said no: that's the public address, and this calendar isn't public. Copy “Secret address in iCal format” instead.":chk&&chk.prov==="apple"?"Apple said no. Check Public Calendar is still on, and copy the Share Link again.":chk&&chk.prov==="outlook"?"Outlook said no. Check the calendar is still published, and copy the ICS link again.":"That calendar said no. Copy the link again, the whole thing.";
+ if(/error (401|403|404|410)/.test(m))return chk&&chk.pub?"This is your calendar's public address, and the calendar isn't public, so Google refused it. Copy “Secret address in iCal format” instead (it has “private-” in it).":chk&&chk.prov==="apple"?"Apple said no. Check Public Calendar is still on, and copy the Share Link again.":chk&&chk.prov==="outlook"?"Outlook said no. Check the calendar is still published, and copy the ICS link again.":"That calendar said no. Copy the link again, the whole thing.";
  if(/not a calendar file/i.test(m))return "That link opens a web page, not a calendar. Follow the steps above to copy the calendar's iCal (.ics) link.";
  if(/too big/i.test(m))return "That calendar is too big to bring in.";
  if(/timed? ?out|timeout|resolve|connect/i.test(m))return "That calendar didn't answer. Check the link, or try again in a minute.";
  return m.replace(/^.*?:\s*/,"").slice(0,140)}
 const step=(n,t,body)=>`<div class="csstep"><span class="csn">${n}</span><div class="grow"><b class="cst">${t}</b>${body}</div></div>`;
 function tabIn(c,on){const P=PROV[PICK];
+ if(LOK)return `<div class="csdone" role="status"><span class="csdoneic">${I("check",30,3)}</span><h3>${esc(LOK.name)} is linked</h3><p>${LOK.n?`<b>${LOK.n} events</b> are now on your Plan calendar, each with a small sync icon. They update by themselves whenever you open the planner.`:"There are no events in the next 6 months yet. New ones will show up by themselves."}</p><button class="btn" data-cs="seecal">See my calendar</button><button class="cslinkbtn" data-cs="another">Link another calendar</button></div>`;
  return `${c.subs.length?`<div class="cslist">${c.subs.map(s=>`<div class="csit"><i class="csdot" style="background:${esc(s.c)}"></i><div class="grow"><b>${esc(s.name)}</b><small>${busy[s.id]?"Bringing in events…":s.err?`<span class="cserr">${esc(s.err)}</span>`:(s.n||0)+" events · updated "+rel(s.last)}</small></div><button class="btn ghost sm" data-cs="sync:${s.id}" ${busy[s.id]?"disabled":""}>Refresh</button><button class="round" data-cs="del:${s.id}" aria-label="Remove ${esc(s.name)}" style="width:32px;height:32px">${I("x",14)}</button></div>`).join("")}</div><p class="cssub">Add another calendar:</p>`:`<p class="wnlead">Your Google, Outlook or Apple events show up on your Plan calendar and Today, and update by themselves.</p>`}
  ${step(1,"Which calendar do you use?",`<div class="cspick">${Object.entries(PROV).map(([k,v])=>`<button class="cspb" data-cs="pick:${k}" aria-pressed="${PICK===k}">${v.n}</button>`).join("")}</div>`)}
  ${P?step(2,PICK==="booking"?"Send your bookings to a calendar":"Copy its private calendar link",`<ol class="csol">${P.steps.map(t=>`<li>${t}</li>`).join("")}</ol>${P.open?`<a class="btn ghost sm" href="${P.open[1]}" target="_blank" rel="noopener">${P.open[0]} ↗</a>`:""}`):""}
- ${P&&PICK!=="booking"?step(3,"Paste it here",on?`<form class="csform" data-csform><input name="u" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="${PICK==="google"?"https://calendar.google.com/calendar/ical/…/private-…/basic.ics":PICK==="outlook"?"https://outlook.live.com/owa/calendar/…/calendar.ics":"webcal://p…-caldav.icloud.com/published/2/…"}" aria-label="Calendar link">${LERR?`<p class="cserr csmsg">${esc(LERR)}</p>`:""}<button class="btn" type="submit">${I("plus",15,2.5)} Link this calendar</button></form><p class="cssmall">This link is private, like a password. Change these events in ${esc(P.n)}: the planner shows them and keeps them up to date.</p>`:`<div class="csnote">${isDemo?"This is the demo. In your own planner you paste your link here.":"Sign in to link your calendars."}</div>`):""}
+ ${P&&PICK!=="booking"?step(3,"Paste it here",on?`<form class="csform" data-csform><input name="u" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="${PICK==="google"?"https://calendar.google.com/calendar/ical/…/private-…/basic.ics":PICK==="outlook"?"https://outlook.live.com/owa/calendar/…/calendar.ics":"webcal://p…-caldav.icloud.com/published/2/…"}" aria-label="Calendar link">${LERR?`<p class="csmsg" role="alert">${esc(LERR)}</p>`:""}<button class="btn" type="submit">${I("plus",15,2.5)} Link this calendar</button></form><p class="cssmall">This link is private, like a password. Change these events in ${esc(P.n)}: the planner shows them and keeps them up to date.</p>`:`<div class="csnote">${isDemo?"This is the demo. In your own planner you paste your link here.":"Sign in to link your calendars."}</div>`):""}
  <p class="csalt">Have a calendar file (.ics) instead? <label class="cslinkbtn">Import it<input type="file" accept=".ics,text/calendar" id="icsIn" hidden></label></p>`}
 function tabOut(c,on){
  if(!on)return `<p class="wnlead">Your tasks, events, birthdays and bills show up in Google, Outlook or Apple Calendar.</p><div class="csnote">${isDemo?"This is the demo. In your own planner you can add it to your calendar app here.":"Sign in to add your planner to your calendar."}</div>`;
  if(!c.feedTok)return `<div class="csnote">${feedErr?esc(feedErr)+` <button class="btn ghost sm" data-cs="feed">Try again</button>`:"Getting your private link ready…"}</div>`;
  const u=feedURL();
  return `<p class="wnlead">Your tasks, events, birthdays and bills show up in your calendar app and stay up to date.</p>
- ${step(1,"Tap your calendar app",`<div class="csbtns"><a class="btn" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal(u))}" target="_blank" rel="noopener">Google Calendar</a><a class="btn" href="${esc(webcal(u))}">Apple Calendar</a><a class="btn" href="https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(u)}&name=${encodeURIComponent("My Life Planner")}" target="_blank" rel="noopener">Outlook</a></div><p class="cssmall">Google: do this once on a computer, then it shows on your phone too.</p>`)}
- ${step(2,"Say yes to subscribe",`<p class="cssmall cs0">Your calendar asks to add “My Life Planner”. Confirm, and you're done. Changes reach your calendar app when it next checks: Apple about every hour, Google and Outlook every few hours.</p>`)}
- <details class="csmore"><summary>What shows up</summary><div class="csinc">${FEEDS.map(([k,n])=>`<label><input type="checkbox" data-csf="${k}" ${c.feed[k]!==false?"checked":""}> ${n}</label>`).join("")}</div></details>
+ ${SENT?`<div class="csdone" role="status"><span class="csdoneic">${I("check",30,3)}</span><h3>Almost done</h3><p>${SENT==="apple"?"Your Calendar app opened. Tap <b>Subscribe</b> (then OK).":`${SENT==="google"?"Google Calendar":"Outlook"} opened in a new tab. Press <b>Add</b> there.`} “My Life Planner” then appears in your calendar list. New changes reach it each time your calendar app checks.</p><button class="btn" data-cs="close">Done</button><button class="cslinkbtn" data-cs="sent:">It didn't open? Try again</button></div>`:""}
+ ${SENT?"":step(1,"Tap your calendar app",`<div class="csbtns"><a class="btn" data-cs="sent:google" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal(u))}" target="_blank" rel="noopener">Google Calendar</a><a class="btn" data-cs="sent:apple" href="${esc(webcal(u))}">Apple Calendar</a><a class="btn" data-cs="sent:outlook" href="https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(u)}&name=${encodeURIComponent("My Life Planner")}" target="_blank" rel="noopener">Outlook</a></div><p class="cssmall">Google: do this once on a computer, then it shows on your phone too.</p>`)}
+ ${SENT?"":step(2,"Say yes to subscribe",`<p class="cssmall cs0">Your calendar asks to add “My Life Planner”. Confirm, and you're done. Changes reach your calendar app when it next checks: Apple about every hour, Google and Outlook every few hours.</p>`)}
+ ${SENT?"":`<details class="csmore"><summary>What shows up</summary><div class="csinc">${FEEDS.map(([k,n])=>`<label><input type="checkbox" data-csf="${k}" ${c.feed[k]!==false?"checked":""}> ${n}</label>`).join("")}</div></details>
  <details class="csmore"><summary>Another app, or work Outlook?</summary><p class="cssmall cs0">Copy this link and add it as a calendar “from URL” or “Subscribe from web”.</p><div class="cslink"><input readonly value="${esc(u)}" aria-label="Your private calendar link" onclick="this.select()"><button class="btn ghost sm" data-cs="copy">Copy</button></div><p class="cssmall">Keep it private. Shared it by mistake? <button class="cslinkbtn" data-cs="newlink">Make a new link</button> (the old one stops working).</p></details>
- <p class="csalt">Just once instead? <button class="cslinkbtn" data-act="icsout">Download a calendar file</button></p>`}
+ <p class="csalt">Just once instead? <button class="cslinkbtn" data-act="icsout">Download a calendar file</button></p>`}`}
 function draw(){const w=document.getElementById("csWrap");if(!w||w.hidden)return;const c=CS();const on=cloudOn();
  const keep=(w.querySelector("input[name=u]")||{}).value||"";
  w.innerHTML=`<div class="csbox" role="dialog" aria-modal="true" aria-labelledby="csT"><button class="wnx" data-cs="close" aria-label="Close">${I("x",18,2.4)}</button>
@@ -209,15 +211,18 @@ function draw(){const w=document.getElementById("csWrap");if(!w||w.hidden)return
  <div class="cstabs" role="tablist"><button role="tab" data-cs="tab:in" aria-selected="${TAB==="in"}">${I("csin",16,2.2)} <span>Bring calendars in</span></button><button role="tab" data-cs="tab:out" aria-selected="${TAB==="out"}">${I("csout",16,2.2)} <span>Planner in my calendar</span></button></div>
  <div class="cspanel" role="tabpanel">${TAB==="in"?tabIn(c,on):tabOut(c,on)}</div></div>`;
  const f=w.querySelector("input[name=u]");if(f&&keep)f.value=keep}
-function open(tab){let w=document.getElementById("csWrap");if(!w){w=document.createElement("div");w.id="csWrap";document.body.appendChild(w)}if(tab)TAB=tab;LERR="";w.hidden=false;draw();if(cloudOn()&&!CS().feedTok)feedTok().then(draw,()=>{})}
+function open(tab){let w=document.getElementById("csWrap");if(!w){w=document.createElement("div");w.id="csWrap";document.body.appendChild(w)}if(tab)TAB=tab;LERR="";LOK=null;SENT="";w.hidden=false;draw();if(cloudOn()&&!CS().feedTok)feedTok().then(draw,()=>{})}
 function close(){const w=document.getElementById("csWrap");if(w){w.hidden=true;w.innerHTML=""}}
 window.kofviCalSync=open;
 document.addEventListener("click",e=>{if(e.target.id==="csWrap"){close();return}
  const b=e.target.closest("[data-cs]");if(!b)return;const [a,id]=b.dataset.cs.split(":");
  if(a==="open"){e.preventDefault();document.querySelectorAll(".mmenu:not([hidden])").forEach(m=>m.hidden=true);open()}
  else if(a==="close")close();
- else if(a==="tab"){TAB=id;draw()}
- else if(a==="pick"){PICK=id;LERR="";draw();setTimeout(()=>{const st=document.querySelectorAll("#csWrap .csstep")[1];st&&st.scrollIntoView({block:"nearest",behavior:"smooth"})},30)}
+ else if(a==="tab"){TAB=id;LOK=null;SENT="";draw()}
+ else if(a==="seecal"){LOK=null;close();location.hash="plan-calendar"}
+ else if(a==="another"){LOK=null;PICK="";draw()}
+ else if(a==="sent"){SENT=id;draw()}
+ else if(a==="pick"){PICK=id;LERR="";LOK=null;draw();setTimeout(()=>{const st=document.querySelectorAll("#csWrap .csstep")[1];st&&st.scrollIntoView({block:"nearest",behavior:"smooth"})},30)}
  else if(a==="feed"){feedErr="";draw();feedTok().then(draw,draw)}
  else if(a==="copy"){const u=feedURL();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Link copied. Paste it in your calendar app.")).catch(()=>{const i=document.querySelector(".cslink input");if(i){i.focus();i.select()}toast("Select the link and copy it")})}
  else if(a==="newlink"){if(!confirm("Make a new link? Calendars using the old link stop updating, and you'll need to add the new one."))return;feedTok(true).then(()=>{draw();toast("New link ready. Add it to your calendar again.")},()=>{draw();toast(feedErr)})}
@@ -233,9 +238,9 @@ document.addEventListener("submit",e=>{const f=e.target.closest("[data-csform]")
  let name=base,k=2;while(c.subs.some(s=>s.name===name))name=base+" "+(k++);
  const sub={id:"cal"+Date.now().toString(36),url,name,c:COLORS[c.subs.length%COLORS.length][0],last:0,n:0};
  /* check the link works before keeping it, so a wrong link never sits in the list */
- LERR="";const btn=f.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Checking the link…";
+ LERR="";const btn=f.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Checking the link…";f.classList.add("busy");const inp=f.querySelector("input[name=u]");if(inp)inp.readOnly=true;document.querySelectorAll("#csWrap [data-cs^=pick],#csWrap [data-cs^=tab]").forEach(x=>x.disabled=true);
  fetchText(url).then(txt=>{const evs=readICS(txt);c.subs.push(sub);const items=toItems(evs,sub.id,sub.c);replaceSrc(sub.id,items);sub.last=Date.now();sub.n=items.blocks.length+items.tasks.length;
-   PICK="";const i=f.querySelector("input[name=u]");if(i)i.value="";save();render();draw();toast(sub.n?sub.n+" events from "+sub.name+" are on your calendar":"Linked. "+sub.name+" has no events in the next 6 months")},
+   PICK="";LOK={name:sub.name,n:sub.n};const i=f.querySelector("input[name=u]");if(i)i.value="";save();render();draw();const bx=document.querySelector("#csWrap .csbox");bx&&bx.scrollTo({top:0});toast(sub.n?sub.n+" events from "+sub.name+" are on your calendar":"Linked. "+sub.name+" has no events in the next 6 months")},
   er=>showErr(friendly(er.message||er,chk)))});
 document.addEventListener("keydown",e=>{const w=document.getElementById("csWrap");if(e.key==="Escape"&&w&&!w.hidden)close()});
 
