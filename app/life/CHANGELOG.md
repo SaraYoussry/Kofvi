@@ -2,6 +2,10 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.8 (Dec 10, 2026)
+- Work hub: folders, projects (client, fee, due, status), client notes per project with Important/pinned, payments log, monthly income goal, Expected this month / Paid this month / Still owed, Payments to come.
+- Cycle: "My period ended" button on the cycle card (with undo) + "My period usually lasts X days" and "This period has ended" in the cycle window. Period phase now uses your period length instead of a fixed 5 days.
+
 ## 1.7 (Dec 10, 2026)
 - Edit everything (QA pass): tap any task (Home + Productivity), project card, book, goal (new Edit button; delete inside), brain-dump note or list item (routines, courses, maintenance, plants, pets, pantry, records, rooms…) to rename / change details / delete. Vision board captions open on tap (pencil no longer on top of the camera).
 - Fitness: several workouts on one day: "Workout 1 of 2" + tap a name to switch the card. Active tile shows % or ✓ and minutes left.
