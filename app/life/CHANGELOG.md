@@ -2,6 +2,10 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.9.2 (Dec 10, 2026)
+- Work: projects are a calm list (status dot, client, due, money to come) with a List | Board switch. Board = Active / Waiting on client / Finished columns, drag to move (desktop); folders are small chips.
+- Project opens in a side drawer with tabs: Notes, Doc (long rich text: bold, italic, heading, lists, checklist lines, inline notes; a row of coloured sticky notes on top; saves as you type, capped at 60k characters), Files & links (paste any link; upload small files up to 2 MB each, 25 MB per buyer, stored in planner-files/<user>/life/files; not signed in: up to 400 KB kept in the plan), Money.
+
 ## 1.9.1 (Dec 10, 2026)
 - People: birthday countdown pill ("5 d") no longer stretches across the row (class clashed with Home's Coming up grid).
 
