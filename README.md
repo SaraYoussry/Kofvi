@@ -42,3 +42,10 @@ update public.access_codes set active = false where code = 'KOFVI-SOCIAL-2027';
 - **Source:** `app/wedding/app.html` (the planner), `app/wedding/cloud.js` (account layer), `app/wedding/rsvp.html` (guest RSVP page). Run `python3 app/wedding/build_wedding.py` to rebuild `planner/wedding/`, `rsvp/index.html` and `404.html`.
 - **Product id:** `wedding-planner`. Demo with no sign-in: `/planner/wedding/?demo`.
 - **RSVP links:** `kofvi.com/rsvp/<names>-<code>` (404.html sends them to `/rsvp/`). Guests read the page and send replies through `rsvp_page()` and `rsvp_send()`; replies land in the couple's guest list. Database: `supabase/migrations/20261205190000_wedding_rsvp.sql`.
+
+## Usage & bugs dashboard (kofvi.com/planner/stats/, owner only)
+
+- Every planner page loads `/planner/config.js`, which loads `/planner/kofvi-usage.js`. It records that a signed-in buyer opened a planner today (with phone/tablet/computer and Home Screen yes/no), counts `?demo` views anonymously, and sends short JavaScript error messages (emails and long numbers removed). It never reads planner data.
+- Database: `supabase/migrations/20261208040000_usage_dashboard.sql` (run after the ideas inbox SQL). Tables `usage_days`, `usage_demo_days`, `app_errors`; the page reads everything through `kofvi_dashboard()`, which only `kofvi_admins` can call and which returns counts only.
+- A planner can report a problem it caught itself with `KofviUsage.report("Save failed: ...")`.
+- After changing `kofvi-usage.js`, bump `?v=` in `config.js` (the ADHD planner's service worker caches it).

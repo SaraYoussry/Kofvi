@@ -77,7 +77,7 @@ function code(msg){app.innerHTML=`<div class="panel"><h2>Check your email</h2><p
     boot()}}
 async function boot(){
   const {data:{session}}=await sb.auth.getSession();if(!session)return login();
-  $("#who").innerHTML=`Signed in as ${esc(session.user.email)}<button id="out">Sign out</button>`;$("#out").onclick=async()=>{await sb.auth.signOut();login()};
+  $("#who").innerHTML=`<a href="/planner/stats/" style="margin-right:10px">Usage &amp; bugs</a>Signed in as ${esc(session.user.email)}<button id="out">Sign out</button>`;$("#out").onclick=async()=>{await sb.auth.signOut();login()};
   const {data:ok}=await sb.rpc("is_kofvi_admin");
   if(!ok){app.innerHTML=`<div class="panel"><h2>Not an admin account</h2><p>This page is only for the shop owner. If that's you, add this account as an admin in Supabase (see the setup note), then refresh.</p></div>`;return}
   await load()}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Usage &amp; bugs · Kofvi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6F0;--card:#fff;--ink:#24283B;--navy:#1F2F5C;--bar:#3E5B9E;--rose:#C9767F;--rose-soft:#F6E3E5;--muted:#6F6B78;--line:#EAE1D6;--grid:#F1EBE3;--sage:#4F8A5B;--sky:#5B7FC7;--warn:#B5651D;--warn-soft:#FBEBDD}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.5 Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.kick{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+h1{font:500 clamp(30px,5vw,42px)/1.05 "Playfair Display",serif;margin:4px 0 0;color:var(--navy)}h1 em{color:var(--rose)}
+h2{font:500 24px "Playfair Display",serif;color:var(--navy);margin:30px 0 10px}
+.who{font-size:13px;color:var(--muted)}.who button{background:none;border:0;color:var(--sky);cursor:pointer;text-decoration:underline;padding:0 0 0 6px}
+.who a{color:var(--sky);margin-right:10px}
+.btn{border:0;border-radius:999px;padding:10px 18px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer}.btn:disabled{opacity:.6}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.inp{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.inp:focus{outline:2px solid var(--sky);outline-offset:1px;border-color:transparent}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:440px;margin:40px auto;box-shadow:0 14px 40px -22px rgba(31,47,92,.35)}
+.panel h2{margin:0 0 6px}.panel p{color:var(--muted);margin:0 0 14px}
+.panel form{display:grid;gap:10px}.msg{font-size:13.5px;color:var(--rose)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seg{display:flex;gap:6px}.seg button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;cursor:pointer;font-size:13.5px;font-weight:600}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.note{font-size:13px;color:var(--muted);margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.tile .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font:600 34px/1.1 "Playfair Display",serif;color:var(--navy);margin-top:4px}
+.tile .s{font-size:12.5px;color:var(--muted)}
+.tile.warn .v{color:var(--warn)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:12px;position:relative}
+.chart .t{font-weight:600;font-size:14px}.chart .t span{font-weight:400;color:var(--muted)}
+svg{display:block;width:100%;overflow:visible}
+.ax{font-size:11px;fill:var(--muted)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:6px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px;z-index:5}
+.tip b{font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;position:relative}
+.card h3{font:500 21px "Playfair Display",serif;color:var(--navy);margin:0}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;margin:10px 0}
+.nums div{font-size:12px;color:var(--muted)}.nums b{display:block;font-size:20px;color:var(--ink);font-weight:600}
+.meta{font-size:12.5px;color:var(--muted);display:grid;gap:2px;margin-top:8px}
+.flag{display:inline-block;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}
+.pill{background:var(--rose-soft);color:#9E4F59;border-radius:999px;padding:3px 10px;font-weight:600;font-size:12px}
+.bugs{display:grid;gap:10px}
+.bug{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:16px;padding:14px 16px;display:grid;gap:6px}
+.bug.fixed{border-left-color:var(--sage);opacity:.7}
+.bug .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
+.bug .m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;word-break:break-word}
+.bug .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;background:#fff;border:1px dashed var(--line);border-radius:18px}
+.empty b{display:block;font:500 20px "Playfair Display",serif;color:var(--navy);margin-bottom:4px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;background:#FDFBF8}
+details summary{cursor:pointer;color:var(--sky);font-size:13.5px;margin-top:14px}
+.privacy{margin-top:34px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><div class="kick">Kofvi · private</div><h1>Usage <em>&amp;</em> bugs</h1></div><div class="who" id="who"></div></header>
+  <main id="app"><p class="who">Loading…</p></main>
+  <p class="privacy">Counts only. This page shows how many buyers open each planner and which errors happen. It never shows who they are or anything they write in their planners. Your own admin account is left out of the usage numbers.</p>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script src="/planner/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+const CFG=window.KOFVI_CONFIG||{},$=s=>document.querySelector(s),app=$("#app"),tip=$("#tip");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NAMES={"social-media-planner":"Content Planner","adhd-planner":"ADHD Life Planner","wedding-planner":"The Wedding Edit","life-atlas":"Life Atlas 2027","book-tracker":"Book Tracker","wedding-rsvp":"Wedding RSVP page","planner-hub":"My planners hub"};
+const pname=p=>{const demo=/-demo$/.test(p||"");const b=String(p||"").replace(/-demo$/,"");return (NAMES[b]||b.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase()))+(demo?" (demo)":"")};
+const n=v=>Number(v||0).toLocaleString("en-US");
+const day=s=>{const d=new Date(String(s).slice(0,10)+"T12:00:00Z");return d.toLocaleDateString("en-US",{month:"short",day:"numeric"})};
+const ago=t=>{if(!t)return "never";const d=(Date.now()-new Date(t).getTime())/864e5;if(d<1/24)return "just now";if(d<1)return Math.round(d*24)+"h ago";if(d<2)return "yesterday";return Math.round(d)+" days ago"};
+const agoDay=s=>{if(!s)return "never";const d=Math.round((Date.parse(new Date().toISOString().slice(0,10))-Date.parse(String(s).slice(0,10)))/864e5);return d<=0?"today":d===1?"yesterday":d+" days ago"};
+const sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"kofvi-ideas-auth"}});
+let CH=[],D=null,days=30,showFixed=false,email="";
+
+function login(msg){$("#who").innerHTML=`<a href="/planner/ideas/">Ideas inbox</a>`;
+  app.innerHTML=`<div class="panel"><h2>Sign in</h2><p>Use the email of your Kofvi admin account. We'll send you a 6-digit code.</p>
+   <form id="f1"><input class="inp" type="email" id="em" placeholder="you@example.com" required autocomplete="email" value="${esc(email)}"><button class="btn" id="b1">Send my code</button><div class="msg">${esc(msg||"")}</div></form></div>`;
+  $("#f1").onsubmit=async e=>{e.preventDefault();email=$("#em").value.trim();const b=$("#b1");b.disabled=true;b.textContent="Sending…";
+    const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+    if(error){b.disabled=false;b.textContent="Send my code";return login("We couldn't send a code to that email. Use the email you sign in to your planners with.")}
+    code()}}
+function code(msg){app.innerHTML=`<div class="panel"><h2>Check your email</h2><p>Enter the code we sent to <b>${esc(email)}</b>.</p>
+   <form id="f2"><input class="inp" id="cd" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required><button class="btn" id="b2">Open the dashboard</button><div class="msg">${esc(msg||"")}</div><button type="button" class="btn ghost" id="back">Use another email</button></form></div>`;
+  $("#back").onclick=()=>login();
+  $("#f2").onsubmit=async e=>{e.preventDefault();const b=$("#b2");b.disabled=true;b.textContent="Checking…";
+    const {error}=await sb.auth.verifyOtp({email,token:$("#cd").value.trim(),type:"email"});
+    if(error){return code("That code didn't work. Check it, or ask for a new one.")}
+    boot()}}
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();if(!session)return login();
+  $("#who").innerHTML=`<a href="/planner/ideas/">Ideas inbox</a>Signed in as ${esc(session.user.email)}<button id="out">Sign out</button>`;$("#out").onclick=async()=>{await sb.auth.signOut();login()};
+  const {data:ok}=await sb.rpc("is_kofvi_admin");
+  if(!ok){app.innerHTML=`<div class="panel"><h2>Not an admin account</h2><p>This page is only for the shop owner. If that's you, add this account as an admin in Supabase (see the setup note), then refresh.</p></div>`;return}
+  await load()}
+async function load(){
+  app.innerHTML=`<p class="who">Loading…</p>`;
+  const {data,error}=await sb.rpc("kofvi_dashboard",{p_days:days});
+  if(error){app.innerHTML=`<div class="panel"><h2>Couldn't load the numbers</h2><p>${/kofvi_dashboard/.test(error.message)?"The dashboard SQL hasn't been run in Supabase yet. Run it once, then refresh.":esc(error.message)}</p></div>`;return}
+  D=data;draw()}
+
+/* Bar chart: one series, bars anchored to the baseline, a hover tooltip per day. */
+function bars(series,key,label,h){
+  CH.push({series,key,label,h});return `<div class="viz" data-c="${CH.length-1}" style="height:${h}px"></div>`}
+function renderBars(el){const {series,key,label,h}=CH[+el.dataset.c];el.innerHTML=svgBars(series,key,label,h,Math.max(200,el.clientWidth))}
+function svgBars(series,key,label,h,W){
+  const H=h||150,L=28,B=22,T=8,max=Math.max(1,...series.map(d=>d[key]));
+  const step=(W-L)/series.length,bw=Math.max(2,Math.min(26,step-2));
+  const nice=max<=4?max:Math.ceil(max/4)*4,y=v=>T+(H-T-B)*(1-v/nice);
+  const ticks=nice<=4?[...Array(nice+1).keys()]:[0,nice/4,nice/2,nice*3/4,nice];
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)}">`;
+  ticks.forEach(t=>{s+=`<line x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1" vector-effect="non-scaling-stroke"/><text class="ax" x="${L-6}" y="${y(t)+4}" text-anchor="end">${t}</text>`});
+  series.forEach((d,i)=>{const x=L+i*step+(step-bw)/2,v=d[key],top=y(v),hgt=Math.max(0,y(0)-top);
+    if(v>0)s+=`<path d="M${x},${y(0)} V${top+Math.min(4,hgt)} q0,-${Math.min(4,hgt)} ${Math.min(4,bw/2)},-${Math.min(4,hgt)} H${x+bw-Math.min(4,bw/2)} q${Math.min(4,bw/2)},0 ${Math.min(4,bw/2)},${Math.min(4,hgt)} V${y(0)} Z" fill="var(--bar)"/>`;
+    s+=`<rect x="${L+i*step}" y="${T}" width="${step}" height="${H-T-B}" fill="transparent" data-tip="${esc(day(d.day))}: <b>${n(v)}</b> ${esc(label)}"/>`;
+    const last=series.length-1,every=Math.max(1,Math.ceil(series.length/Math.max(2,Math.floor(W/90))));if(i===0||i===last||((last-i)%every===0&&i>=every*0.6&&last-i>=every*0.6))s+=`<text class="ax" x="${L+i*step+step/2}" y="${H-5}" text-anchor="middle">${esc(day(d.day))}</text>`});
+  s+=`<line x1="${L}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#CFC6BA" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>`;
+  return s}
+
+function draw(){CH=[];
+  const P=(D.products||[]).filter(p=>!/^(planner-hub|wedding-rsvp)$/.test(p.product)&&!/-demo$/.test(p.product));
+  const errs=(D.errors||[]).filter(e=>showFixed||!e.fixed),openBugs=(D.errors||[]).filter(e=>!e.fixed);
+  const since=D.tracking_since;
+  app.innerHTML=`
+  <div class="bar"><p class="note">${since?`Opens counted since ${esc(day(since))}. "Saved" counts go back further.`:`Opens start counting as soon as buyers open a planner after this update. "Saved" counts already work.`}</p>
+    <div class="seg">${[14,30,90].map(d=>`<button data-days="${d}" class="${d===days?"on":""}">${d} days</button>`).join("")}<button id="ref" class="btn ghost sm">Refresh</button></div></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">Buyers</div><div class="v">${n(D.buyers_all)}</div><div class="s">accounts with a planner</div></div>
+    <div class="tile"><div class="k">Active · 7 days</div><div class="v">${n(D.active_7d_all)}</div><div class="s">opened a planner this week</div></div>
+    <div class="tile"><div class="k">Active · 30 days</div><div class="v">${n(D.active_30d_all)}</div><div class="s">opened a planner this month</div></div>
+    <div class="tile warn"><div class="k">Open bugs</div><div class="v">${n(openBugs.length)}</div><div class="s">different errors, last 14 days</div></div>
+  </div>
+  <div class="chart"><div class="t">Buyers who opened a planner <span>· per day, all planners</span></div>${bars(D.all_daily||[],"active","buyers active",170)}</div>
+
+  <h2>Each planner</h2>
+  ${P.length?`<div class="cards">${P.map(p=>{const dev=p.devices_30d||{},devTxt=Object.keys(dev).length?Object.entries(dev).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${v} ${k}`).join(" · "):"no opens yet";
+    return `<div class="card"><h3>${esc(pname(p.product))}${p.errors_7d?`<span class="flag">${n(p.errors_7d)} errors</span>`:""}</h3>
+      <div class="sub">${n(p.buyers)} buyers · ${n(p.new_7d)} new this week · ${n(p.new_30d)} this month</div>
+      <div class="nums"><div><b>${n(p.active_today)}</b>active today</div><div><b>${n(p.active_7d)}</b>active 7 days</div><div><b>${n(p.active_30d)}</b>active 30 days</div>
+        <div><b>${n(p.opens_7d)}</b>opens 7 days</div><div><b>${n(p.saved_7d)}</b>saved 7 days</div><div><b>${n(p.demo_7d)}</b>demo views 7 days</div></div>
+      ${bars(p.daily||[],"active","buyers active",90)}
+      <div class="meta"><span>Last opened ${esc(agoDay(p.last_open))} · last saved ${esc(ago(p.last_save))}</span>
+        <span>${n(p.never_saved)} buyer${p.never_saved==1?"":"s"} never saved anything${p.buyers?` (${Math.round(100*p.never_saved/p.buyers)}%)`:""}</span>
+        <span>Devices, 30 days: ${esc(devTxt)}${p.installed_30d?` · ${n(p.installed_30d)} on Home Screen`:""}</span></div></div>`}).join("")}</div>`
+   :`<div class="empty"><b>No buyers yet</b>Numbers show up here once buyers unlock a planner.</div>`}
+  <details><summary>Show as a table</summary>
+   <table><thead><tr><th>Planner</th><th>Buyers</th><th>New 30d</th><th>Active 7d</th><th>Active 30d</th><th>Opens 30d</th><th>Saved 30d</th><th>Never saved</th><th>Demo 30d</th><th>Errors 7d</th></tr></thead>
+   <tbody>${P.map(p=>`<tr><td>${esc(pname(p.product))}</td><td>${n(p.buyers)}</td><td>${n(p.new_30d)}</td><td>${n(p.active_7d)}</td><td>${n(p.active_30d)}</td><td>${n(p.opens_30d)}</td><td>${n(p.saved_30d)}</td><td>${n(p.never_saved)}</td><td>${n(p.demo_30d)}</td><td>${n(p.errors_7d)}</td></tr>`).join("")}</tbody></table></details>
+
+  <h2>Bugs <span class="note" style="font-family:Montserrat">· errors buyers' browsers hit, last 14 days</span></h2>
+  <div class="bar"><p class="note">The same error on the same page is grouped. "Fixed" hides it until it happens again on a new day.</p>
+    <label class="note"><input type="checkbox" id="sf" ${showFixed?"checked":""}> Show fixed</label></div>
+  <div class="bugs">${errs.length?errs.map(e=>{const dev=Object.entries(e.devices||{}).map(([k,v])=>`${v} ${k}`).join(" · ");
+    return `<div class="bug ${e.fixed?"fixed":""}"><div class="top"><span class="pill">${esc(pname(e.product))}</span><span>last ${esc(ago(e.last_seen))}</span><span>· first ${esc(ago(e.first_seen))}</span></div>
+     <div class="m">${esc(e.message)}</div>
+     <div class="row"><span><b>${n(e.hits)}</b> times</span><span><b>${n(e.buyers)}</b> buyer${e.buyers==1?"":"s"}</span>${dev?`<span>${esc(dev)}</span>`:""}${e.source?`<span>at ${esc(e.source)}</span>`:""}
+       <button class="btn ghost sm" data-fix="${esc(JSON.stringify(e.ids))}" data-val="${e.fixed?"0":"1"}">${e.fixed?"Not fixed":"Mark fixed"}</button></div></div>`}).join("")
+   :`<div class="empty"><b>No bugs</b>Nothing has gone wrong in the last 14 days.</div>`}</div>`;
+  app.querySelectorAll(".viz").forEach(renderBars);
+  $("#ref").onclick=load;$("#sf").onchange=e=>{showFixed=e.target.checked;draw()};
+}
+app.addEventListener("click",async e=>{
+  const d=e.target.closest("[data-days]");if(d){days=+d.dataset.days;load();return}
+  const f=e.target.closest("[data-fix]");if(f){const ids=JSON.parse(f.dataset.fix),val=f.dataset.val==="1";f.disabled=true;
+    const {error}=await sb.from("app_errors").update({fixed:val}).in("id",ids);
+    if(error){alert("Couldn't save that.");f.disabled=false;return}
+    D.errors.forEach(x=>{if(JSON.stringify(x.ids)===JSON.stringify(ids))x.fixed=val});draw()}});
+app.addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]");if(!t){tip.hidden=true;return}
+  const r=t.getBoundingClientRect();tip.innerHTML=t.dataset.tip;tip.hidden=false;tip.style.left=(r.left+r.width/2+scrollX)+"px";tip.style.top=(r.top+scrollY+Math.min(40,r.height/3))+"px"});
+app.addEventListener("mouseleave",()=>tip.hidden=true);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>app.querySelectorAll(".viz").forEach(renderBars),150)});
+boot();
+})();
+</script>
+</body>
+</html>
