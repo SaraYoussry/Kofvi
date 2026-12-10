@@ -1374,7 +1374,7 @@ body.caldrag,body.caldrag *{cursor:grabbing!important;user-select:none}
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMG=window.IMG;
-const K='kofvi-life-sample-v4';const PALS=[['latte','Soft pastel','#24201D','#DCE8F2'],['powder','Espresso & powder blue','#3B271D','#BCD3EA'],['blush','Blush & olive','#1E1B19','#EFD6C8'],['denim','Espresso & sky','#3B271D','#C9D5E6']];
+const K='kofvi-life-sample-v4';const PALS=[['latte','Soft pastel','#24201D','#DCE8F2'],['powder','Espresso & powder blue','#3B271D','#BCD3EA'],['blush','Blush & olive','#1E1B19','#EFD6C8'],['denim','Espresso & sky','#3B271D','#C9D5E6'],['night','Espresso night','#1C1511','#D9B38C']];
 const TODAY=new Date();TODAY.setHours(0,0,0,0);
 const dadd=n=>{const d=new Date(TODAY);d.setDate(d.getDate()+n);return d};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -2759,13 +2759,46 @@ function wkInsBlock(el,c){const sel=getSelection();let n=sel.rangeCount?sel.getR
  const d=document.createElement('div');if(c==='note'){d.className='wknote';d.textContent='​'}else{d.innerHTML='<span class="wkck">☐</span>&nbsp;'}
  if(n&&n.nextSibling)el.insertBefore(d,n.nextSibling);else el.appendChild(d);if(c==='note'&&!d.nextSibling){const e=document.createElement('div');e.innerHTML='<br>';el.appendChild(e)}
  const r=document.createRange();r.selectNodeContents(d);r.collapse(false);sel.removeAllRanges();sel.addRange(r)}
+/* ===== Espresso night: dark colourway built from the light CSS at runtime (1.10) ===== */
+const NCACHE={};
+function nRGB(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}
+ let nl,ns,nh=h;if(l>=.55){nl=.075+(1-l)*.55;ns=Math.min(s,.5)*.45;if(s<.1){nh=24;ns=.2}}else{nl=Math.min(.92,.93-l*.42);ns=Math.min(s*.8,.55);if(s<.12){nh=30;ns=.22}}
+ const q=nl<.5?nl*(1+ns):nl+ns-nl*ns,pp=2*nl-q,f=t=>{t=(t%360+360)%360/360;let x;if(t<1/6)x=pp+(q-pp)*6*t;else if(t<.5)x=q;else if(t<2/3)x=pp+(q-pp)*(2/3-t)*6;else x=pp;return Math.round(x*255)};return [f(nh+120),f(nh),f(nh-120)]}
+function nCol(str,keepDark){return str.replace(/#([0-9a-f]{3,8})\b|rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)|\b(white|black)\b/gi,(m,hex,r,g,b,a,nm)=>{
+  if(NCACHE[m+keepDark])return NCACHE[m+keepDark];let R,G,B,A=1;
+  if(nm){R=G=B=nm.toLowerCase()==='white'?255:0}else if(hex){if(hex.length===3||hex.length===4){R=parseInt(hex[0]+hex[0],16);G=parseInt(hex[1]+hex[1],16);B=parseInt(hex[2]+hex[2],16);if(hex.length===4)A=parseInt(hex[3]+hex[3],16)/255}else if(hex.length===6||hex.length===8){R=parseInt(hex.slice(0,2),16);G=parseInt(hex.slice(2,4),16);B=parseInt(hex.slice(4,6),16);if(hex.length===8)A=parseInt(hex.slice(6,8),16)/255}else return m}
+  else{R=+r;G=+g;B=+b;if(a!=null)A=/%$/.test(a)?parseFloat(a)/100:+a}
+  const L=(Math.max(R,G,B)+Math.min(R,G,B))/510;if(A<1&&L<.35&&keepDark)return NCACHE[m+keepDark]=m;
+  const [x,y,z]=nRGB(R,G,B);return NCACHE[m+keepDark]=A<1?`rgba(${x},${y},${z},${+A.toFixed(3)})`:`rgb(${x},${y},${z})`})}
+const NPROP=/^(color|background|background-color|background-image|border(-top|-right|-bottom|-left)?(-color)?|outline(-color)?|fill|stroke|caret-color|text-decoration-color|-webkit-text-fill-color|-webkit-text-stroke(-color)?|accent-color)$/;function nDecls(t){const o=[];let dep=0,q=null,cur='';for(const ch of t){if(q){cur+=ch;if(ch===q)q=null;continue}if(ch==='"'||ch==="'"){q=ch;cur+=ch;continue}if(ch==='(')dep++;if(ch===')')dep--;if(ch===';'&&!dep){o.push(cur);cur='';continue}cur+=ch}if(cur.trim())o.push(cur);
+ return o.map(x=>{const i=x.indexOf(':');if(i<0)return null;let k=x.slice(0,i).trim(),v=x.slice(i+1).trim(),imp=false;if(/!important$/i.test(v)){imp=true;v=v.replace(/\s*!important$/i,'')}return [k,v,imp]}).filter(Boolean)}
+const NSKIP=/^(box-shadow|filter|backdrop-filter|-webkit-backdrop-filter)$/;
+function nSel(sel){return sel.split(/,(?![^(]*\))/).map(x=>{x=x.trim();if(!x||/^(html|body|:root)\b/.test(x)&&!/#app/.test(x))return /^(:root|html|body)$/.test(x)?'#app[data-night]':null;
+  if(/\[data-pal="?(blush|denim|powder)"?\]/.test(x))return null;if(/\[data-pal="?latte"?\]/.test(x))return x.replace(/\[data-pal="?latte"?\]/,'[data-pal=latte][data-night]');
+  if(/^#app\b/.test(x))return x.replace(/^#app/,'#app[data-night]');if(/^#(frame|pv)\b/.test(x))return null;return '#app[data-night] '+x}).filter(Boolean).join(',')}
+function nRules(list){let out='';for(const r of list){try{
+  if(r.type===1){const sel=nSel(r.selectorText);if(!sel)continue;let d='';for(const [k,v,imp] of nDecls(r.style.cssText)){if(NSKIP.test(k))continue;const lit=/#[0-9a-f]{3}|rgb|\bwhite\b|\bblack\b/i.test(v);if(!lit&&!(NPROP.test(k)&&/var\(|currentcolor|transparent|inherit/i.test(v)))continue;d+=`${k}:${lit?nCol(v,/^background/.test(k)):v}${imp?' !important':''};`}if(d)out+=`${sel}{${d}}\n`}
+  else if(r.type===4){const inner=nRules(r.cssRules);if(inner)out+=`@media ${r.conditionText||r.media.mediaText}{${inner}}\n`}
+  else if(r.cssRules&&r.conditionText&&/container/i.test(r.constructor.name)){const inner=nRules(r.cssRules);if(inner)out+=`@container ${r.containerName||''} ${r.conditionText}{${inner}}\n`}}catch(_){}}return out}
+let NOBS=null;
+function nInline(root){if(!root||!root.querySelectorAll)return;const els=[root,...root.querySelectorAll('[style],[fill],[stroke],[stop-color]')];for(const el of els){if(!el.getAttribute||el.closest('.pv'))continue;
+  const st=el.getAttribute('style');if(st&&el.dataset.nst!==st&&/#[0-9a-f]{3}|rgb|white|black/i.test(st)){const ns=st.split(';').map(d=>{const i=d.indexOf(':');if(i<0)return d;const k=d.slice(0,i).trim();return NSKIP.test(k)||/^--fc$/.test(k)&&0?d:k+':'+nCol(d.slice(i+1),/^background/.test(k))}).join(';');el.dataset.nso=st;el.dataset.nst=ns;if(ns!==st)el.setAttribute('style',ns)}
+  for(const a of ['fill','stroke','stop-color']){const v=el.getAttribute(a);if(v&&!el.dataset['n'+a.replace('-','')]&&/^#|^rgb/.test(v)){el.dataset['n'+a.replace('-','')]=v;el.setAttribute(a,nCol(v))}}}}
+function nightApply(){const app=document.getElementById('app'),on=S.pal==='night';let st=document.getElementById('nightcss');
+ if(!on){if(app.hasAttribute('data-night')){app.removeAttribute('data-night');document.documentElement.style.background='';document.body.style.background='';if(NOBS){NOBS.disconnect();NOBS=null}app.querySelectorAll('[data-nso]').forEach(el=>{el.setAttribute('style',el.dataset.nso);delete el.dataset.nso;delete el.dataset.nst});['fill','stroke','stop-color'].forEach(a=>{const k='n'+a.replace('-','');app.querySelectorAll(`[data-${k}]`).forEach(el=>{el.setAttribute(a,el.dataset[k]);delete el.dataset[k]})})}return}
+ if(!st){let css='';for(const sh of document.styleSheets){try{if(sh.ownerNode&&sh.ownerNode.id==='nightcss')continue;css+=nRules(sh.cssRules)}catch(_){}}
+  css+=`#app[data-night]{color-scheme:dark;color:var(--ink)}#app[data-night] img{filter:brightness(.9) saturate(.95)}#app[data-night] input::placeholder,#app[data-night] textarea::placeholder{color:#8C7B6E}#app[data-night] .scrim{background:rgba(0,0,0,.55)}`;
+  st=document.createElement('style');st.id='nightcss';st.textContent=css;document.head.appendChild(st)}
+ app.setAttribute('data-night','');const bg=nCol('#E6DFD6');document.documentElement.style.background=bg;document.body.style.background=bg;
+ nInline(app);if(!NOBS){NOBS=new MutationObserver(ms=>{if(S.pal!=='night')return;for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(n=>n.nodeType===1&&nInline(n));else if(m.type==='attributes'&&m.target.nodeType===1)nInline(m.target)}});NOBS.observe(app,{subtree:true,childList:true,attributes:true,attributeFilter:['style','fill','stroke']})}
+ const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=nCol('#F1ECE5')}
 
 /* render */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('#main [data-task],#main [data-hb],#main [data-gl],#main [data-mood],#main [data-wd],#main button,#main .hd,#main .cb');if(!b){window.__tap=null;return}const at=[...b.attributes].find(x=>x.name.startsWith('data-')&&x.name!=='data-tip');window.__tap=at?{k:at.name,v:at.value,t:Date.now()}:null},true);
 function render(){
  try{if(PAGE!=='home')nMark(PAGE)}catch(_){}
  try{let lc=false;(S.tasks||[]).forEach(t=>{if(t.on&&t.when==='later'&&!t.done&&t.on<=ymd(TODAY)){t.when='today';delete t.on;lc=true}});if(pjLand()|trLand()|lc)save()}catch(_){}
- $('#app').dataset.pal=S.pal==='custom'?'latte':(S.pal||'latte');try{ccApply()}catch(_){}
+ $('#app').dataset.pal=S.pal==='custom'||S.pal==='night'?'latte':(S.pal||'latte');try{ccApply()}catch(_){}try{nightApply()}catch(_){}
  $('#side').innerHTML=PC(sideHTML());
  const body=XP[PAGE]?XP[PAGE]():PAGE==='settings'?settings():PAGE==='vault'?vault():PAGE==='home'?home():PAGE==='selfcare'?selfcare():PAGE==='finances'?finances():PAGE==='planning'?planning():PAGE==='productivity'?productivity():PAGE==='growth'?growth():PAGE==='fitness'?fitness():PAGE==='nutrition'?nutrition():PAGE==='household'?household():PAGE==='work'?work():other(PAGE);
  if(LASTP===PAGE){$('#main').classList.remove('enter');clearTimeout(ENT)}$('#main').innerHTML=PC(topHTML()+body);if(window.__tap&&Date.now()-window.__tap.t<900){try{const e=$('#main').querySelector(`[${window.__tap.k}="${CSS.escape(window.__tap.v)}"]`);e&&e.classList.add('pop')}catch(_){}window.__tap=null}if(LASTP!==PAGE){LASTP=PAGE;const m=$('#main');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');clearTimeout(ENT);ENT=setTimeout(()=>m.classList.remove('enter'),1600);countUp()}
@@ -2810,7 +2843,7 @@ function a2hs(){if(window.__kInstall&&window.__kInstall())return;modal(`<div cla
 /* settings */
 const pgOff=id=>(S.hide||[]).includes(id);const hubsOn=()=>HUBS.filter(x=>!pgOff(x.id));
 function settings(){const row=(b,s,btn)=>`<div class="sup"><div><b>${b}</b><small>${s}</small></div>${btn}</div>`;
- const PV={latte:['#FFFFFF','#E2ECF6','#F2E9DC','#3B271D'],powder:['#F7F1EA','#BCD3EA','#A8754C','#3B271D'],blush:['#F4EDE8','#EFD6C8','#C9CBB0','#1E1B19'],denim:['#F3F1EE','#C9D5E6','#E7DCCF','#3B271D']};
+ const PV={latte:['#FFFFFF','#E2ECF6','#F2E9DC','#3B271D'],powder:['#F7F1EA','#BCD3EA','#A8754C','#3B271D'],blush:['#F4EDE8','#EFD6C8','#C9CBB0','#1E1B19'],denim:['#F3F1EE','#C9D5E6','#E7DCCF','#3B271D'],night:['#1C1511','#2A211B','#D9B38C','#EFE6DD']};
  const subs=(S.cal&&S.cal.subs)||[];
  return `${bhead('SETTINGS · 2027','settings','The few things you might want to change. Everything else saves by itself.',PI('plan'),PI('matcha'))}
  <div class="card setc"><div class="lbl">Colours</div><div class="palbig">${PALS.map(p=>`<button class="palb ${S.pal===p[0]?'on':''}" data-pal="${p[0]}" aria-pressed="${S.pal===p[0]}"><span class="pv">${PV[p[0]].map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${p[1]}</b>${S.pal===p[0]?'<em>In use</em>':''}</button>`).join('')}${(()=>{const c=ccGet();return `<button class="palb ${S.pal==='custom'?'on':''}" data-pal="custom" aria-pressed="${S.pal==='custom'}"><span class="pv"><i style="background:${c.bg}"></i><i style="background:${c.acc}"></i><i style="background:${c.esp}"></i><i style="background:${ccInk(c.bg)}"></i></span><b>Your own</b>${S.pal==='custom'?'<em>In use</em>':''}</button>`})()}</div>${S.pal==='custom'?(()=>{const c=ccGet();return `<div class="ccrow">${[['bg','Background'],['acc','Accent'],['esp','Buttons & bars']].map(([k,n])=>`<label class="ccl"><input type="color" data-cc="${k}" value="${c[k]}"><span>${n}</span></label>`).join('')}<small class="mute">Very dark backgrounds are softened a little so text always stays easy to read.</small></div>`})():''}</div>
@@ -2871,6 +2904,8 @@ document.addEventListener('change',e=>{if(e.target.id!=='mufile')return;const f=
  const k='mu'+Date.now().toString(36);mPut(k,f).then(()=>{const m=MU();change(()=>{m.list.push({t:($('#mut')&&$('#mut').value.trim())||f.name.replace(/\.\w+$/,''),k:'mp3',f:k});m.i=m.list.length-1},'Song added');closeM()}).catch(()=>toast('Could not save that song on this device'))},true);
 /* ===== versions + What's new (every update gets a version; Sara 2026-12-09) ===== */
 const LVER=[
+ {v:'1.10',date:'Dec 10, 2026',title:'Espresso <span class="it">night</span>',items:[
+  ['gear','A dark colourway','Settings › Colours › Espresso night: deep espresso pages with soft cream text, easy on the eyes at night. Switch back any time.','settings']]},
  {v:'1.9.2',date:'Dec 10, 2026',title:'A calmer <span class="it">Work page</span>',items:[
   ['work','Projects in a calm list','Projects are now a simple list. Switch to Board to drag them between Active, Waiting on client and Finished.','work'],
   ['pen','Project drawer','Open a project to see Notes, a long Doc with sticky notes, Files & links, and Money in a side panel.','work']]},

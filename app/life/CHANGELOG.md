@@ -2,6 +2,9 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.10 (Dec 10, 2026)
+- New colourway "Espresso night" (first dark mode). Built at runtime from the light CSS: nightApply() in the app recolours every colour rule (light surfaces to deep espresso, dark ink to cream, hue kept) into a #nightcss sheet under #app[data-night] on the latte base, and a MutationObserver recolours inline colours (charts, chips, tiles); switching back restores them. Photos dimmed slightly.
+
 ## 1.9.2 (Dec 10, 2026)
 - Work: projects are a calm list (status dot, client, due, money to come) with a List | Board switch. Board = Active / Waiting on client / Finished columns, drag to move (desktop); folders are small chips.
 - Project opens in a side drawer with tabs: Notes, Doc (long rich text: bold, italic, heading, lists, checklist lines, inline notes; a row of coloured sticky notes on top; saves as you type, capped at 60k characters), Files & links (paste any link; upload small files up to 2 MB each, 25 MB per buyer, stored in planner-files/<user>/life/files; not signed in: up to 400 KB kept in the plan), Money.
