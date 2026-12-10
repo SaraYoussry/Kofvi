@@ -2,6 +2,15 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.9 (Dec 10, 2026)
+- Planning: Year view (birthdays, holidays, trips, school breaks, days off; add US holidays in one tap; next year shown from November).
+- Projects: dated steps that land in that day's to-dos (ticks sync both ways), timeline, cover photo, archive, Use again.
+- New hubs: Trips (plan, packing, bookings, to-dos, spending, notes, Use again), People (birthdays countdown, gift ideas, reach-out reminders, own photos), Closet (own photos, filter by type/colour/season, outfits on week days, Wore it today, wishlist, sizes; no cost per wear).
+- Jot it down: quick add defaults to a note you send to brain dump, today, a day, a project, grocery or Home.
+- Growth: dreams list, "how I want to feel", vision board add/remove, Make it a goal.
+- Home: Coming up section, Customize Home (reorder/hide sections), drag handles on tasks and lists, Start Here checklist, "How this page works" tips, weekly review card.
+- Settings: week start day, "Your own" colours (kept light and readable).
+
 ## 1.8 (Dec 10, 2026)
 - Work hub: folders, projects (client, fee, due, status), client notes per project with Important/pinned, payments log, monthly income goal, Expected this month / Paid this month / Still owed, Payments to come.
 - Cycle: "My period ended" button on the cycle card (with undo) + "My period usually lasts X days" and "This period has ended" in the cycle window. Period phase now uses your period length instead of a fixed 5 days.
