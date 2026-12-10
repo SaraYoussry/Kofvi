@@ -2,6 +2,9 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.9.1 (Dec 10, 2026)
+- People: birthday countdown pill ("5 d") no longer stretches across the row (class clashed with Home's Coming up grid).
+
 ## 1.9 (Dec 10, 2026)
 - Planning: Year view (birthdays, holidays, trips, school breaks, days off; add US holidays in one tap; next year shown from November).
 - Projects: dated steps that land in that day's to-dos (ticks sync both ways), timeline, cover photo, archive, Use again.

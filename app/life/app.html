@@ -1299,7 +1299,7 @@ body.caldrag,body.caldrag *{cursor:grabbing!important;user-select:none}
 .peav{border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none;object-fit:cover;letter-spacing:.02em}
 .pemain{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:16px}@media(max-width:800px){.pemain{grid-template-columns:1fr}}
 .perow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line,#EFE7DE)}.perow[data-pe]{cursor:pointer}.perow b{display:block;font-size:14.5px}.perow small{color:var(--mute,#8a7d72);font-size:12px}.perow>div{flex:1;min-width:0}
-.pein{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:#F3EEE8}.pein.soon{background:#F7E1E6;color:#B25A72}
+.pein{flex:none;width:max-content;justify-self:end;align-self:center;margin-left:auto;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:#F3EEE8}.pein.pesoon{background:#F7E1E6;color:#B25A72}
 .pegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .pecard{background:#fff;border:1px solid var(--line,#EFE7DE);border-radius:18px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer;color:inherit;font:inherit}.pecard b{margin-top:6px;font-size:15px}.pecard small{font-size:12px}.pecard .mute{color:var(--mute,#8a7d72)}
 .penew{border-style:dashed;justify-content:center;font-weight:700;color:#7A6656;background:#FBF8F4}.penew span{font-size:28px;font-weight:300}
@@ -2492,7 +2492,7 @@ function people(){peFix();const P=S.people,up=P.filter(p=>p.bd).sort((a,b)=>peIn
  const list=P.filter(p=>filt==='All'||p.rel===filt).sort((a,b)=>a.n.localeCompare(b.n));
  return phead(hubOf('people'),nx?`${esc(nx.n)}'s birthday is in ${peIn(nx)} days.`:'Keep your people close.')+
  `<div class="row4">${T5('Next birthday','people',nx?peIn(nx):'–',nx?'days':'',nx?esc(nx.n):'Add a birthday')}${T5('This month','people',mo.length,'birthdays',mo.map(p=>esc(p.n.split(' ')[0])).join(', ')||'None this month')}${T5('Reach out','people',due.length,'people',due.length?esc(due.map(p=>p.n.split(' ')[0]).join(', ')):'All caught up')}${T5('Gift ideas','people',P.reduce((a,p)=>a+(p.gifts||[]).filter(g=>!g.done).length,0),'saved','for '+P.filter(p=>(p.gifts||[]).some(g=>!g.done)).length+' people')}</div>
- <div class="pemain"><div class="card"><div class="lbl">Birthdays coming up</div>${up.slice(0,6).map(p=>`<div class="perow" data-pe="${p.id}" role="button" tabindex="0">${peAv(p,38)}<div><b>${esc(p.n)}</b><small>${peBdTxt(p)}${peAge(p)?' · turns '+peAge(p):''}${(p.gifts||[]).filter(g=>!g.done).length?' · '+(p.gifts||[]).filter(g=>!g.done).length+' gift ideas':''}</small></div><span class="pein ${peIn(p)<=7?'soon':''}">${peIn(p)===0?'Today 🎂':peIn(p)+' d'}</span></div>`).join('')||'<p class="tiny mute">Add birthdays and they show here, on your Year view and in notifications a week before.</p>'}</div>
+ <div class="pemain"><div class="card"><div class="lbl">Birthdays coming up</div>${up.slice(0,6).map(p=>`<div class="perow" data-pe="${p.id}" role="button" tabindex="0">${peAv(p,38)}<div><b>${esc(p.n)}</b><small>${peBdTxt(p)}${peAge(p)?' · turns '+peAge(p):''}${(p.gifts||[]).filter(g=>!g.done).length?' · '+(p.gifts||[]).filter(g=>!g.done).length+' gift ideas':''}</small></div><span class="pein ${peIn(p)<=7?'pesoon':''}">${peIn(p)===0?'Today 🎂':peIn(p)+' d'}</span></div>`).join('')||'<p class="tiny mute">Add birthdays and they show here, on your Year view and in notifications a week before.</p>'}</div>
  <div class="card"><div class="lbl">Time to reach out</div>${due.length?due.map(p=>`<div class="perow">${peAv(p,38)}<div><b>${esc(p.n)}</b><small>Last caught up ${agoT(p.last)}</small></div><button class="tog" data-pecaught="${p.id}">Caught up ✓</button></div>`).join(''):'<p class="tiny mute">You\'re all caught up. Set "remind me to reach out" on anyone you want to keep in touch with.</p>'}</div></div>
  ${SEC('My people')}<div class="sub">${['All',...PREL].filter(r=>r==='All'||P.some(p=>p.rel===r)).map(r=>`<button class="${filt===r?'on':''}" data-pef="${r}">${r}</button>`).join('')}</div>
  <div class="pegrid">${list.map(p=>`<div class="pecard" data-pe="${p.id}" role="button" tabindex="0">${peAv(p,56)}<b>${esc(p.n)}</b><small>${esc(p.rel)} · ${p.bd?'🎂 '+peBdTxt(p):'no birthday yet'}</small><small class="mute">Caught up ${agoT(p.last)}</small></div>`).join('')}<button class="pecard penew" data-act="penew"><span>+</span>Add someone</button></div>`}
@@ -2796,6 +2796,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='mufile')return;const f=
  const k='mu'+Date.now().toString(36);mPut(k,f).then(()=>{const m=MU();change(()=>{m.list.push({t:($('#mut')&&$('#mut').value.trim())||f.name.replace(/\.\w+$/,''),k:'mp3',f:k});m.i=m.list.length-1},'Song added');closeM()}).catch(()=>toast('Could not save that song on this device'))},true);
 /* ===== versions + What's new (every update gets a version; Sara 2026-12-09) ===== */
 const LVER=[
+ {v:'1.9.1',date:'Dec 10, 2026',title:'',items:[]},
  {v:'1.9',date:'Dec 10, 2026',title:'Everything in <span class="it">one calm place</span>',items:[
   ['planning','Year view','See the whole year at a glance: birthdays, holidays, trips, school breaks and days off. Add US holidays in one tap.','planning'],
   ['work','Projects with steps','Give a project dated steps. Each step lands in that day\'s to-dos and ticks off both ways. Archive a project or use it again.','productivity'],
@@ -2832,7 +2833,7 @@ const LVER=[
   ['finances','Debt payoff','See your debt-free date and every payment.','finances'],
   ['household','Plants & pets','Watering and pet care next to your chores.','household']]},
  {v:'1.0',date:'Dec 7, 2026',title:'First release',items:[]}];
-function whatsNew(){const seen=S.seenVer||'';const vn=v=>v.split('.').reduce((a,b)=>a*1000+(+b||0),0);let list=LVER.filter(x=>x.items.length&&vn(x.v)>vn(seen||'0'));if(!list.length)list=[LVER[0]];
+function whatsNew(){const seen=S.seenVer||'';const vn=v=>v.split('.').reduce((a,b)=>a*1000+(+b||0),0);let list=LVER.filter(x=>x.items.length&&vn(x.v)>vn(seen||'0'));if(!list.length)list=[LVER.find(x=>x.items.length)];
  modal(`<div class="in wn"><div class="wnk">Update ${list[0].v} · ${list[0].date}</div><h2>${list[0].title}</h2><p>Everything you added is safe. Here's what's new:</p>${list.map((x,j)=>`${j?`<div class="wnk" style="margin-top:14px">Also new · ${x.v}</div>`:''}<div class="wnl">${x.items.map(([i,t,d,a])=>`<button class="wni" data-wng="${a}"><span class="wic">${svg(i,18,1.8)}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`).join('')}<button class="btn" data-act="closem2">Got it</button></div>`);
  S.seenVer=LVER[0].v;save()}
 /* modal */
