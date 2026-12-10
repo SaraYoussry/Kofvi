@@ -5,6 +5,10 @@
    Settings shows the version with a "What's new" button. ?whatsnew forces the pop-up, for testing. ===== */
 (function(){
 const VERSIONS=[
+ {v:"1.3",date:"Dec 10, 2026",title:"Your period tracker, <em>clearer</em>",items:[
+  ["drop","Clearer period card","It now says Period · day 3 or Cycle day 12, the day your last period started and when the next one is expected.","go:well-cycle"],
+  ["check","Mark when it ends","Tap My period ended, or set how long it usually lasts and it ends by itself.","go:well-cycle"],
+  ["plan","Change your cycle length","Tap Change cycle length on the card. Your own number is then used for predictions, and you can switch back to your average any time.","go:well-cycle"]]},
  {v:"1.2",date:"Dec 9, 2026",title:"Your calendars, <em>all in one place</em>",items:[
   ["plan","Calendar sync","See your Google, Outlook or Apple Calendar events right inside your planner. They refresh by themselves.","sync:in"],
   ["csout","Your planner in your phone calendar","Tasks, events, birthdays and bills can show up in Google, Apple or Outlook Calendar.","sync:out"],

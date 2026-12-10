@@ -4,6 +4,11 @@ Each update gets a version number. Add it here AND to `VERSIONS` in `app/adhd/wh
 (newest first). People already using the planner then see a one-time "What's new" pop-up, and
 Settings shows the current version.
 
+## 1.3 (Dec 10, 2026)
+- Period tracker: clearer card. "Period · day 3" or "Cycle day 12" (never "day 3 of 28"), the date the last period started, the next expected period with its date, and a link to change the usual cycle length.
+- Period end: tap "My period ended", or it is counted as ended after your usual period length (shown on the card, changeable). The bell asks if it really ended.
+- Changing usual cycle or period length now really drives predictions; "Use my average again" switches back.
+
 ## 1.2 (Dec 9, 2026)
 - Calendar sync: Google, Outlook and Apple Calendar events show inside the planner and refresh by themselves.
 - Private calendar link: tasks, events, birthdays and bills show up in Google, Apple or Outlook Calendar.
