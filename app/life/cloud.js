@@ -46,6 +46,11 @@ async function kPull(){if(!KSB||!KUSER||!KGRANT)return;KPULL=true;
 /* ---- your photos: private bucket, shown with signed links ---- */
 window.__kPhoto=async(slot,dataUrl)=>{if(!KSB||!KUSER||!KGRANT)return null;try{const blob=await (await fetch(dataUrl)).blob();const path=`${KUSER.id}/life/${slot}-${Date.now()}.jpg`;
   const {error}=await KSB.storage.from(KBUCKET).upload(path,blob,{contentType:'image/jpeg',upsert:true});if(error)return null;const ref='kf:'+path;KURL[ref]=dataUrl;return ref}catch(e){return null}};
+/* ---- project files (Life 1.9.2): small files only, max 2 MB each (checked in the app) ---- */
+window.__kFile=async file=>{if(!KSB||!KUSER||!KGRANT||file.size>2*1048576)return null;try{const safe=file.name.replace(/[^\w.\-]+/g,'_').slice(-80);const path=`${KUSER.id}/life/files/${Date.now()}-${safe}`;
+  const {error}=await KSB.storage.from(KBUCKET).upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false});return error?null:'kf:'+path}catch(e){return null}};
+window.__kOpen=async(ref,name)=>{if(!KSB)return;const w=window.open('','_blank');try{const {data}=await KSB.storage.from(KBUCKET).createSignedUrl(ref.slice(3),600,{download:name||true});if(data&&data.signedUrl){if(w)w.location=data.signedUrl;else location.href=data.signedUrl}else if(w)w.close()}catch(e){if(w)w.close()}};
+window.__kDel=ref=>{if(KSB&&KUSER&&/^kf:/.test(ref))KSB.storage.from(KBUCKET).remove([ref.slice(3)]).catch(()=>{})};
 /* ---- monthly backups: one JSON per month in your private folder (Sara 2026-12-10) ---- */
 window.__kBackupOk=()=>!!(KSB&&KUSER&&KGRANT&&navigator.onLine);
 window.__kBackup=async(month,json)=>{if(!window.__kBackupOk())return false;try{const {error}=await KSB.storage.from(KBUCKET).upload(`${KUSER.id}/life/backups/${month}.json`,new Blob([json],{type:'application/json'}),{contentType:'application/json',upsert:true});return !error}catch(e){return false}};
