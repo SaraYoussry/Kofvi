@@ -2,6 +2,9 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.10.1 (Dec 10, 2026)
+- Night colourway redone as neutral graphite (like the ADHD planner dark mode): surfaces from one grey ramp (page ~#0F1115, cards raised), colour kept only in moments (ransom tiles, rings, charts, mood bars). Text-aware mapping keeps muted labels readable; bright tiles keep dark letters. Renamed "Espresso night" to "Night". Start Here empty tick circles visible. Light | Dark switch in the top bar (lmToggle, S.palDay remembers the light palette); light border colours map to white hairlines (nBor), SVG text fills text-aware. Phone top bar: +Add hidden (bottom + button covers it), Sample ribbon shows only Start my own.
+
 ## 1.10 (Dec 10, 2026)
 - New colourway "Espresso night" (first dark mode). Built at runtime from the light CSS: nightApply() in the app recolours every colour rule (light surfaces to deep espresso, dark ink to cream, hue kept) into a #nightcss sheet under #app[data-night] on the latte base, and a MutationObserver recolours inline colours (charts, chips, tiles); switching back restores them. Photos dimmed slightly.
 
