@@ -2,6 +2,11 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.11 (Dec 11, 2026)
+- Pip, a pixel-art duck buddy (hubs.js PIPF sprite grids, pipSvg run-length rects). Fixed bottom-right on Home only (#pip, z 55; raised when the music player is on; phone above tab bar). Moods: idle (blink, occasional waddle), happy hop + hearts when pipScore() goes up in save() (tasks added/done, water, habits, priorities), sleepy 22:00-06:00, hungry (2+ days since S.pip.last, empty bowl), missed you (4+ days, tear); first gain after hungry/sad = fed (crumbs + thank you). Santa hat in December. Speech bubbles fade after ~5 s; no notifications.
+- Settings › Your buddy: name, show on Home, speech bubbles, feathers (Sunny / Cream / Mocha). S.pip {on,name,v,bub,last,gd}.
+- Night recolour skips .pxd sprites.
+
 ## 1.10.2 (Dec 11, 2026)
 - Night: outlined ransom letters (r3, Caprasimo) drawn as plain light letters, no stroke or shadow (the dark stroke left marks inside t and y).
 
