@@ -2,6 +2,9 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.12 (Dec 14, 2026)
+- Christmas surprise (December only): snowflake button in the top bar (xmasBtn) plays soft real-looking snowfall (canvas, round blurred flakes with depth and sway, ~9.5 s, a gentle dusk dim so white snow shows on light pages) and an illustrated Santa sleigh (img/sleigh.webp, watercolour cut-out) flying across on an arc with a golden sparkle trail; Pip says Merry Christmas on Home. Never blocks taps (pointer-events none); reduced motion = short still snow, no sleigh.
+
 ## 1.11 (Dec 11, 2026)
 - Pip, a pixel-art duck buddy (hubs.js PIPF sprite grids, pipSvg run-length rects). Fixed bottom-right on Home only (#pip, z 55; raised when the music player is on; phone above tab bar). Moods: idle (blink, occasional waddle), happy hop + hearts when pipScore() goes up in save() (tasks added/done, water, habits, priorities), sleepy 22:00-06:00, hungry (2+ days since S.pip.last, empty bowl), missed you (4+ days, tear); first gain after hungry/sad = fed (crumbs + thank you). Santa hat in December. Speech bubbles fade after ~5 s; no notifications.
 - Settings › Your buddy: name, show on Home, speech bubbles, feathers (Sunny / Cream / Mocha). S.pip {on,name,v,bub,last,gd}.
