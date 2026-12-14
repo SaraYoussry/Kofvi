@@ -2,6 +2,11 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.12.2 (Dec 14, 2026)
+- Work › Files & links: image files show a thumbnail, other files a type badge (PDF, DOCX...). Tap opens an in-drawer preview (images, PDF, text) with Back + Download; other types download. Signed URLs via cloud.js __kSign (15 min, cached 12 min client side), download uses Supabase download name.
+- Download button on every uploaded file.
+- No flash: modal() skips the open animation (#mbox.nomo) when a pop-up or drawer is re-rendered while already open (all modals, not only the Work drawer).
+
 ## 1.12.1 (Dec 14, 2026)
 - Pip faces the way she walks (the sprite was flipped on the wrong leg of her stroll, so she walked backwards).
 
