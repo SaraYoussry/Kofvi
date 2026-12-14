@@ -1414,12 +1414,12 @@ body.pipon #main{padding-bottom:110px}
 .psvb .pxd{width:44px}
 .psvb.on{border-color:var(--ink);color:var(--ink)}
 
-.xsnow{position:fixed;inset:0;z-index:70;pointer-events:none}
+.xsnow{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
 .xsnow canvas{position:absolute;inset:0;width:100%;height:100%}
-.xsl{position:absolute;left:0;top:9%;width:220px;opacity:.85;animation:xfly 5.5s steps(44) forwards}
-.xsl .pxd{display:block;width:100%;height:auto}
-@keyframes xfly{0%{transform:translate(-240px,60px)}50%{transform:translate(calc(50vw - 110px),-10px)}100%{transform:translate(calc(100vw + 20px),40px)}}
-@media (max-width:860px){.xsl{width:150px}.top .xbtn{display:inline-flex}}
+.xdim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,38,58,.38),rgba(28,38,58,.12));opacity:0;transition:opacity 1.2s ease}
+.xsnow.on .xdim{opacity:1}
+.xsl{position:absolute;left:0;top:7%;width:min(520px,62vw);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25));animation:xfly 6.5s cubic-bezier(.35,.1,.45,1) .4s both}
+@keyframes xfly{0%{transform:translate(-110%,70px) rotate(-5deg)}25%{transform:translate(15vw,20px) rotate(-3deg)}50%{transform:translate(42vw,-8px) rotate(-1deg)}75%{transform:translate(70vw,4px) rotate(-3deg)}100%{transform:translate(110vw,-40px) rotate(-6deg)}}
 body.nighton .pipbub{background:#1F222B;color:#ECEAE6;border-color:rgba(255,255,255,.16)}
 </style><style id="calsync">/* Life Atlas calendar sync window (styles shared with the ADHD planner's) */
 #csWrap{--pri:#3B271D;--card:#FFFDFA;--ink:#231B16;font-family:"Inter Tight",system-ui,sans-serif}
@@ -1531,7 +1531,7 @@ body.nighton .pipbub{background:#1F222B;color:#ECEAE6;border-color:rgba(255,255,
 <nav class="ptabs" id="ptabs"></nav><div class="more"><div class="sheet" id="moresheet"></div></div>
 <div class="scrim" id="scrim"><div class="modal" id="mbox" role="dialog" aria-modal="true"></div></div><div class="toast" id="toast"></div></div></div>
 <div class="tip" id="tip"></div>
-<script>window.IMG={"chair": "img/chair.webp", "c_jeans": "img/c_jeans.webp", "plan": "img/plan.webp", "w_run": "img/w_run.webp", "b_phone": "img/b_phone.webp", "c_shirt": "img/c_shirt.webp", "b_fit": "img/b_fit.webp", "c_dress": "img/c_dress.webp", "c_skirt": "img/c_skirt.webp", "w_legs": "img/w_legs.webp", "b_chair": "img/b_chair.webp", "b_growth": "img/b_growth.webp", "matcha": "img/matcha.webp", "w_core": "img/w_core.webp", "travel": "img/travel.webp", "sleep": "img/sleep.webp", "attract": "img/attract.webp", "hero": "img/hero.webp", "w_back": "img/w_back.webp", "c_bag": "img/c_bag.webp", "w_arms": "img/w_arms.webp", "t_beach": "img/t_beach.webp", "b_plan": "img/b_plan.webp", "fit": "img/fit.webp", "money": "img/money.webp", "b_home": "img/b_home.webp", "w_yoga": "img/w_yoga.webp", "b_sky": "img/b_sky.webp", "c_boots": "img/c_boots.webp", "c_jewel": "img/c_jewel.webp", "c_coat": "img/c_coat.webp", "t_lisbon": "img/t_lisbon.webp", "b_food": "img/b_food.webp", "food": "img/food.webp", "home": "img/home.webp", "c_knit": "img/c_knit.webp", "b_money": "img/b_money.webp", "suit": "img/suit.webp", "t_cabin": "img/t_cabin.webp", "b_prod": "img/b_prod.webp"};</script>
+<script>window.IMG={"chair": "img/chair.webp", "c_jeans": "img/c_jeans.webp", "plan": "img/plan.webp", "w_run": "img/w_run.webp", "b_phone": "img/b_phone.webp", "c_shirt": "img/c_shirt.webp", "b_fit": "img/b_fit.webp", "c_dress": "img/c_dress.webp", "c_skirt": "img/c_skirt.webp", "w_legs": "img/w_legs.webp", "b_chair": "img/b_chair.webp", "b_growth": "img/b_growth.webp", "matcha": "img/matcha.webp", "w_core": "img/w_core.webp", "travel": "img/travel.webp", "sleigh": "img/sleigh.webp", "sleep": "img/sleep.webp", "attract": "img/attract.webp", "hero": "img/hero.webp", "w_back": "img/w_back.webp", "c_bag": "img/c_bag.webp", "w_arms": "img/w_arms.webp", "t_beach": "img/t_beach.webp", "b_plan": "img/b_plan.webp", "fit": "img/fit.webp", "money": "img/money.webp", "b_home": "img/b_home.webp", "w_yoga": "img/w_yoga.webp", "b_sky": "img/b_sky.webp", "c_boots": "img/c_boots.webp", "c_jewel": "img/c_jewel.webp", "c_coat": "img/c_coat.webp", "t_lisbon": "img/t_lisbon.webp", "b_food": "img/b_food.webp", "food": "img/food.webp", "home": "img/home.webp", "c_knit": "img/c_knit.webp", "b_money": "img/b_money.webp", "suit": "img/suit.webp", "t_cabin": "img/t_cabin.webp", "b_prod": "img/b_prod.webp"};</script>
 <script>{
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2956,18 +2956,21 @@ document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-pipo
 
 
 /* ===== Christmas surprise (1.12): December only, snowflake in the top bar ===== */
-const XSL=["..x......................x.x...........x.x.", "..xxx.x...................xx............xx.", "..xxxxx......x............xxx...........xxx", "x.xxxxxxxxxxxxxxxxxxxxxxxxx.x.x.xxxxxxxxx..", ".xxxxxxxxxxx......xxxxxxxx......xxxxxxxx...", "..x.......x......x.x....x.x....x.x....x.x..", "xxxxxxxxxxxxx..............................", "x.........................................."];
 const XMAS=()=>TODAY.getMonth()===11;
 function xmasBtn(){return XMAS()?`<button class="tbtn xbtn" data-act="xmas" title="Let it snow" aria-label="Let it snow">${svg('snow',17,1.6)}</button>`:''}
 let XRUN=false;
-function xmasGo(){if(XRUN)return;XRUN=true;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,dk=$('#app').hasAttribute('data-night');
- const w=document.createElement('div');w.className='xsnow';w.setAttribute('aria-hidden','true');const cv=document.createElement('canvas');w.appendChild(cv);
- let sl='';XSL.forEach((r,y)=>{let x=0;while(x<r.length){if(r[x]!=='x'){x++;continue}let n=1;while(r[x+n]==='x')n++;sl+=`<rect x="${x}" y="${y}" width="${n}" height="1.03"/>`;x+=n}});
- if(!rm){const s=document.createElement('div');s.className='xsl';s.style.color=dk?'#ECEAE6':'#3B271D';s.innerHTML=`<svg class="pxd" viewBox="0 0 ${XSL[0].length} ${XSL.length}" shape-rendering="crispEdges" fill="currentColor">${sl}</svg>`;w.appendChild(s)}
- document.body.appendChild(w);const c=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,col=dk?'rgba(255,255,255,.85)':'rgba(140,168,201,.75)';
- const F=Array.from({length:rm?60:140},()=>({x:Math.random()*W,y:rm?Math.random()*H:-Math.random()*H,s:2+Math.floor(Math.random()*3)*2,v:.6+Math.random()*1.4,d:Math.random()*6}));
- const t0=performance.now(),DUR=rm?2500:7000;
- (function f(t){const k=(t-t0)/DUR;c.clearRect(0,0,W,H);c.globalAlpha=k>.8?Math.max(0,(1-k)/.2):1;c.fillStyle=col;for(const p of F){if(!rm){p.y+=p.v*2;p.x+=Math.sin((t/900)+p.d)*.4}c.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}if(k<1)requestAnimationFrame(f);else{w.remove();XRUN=false}})(t0);
+function xmasGo(){if(XRUN)return;XRUN=true;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const w=document.createElement('div');w.className='xsnow';w.setAttribute('aria-hidden','true');w.innerHTML='<div class="xdim"></div><canvas></canvas>'+(rm?'':`<img class="xsl" src="${IMG.sleigh}" alt="">`);document.body.appendChild(w);
+ const cv=w.querySelector('canvas'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
+ const N=Math.round(Math.min(340,W*H/3200)),F=Array.from({length:N},()=>{const z=Math.random();return{x:Math.random()*W,y:rm?Math.random()*H:-20-Math.random()*H*1.1,r:.8+z*z*4.2,v:.35+z*1.5,a:.55+z*.45,ph:Math.random()*6.3,sw:.3+Math.random()*.9}});
+ const sp=[];const sl=w.querySelector('.xsl');const t0=performance.now(),DUR=rm?2600:9500;requestAnimationFrame(()=>w.classList.add('on'));
+ (function f(t){const e=t-t0,k=e/DUR;c.clearRect(0,0,W,H);const fade=k>.82?Math.max(0,(1-k)/.18):1;
+  for(const p of F){if(!rm){p.y+=p.v;p.x+=Math.sin(e/1100+p.ph)*p.sw*.6+.15;if(p.y>H+10&&k<.6){p.y=-10;p.x=Math.random()*W}}
+   const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,`rgba(255,255,255,${p.a*fade})`);g.addColorStop(.6,`rgba(255,255,255,${p.a*.75*fade})`);g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.arc(p.x,p.y,p.r,0,6.3);c.fill()}
+  if(sl&&e<6500){const r=sl.getBoundingClientRect();if(r.width&&Math.random()<.9)sp.push({x:r.left+r.width*.04,y:r.top+r.height*.72,vx:-.4-Math.random(),vy:.2+Math.random()*.6,l:1})}
+  for(let i=sp.length-1;i>=0;i--){const q=sp[i];q.x+=q.vx;q.y+=q.vy;q.l-=.018;if(q.l<=0){sp.splice(i,1);continue}c.fillStyle=`rgba(246,215,140,${q.l*fade})`;c.beginPath();c.arc(q.x,q.y,1.2+q.l*1.4,0,6.3);c.fill()}
+  if(k<1)requestAnimationFrame(f);else{w.remove();XRUN=false}})(t0);
+ setTimeout(()=>w.classList.remove('on'),DUR-1400);
  try{if(PAGE==='home'&&S.pip&&S.pip.on){PIPM='happy';PIPU=Date.now()+2200;pipSay('Merry Christmas'+(S.name?', '+S.name:'')+'.')}}catch(_){}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-act=xmas]'))xmasGo()});
 
