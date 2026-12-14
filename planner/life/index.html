@@ -2943,7 +2943,7 @@ function pipTick(force){const el=document.getElementById('pip');if(!el||el.hidde
  const dec=TODAY.getMonth()===11;let set=m==='idle'?(dec?PIPF.xmas:PIPF.idle):PIPF[m]||PIPF.idle;let fi=0;
  if(!rm){if(m==='idle')fi=PIPN%14===0?1:0;else fi=PIPN%set.length}
  const key=m+fi+p.v+(dec?'x':'');const d=el.querySelector('.pipd');if(d.dataset.k!==key){d.innerHTML=pipSvg(set[Math.min(fi,set.length-1)]);d.dataset.k=key}
- d.style.transform=`translateX(${PIPX}px)`+(PIPD===1&&m==='walk'?' scaleX(-1)':'');
+ d.style.transform=`translateX(${PIPX}px)`+(PIPD===-1&&m==='walk'?' scaleX(-1)':'');
  el.dataset.m=m;const bw=el.querySelector('.pipbowl'),showB=m==='hungry'||now<PIPFED;bw.hidden=!showB;if(showB){const bk=now<PIPFED?'c':'b';if(bw.dataset.k!==bk){bw.innerHTML=pipSvg(now<PIPFED?PIPF.crumbs[0]:PIPF.bowl[0],null,{c:'#E8B95A'});bw.dataset.k=bk}}
  const fx=el.querySelector('.pipfx'),fk=m==='happy'?'h':m==='sleepy'?'z':'';if(fx.dataset.k!==fk){fx.dataset.k=fk;fx.innerHTML=fk?(fk==='h'?`<i>${pipSvg(PIPF.heart[0])}</i><i>${pipSvg(PIPF.heart[0])}</i>`:`<i>${pipSvg(PIPF.zz[0])}</i><i>${pipSvg(PIPF.zz[0])}</i>`):''}}
 function pipSync(){const p=pipS();let el=document.getElementById('pip');const show=!!p.on&&PAGE==='home';document.body.classList.toggle('pipon',show);if(!show){if(el)el.hidden=true;return}
@@ -3123,6 +3123,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='mufile')return;const f=
  const k='mu'+Date.now().toString(36);mPut(k,f).then(()=>{const m=MU();change(()=>{m.list.push({t:($('#mut')&&$('#mut').value.trim())||f.name.replace(/\.\w+$/,''),k:'mp3',f:k});m.i=m.list.length-1},'Song added');closeM()}).catch(()=>toast('Could not save that song on this device'))},true);
 /* ===== versions + What's new (every update gets a version; Sara 2026-12-09) ===== */
 const LVER=[
+ {v:'1.12.1',date:'Dec 14, 2026',title:'Small fixes',items:[]},
  {v:'1.12',date:'Dec 14, 2026',title:'Let it <span class="it">snow</span>',items:[
   ['home','A little Christmas surprise','All December, tap the snowflake at the top of any page.','home']]},
  {v:'1.11',date:'Dec 11, 2026',title:'Meet <span class="it">Pip</span>',items:[

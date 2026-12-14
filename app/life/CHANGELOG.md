@@ -2,6 +2,9 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.12.1 (Dec 14, 2026)
+- Pip faces the way she walks (the sprite was flipped on the wrong leg of her stroll, so she walked backwards).
+
 ## 1.12 (Dec 14, 2026)
 - Christmas surprise (December only): snowflake button in the top bar (xmasBtn) plays soft real-looking snowfall (canvas, round blurred flakes with depth and sway, ~9.5 s, a gentle dusk dim so white snow shows on light pages) and an illustrated Santa sleigh (img/sleigh.webp, watercolour cut-out) flying across on an arc with a golden sparkle trail; Pip says Merry Christmas on Home. Never blocks taps (pointer-events none); reduced motion = short still snow, no sleigh.
 
