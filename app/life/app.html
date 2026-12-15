@@ -1417,6 +1417,22 @@ body.nighton .pipbub{background:#1F222B;color:#ECEAE6;border-color:rgba(255,255,
 .wkpvh{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #F0EAE4}.wkpvh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 .wkpvh .btn{display:inline-flex;align-items:center;gap:6px}.wkpvb2{border:0;background:none;font:inherit;font-size:14px;cursor:pointer;color:#6B5546;padding:6px 4px}
 .wkpvc{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:16px;background:#F7F3EF}.wkpvc img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 8px 24px -12px rgba(43,29,21,.4)}.wkpvc iframe{width:100%;height:100%;border:0;border-radius:8px;background:#fff}
+.tcring{container-type:inline-size}
+.tct{font-size:20cqi;white-space:nowrap}
+.tcl{font-size:max(11px,5.6cqi);margin-top:4cqi}
+.jar.jop{order:-1;grid-column:1/-1;display:grid;grid-template-columns:96px 1fr;column-gap:16px;row-gap:2px;align-items:center;text-align:left;padding:14px 16px}
+.jar.jop .jsvg{grid-row:1/4;grid-column:1}
+.jar.jop>b,.jar.jop>span,.jar.jop>.jleft{grid-column:2;margin:0}
+.jar.jop>b{font-size:15px;align-self:end}
+.jar.jop>.jleft{align-self:start}
+.jar.jop .jform{grid-column:1/-1;margin-top:12px;gap:10px}
+.jar.jop .jq{justify-content:flex-start;flex-wrap:wrap;gap:6px}
+.jar.jop .jq button{padding:6px 14px;font-size:13px;white-space:nowrap}
+.jar.jop form{display:flex;flex-wrap:wrap;gap:8px}
+.jar.jop form input{flex:1 1 140px;width:auto;text-align:left;padding:10px 12px}
+.jar.jop .jfb{flex:1 1 200px;margin:0}
+.jar.jop .jfb .btn{padding:10px 12px;font-size:13px;white-space:nowrap}
+.jar.jop .jclose{justify-self:start;grid-column:1/-1}
 </style></head><body>
 <div id="pv">Sample preview <span class="seg"><button class="on" data-pv="desk">Computer</button><button data-pv="phone">Phone</button></span><button data-reset style="text-decoration:underline;font-weight:600">Reset sample</button></div>
 <div id="frame" class="desk"><div id="app"><div class="shell"><aside class="side" id="side"></aside><main id="main"></main></div>
@@ -3027,6 +3043,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='mufile')return;const f=
  const k='mu'+Date.now().toString(36);mPut(k,f).then(()=>{const m=MU();change(()=>{m.list.push({t:($('#mut')&&$('#mut').value.trim())||f.name.replace(/\.\w+$/,''),k:'mp3',f:k});m.i=m.list.length-1},'Song added');closeM()}).catch(()=>toast('Could not save that song on this device'))},true);
 /* ===== versions + What's new (every update gets a version; Sara 2026-12-09) ===== */
 const LVER=[
+ {v:'1.12.4',date:'Dec 15, 2026',title:'Small fixes',items:[]},
  {v:'1.12.3',date:'Dec 14, 2026',title:'Small fixes',items:[]},
  {v:'1.12.2',date:'Dec 14, 2026',title:'Files you can see',items:['Work › Files & links: photos show a small preview, tap any file to open it inside the drawer','New download button on every uploaded file','Drawers and pop-ups stay still while you work, no more flashing on each action']},
  {v:'1.12.1',date:'Dec 14, 2026',title:'Small fixes',items:[]},

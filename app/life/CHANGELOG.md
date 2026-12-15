@@ -2,6 +2,10 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.12.4 (Dec 15, 2026)
+- Savings jars: an open jar now takes the full row (jar left, name and amounts right, quick amounts, amount box, Add / Take out underneath) instead of squeezing into a narrow column.
+- Focus and rest timers: the big time is sized to the ring, so 25:00 no longer touches the circle on any screen.
+
 ## 1.12.3 (Dec 14, 2026)
 - Night: white text over photos stays white (word of the year, goal card titles, recipe hero, hub tiles, greeting); it was recoloured dark.
 
