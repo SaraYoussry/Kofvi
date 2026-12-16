@@ -42,3 +42,20 @@ update public.access_codes set active = false where code = 'KOFVI-SOCIAL-2027';
 - **Source:** `app/wedding/app.html` (the planner), `app/wedding/cloud.js` (account layer), `app/wedding/rsvp.html` (guest RSVP page). Run `python3 app/wedding/build_wedding.py` to rebuild `planner/wedding/`, `rsvp/index.html` and `404.html`.
 - **Product id:** `wedding-planner`. Demo with no sign-in: `/planner/wedding/?demo`.
 - **RSVP links:** `kofvi.com/rsvp/<names>-<code>` (404.html sends them to `/rsvp/`). Guests read the page and send replies through `rsvp_page()` and `rsvp_send()`; replies land in the couple's guest list. Database: `supabase/migrations/20261205190000_wedding_rsvp.sql`.
+
+## Support: let a buyer in without email (ADHD Life Planner)
+
+For a buyer who never receives the sign-in email. In Supabase **SQL Editor**, change the email and pick a password, then press **Run**:
+
+```sql
+update auth.users set encrypted_password = crypt('Kofvi-Lisa-2027', gen_salt('bf')),
+  email_confirmed_at = coalesce(email_confirmed_at, now())
+where email = lower('buyer@example.com');
+insert into public.user_products (user_id, product, code)
+select id, 'adhd-planner', 'support' from auth.users where email = lower('buyer@example.com')
+on conflict do nothing;
+```
+
+If it says **UPDATE 0**, the buyer has no account yet: go to **Authentication > Users > Add user > Create new user**, type the email and password, tick **Auto Confirm User**, then run only the `insert` part above.
+
+The buyer opens kofvi.com/planner/adhd, taps **Got a password from Kofvi support?**, and types the email + password. Same on every device.
