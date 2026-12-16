@@ -2,6 +2,63 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.12.4 (Dec 15, 2026)
+- Savings jars: an open jar now takes the full row (jar left, name and amounts right, quick amounts, amount box, Add / Take out underneath) instead of squeezing into a narrow column.
+- Focus and rest timers: the big time is sized to the ring, so 25:00 no longer touches the circle on any screen.
+
+## 1.12.3 (Dec 14, 2026)
+- Night: white text over photos stays white (word of the year, goal card titles, recipe hero, hub tiles, greeting); it was recoloured dark.
+
+## 1.12.2 (Dec 14, 2026)
+- Work › Files & links: image files show a thumbnail, other files a type badge (PDF, DOCX...). Tap opens an in-drawer preview (images, PDF, text) with Back + Download; other types download. Signed URLs via cloud.js __kSign (15 min, cached 12 min client side), download uses Supabase download name.
+- Download button on every uploaded file.
+- No flash: modal() skips the open animation (#mbox.nomo) when a pop-up or drawer is re-rendered while already open (all modals, not only the Work drawer).
+
+## 1.12.1 (Dec 14, 2026)
+- Pip faces the way she walks (the sprite was flipped on the wrong leg of her stroll, so she walked backwards).
+
+## 1.12 (Dec 14, 2026)
+- Christmas surprise (December only): snowflake button in the top bar (xmasBtn) plays soft real-looking snowfall (canvas, round blurred flakes with depth and sway, ~9.5 s, a gentle dusk dim so white snow shows on light pages) and an illustrated Santa sleigh (img/sleigh.webp, watercolour cut-out) flying across on an arc with a golden sparkle trail; Pip says Merry Christmas on Home. Never blocks taps (pointer-events none); reduced motion = short still snow, no sleigh.
+
+## 1.11 (Dec 11, 2026)
+- Pip, a pixel-art duck buddy (hubs.js PIPF sprite grids, pipSvg run-length rects). Fixed bottom-right on Home only (#pip, z 55; raised when the music player is on; phone above tab bar). Moods: idle (blink, occasional waddle), happy hop + hearts when pipScore() goes up in save() (tasks added/done, water, habits, priorities), sleepy 22:00-06:00, hungry (2+ days since S.pip.last, empty bowl), missed you (4+ days, tear); first gain after hungry/sad = fed (crumbs + thank you). Santa hat in December. Speech bubbles fade after ~5 s; no notifications.
+- Settings › Your buddy: name, show on Home, speech bubbles, feathers (Sunny / Cream / Mocha). S.pip {on,name,v,bub,last,gd}.
+- Night recolour skips .pxd sprites.
+
+## 1.10.2 (Dec 11, 2026)
+- Night: outlined ransom letters (r3, Caprasimo) drawn as plain light letters, no stroke or shadow (the dark stroke left marks inside t and y).
+
+## 1.10.1 (Dec 10, 2026)
+- Night colourway redone as neutral graphite (like the ADHD planner dark mode): surfaces from one grey ramp (page ~#0F1115, cards raised), colour kept only in moments (ransom tiles, rings, charts, mood bars). Text-aware mapping keeps muted labels readable; bright tiles keep dark letters. Renamed "Espresso night" to "Night". Start Here empty tick circles visible. Light | Dark switch in the top bar (lmToggle, S.palDay remembers the light palette); light border colours map to white hairlines (nBor), SVG text fills text-aware. Phone top bar: +Add hidden (bottom + button covers it), Sample ribbon shows only Start my own.
+
+## 1.10 (Dec 10, 2026)
+- New colourway "Espresso night" (first dark mode). Built at runtime from the light CSS: nightApply() in the app recolours every colour rule (light surfaces to deep espresso, dark ink to cream, hue kept) into a #nightcss sheet under #app[data-night] on the latte base, and a MutationObserver recolours inline colours (charts, chips, tiles); switching back restores them. Photos dimmed slightly.
+
+## 1.9.2 (Dec 10, 2026)
+- Work: projects are a calm list (status dot, client, due, money to come) with a List | Board switch. Board = Active / Waiting on client / Finished columns, drag to move (desktop); folders are small chips.
+- Project opens in a side drawer with tabs: Notes, Doc (long rich text: bold, italic, heading, lists, checklist lines, inline notes; a row of coloured sticky notes on top; saves as you type, capped at 60k characters), Files & links (paste any link; upload small files up to 2 MB each, 25 MB per buyer, stored in planner-files/<user>/life/files; not signed in: up to 400 KB kept in the plan), Money.
+
+## 1.9.1 (Dec 10, 2026)
+- People: birthday countdown pill ("5 d") no longer stretches across the row (class clashed with Home's Coming up grid).
+
+## 1.9 (Dec 10, 2026)
+- Planning: Year view (birthdays, holidays, trips, school breaks, days off; add US holidays in one tap; next year shown from November).
+- Projects: dated steps that land in that day's to-dos (ticks sync both ways), timeline, cover photo, archive, Use again.
+- New hubs: Trips (plan, packing, bookings, to-dos, spending, notes, Use again), People (birthdays countdown, gift ideas, reach-out reminders, own photos), Closet (own photos, filter by type/colour/season, outfits on week days, Wore it today, wishlist, sizes; no cost per wear).
+- Jot it down: quick add defaults to a note you send to brain dump, today, a day, a project, grocery or Home.
+- Growth: dreams list, "how I want to feel", vision board add/remove, Make it a goal.
+- Home: Coming up section, Customize Home (reorder/hide sections), drag handles on tasks and lists, Start Here checklist, "How this page works" tips, weekly review card.
+- Settings: week start day, "Your own" colours (kept light and readable).
+
+## 1.8 (Dec 10, 2026)
+- Work hub: folders, projects (client, fee, due, status), client notes per project with Important/pinned, payments log, monthly income goal, Expected this month / Paid this month / Still owed, Payments to come.
+- Cycle: "My period ended" button on the cycle card (with undo) + "My period usually lasts X days" and "This period has ended" in the cycle window. Period phase now uses your period length instead of a fixed 5 days.
+
+## 1.7 (Dec 10, 2026)
+- Edit everything (QA pass): tap any task (Home + Productivity), project card, book, goal (new Edit button; delete inside), brain-dump note or list item (routines, courses, maintenance, plants, pets, pantry, records, rooms…) to rename / change details / delete. Vision board captions open on tap (pencil no longer on top of the camera).
+- Fitness: several workouts on one day: "Workout 1 of 2" + tap a name to switch the card. Active tile shows % or ✓ and minutes left.
+- Sample "My goal right now" = Earn $3k per month. Phone: long amounts in Transactions no longer push the page sideways.
+
 ## 1.6 (Dec 10, 2026)
 - Fitness: workout days (Back day, Leg day, Gentle stretch…) with type tag, photo (or your own) and minutes. Repeat on chosen weekdays, one date, or no set day. Day strip, today's workout card, exercise list, streak / minutes / completed stats. Workouts show in the Planning week (all-day row) and in Home "My day".
 - Set logger: weight and reps with − / +, Complete set, automatic rest countdown (+15s / Skip), progress dots, finish summary (sets, time, lb lifted).

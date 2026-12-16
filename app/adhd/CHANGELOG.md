@@ -4,10 +4,15 @@ Each update gets a version number. Add it here AND to `VERSIONS` in `app/adhd/wh
 (newest first). People already using the planner then see a one-time "What's new" pop-up, and
 Settings shows the current version.
 
-## 1.3 (Dec 10, 2026)
+## 1.3 (Dec 16, 2026)
 - Period tracker: clearer card. "Period · day 3" or "Cycle day 12" (never "day 3 of 28"), the date the last period started, the next expected period with its date, and a link to change the usual cycle length.
 - Period end: tap "My period ended", or it is counted as ended after your usual period length (shown on the card, changeable). The bell asks if it really ended.
 - Changing usual cycle or period length now really drives predictions; "Use my average again" switches back.
+
+## 1.2.1 (Dec 16, 2026)
+- Sign-in: two clear steps (email, then code). The code screen stays put if the iPad or phone reloads the page while you check your email.
+- "Send a new code" and "Use a different email" buttons, and a countdown-style message when a new code can't be sent yet.
+- Sign-in only: no What's new pop-up, since signed-in users see no change.
 
 ## 1.2 (Dec 9, 2026)
 - Calendar sync: Google, Outlook and Apple Calendar events show inside the planner and refresh by themselves.
