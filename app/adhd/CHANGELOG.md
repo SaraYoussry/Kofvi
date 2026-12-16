@@ -9,6 +9,9 @@ Settings shows the current version.
 - Period end: tap "My period ended", or it is counted as ended after your usual period length (shown on the card, changeable). The bell asks if it really ended.
 - Changing usual cycle or period length now really drives predictions; "Use my average again" switches back.
 
+## 1.2.2 (Dec 16, 2026)
+- Sign-in: "Got a password from Kofvi support?" for buyers who never receive the sign-in email (support sets the password, see README).
+
 ## 1.2.1 (Dec 16, 2026)
 - Sign-in: two clear steps (email, then code). The code screen stays put if the iPad or phone reloads the page while you check your email.
 - "Send a new code" and "Use a different email" buttons, and a countdown-style message when a new code can't be sent yet.

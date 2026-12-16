@@ -5913,7 +5913,17 @@ function kLogin(msg,mode){const pend=kPend();if(!msg&&pend&&mode!=="start")retur
  <form id="kLoginF" class="kform"><label class="field">Email<input id="kEmail" type="email" required autocomplete="email" placeholder="you@example.com" value="${esc(kLastEmail())}"></label>
  <label class="field">Access code <small>first time only, it's in your Etsy download</small><input id="kCode" autocomplete="off" placeholder="e.g. KOFVI-ADHD-XXXX"></label>
  <button class="btn" type="submit" id="kBtn">Email me my code</button><div id="kMsg">${msg?`<p class="kerr">${esc(msg)}</p>`:""}</div></form>
+ <p class="kfoot"><button type="button" class="klink" data-kact="pw">Got a password from Kofvi support?</button></p>
  <p class="kfoot">Just looking? <a href="?demo">Try the demo</a>, no sign-in needed · <a href="/planner/">All Kofvi planners</a></p>`)}
+function kPwScreen(msg,em){kGate(`<h2>Sign in with a password</h2><p>Use this only if Kofvi support sent you a password. Everyone else signs in with a code from their email.</p>
+ <form id="kPwF" class="kform"><label class="field">Email<input id="kPwEmail" type="email" required autocomplete="email" placeholder="you@example.com" value="${esc(em||kLastEmail())}"></label>
+ <label class="field">Password<input id="kPw" type="password" required autocomplete="current-password" placeholder="From your Etsy message"></label>
+ <button class="btn" type="submit" id="kPwBtn">Open my planner</button><div id="kPwMsg">${msg?`<p class="kerr">${esc(msg)}</p>`:""}</div></form>
+ <p class="kfoot"><button type="button" class="klink" data-kact="restart">Back to sign-in with an email code</button></p>`)}
+async function kDoPw(){const email=document.getElementById("kPwEmail").value.trim(),pw=document.getElementById("kPw").value,b=document.getElementById("kPwBtn");if(!email||!pw)return;b.disabled=true;b.textContent="Checking…";
+ let error;try{({error}=await KSB.auth.signInWithPassword({email,password:pw}))}catch(e){error={message:"Something went wrong. Check your connection and try again."}}
+ if(error)return kPwScreen(/invalid|credentials/i.test(error.message)?"That email and password don't match. Copy the password exactly as it appears in your Etsy message.":error.message,email);
+ try{localStorage.setItem("kofvi-adhd-email",email)}catch(e){}b.textContent="Opening…"}
 function kCodeScreen(email,note){KEMAIL=email;kGate(`<div class="ksteps2"><span class="done">1 Your email</span><span class="on">2 Your code</span></div><h2>Check your email</h2>
  <p>We sent a sign-in code to <b>${esc(email)}</b>. Open that email, then come back and type the code here.</p>
  <div class="kform"><div class="kcode"><input id="kOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code from the email" aria-label="Code from the email"><button type="button" class="btn" data-kact="otp" id="kOtpBtn">Sign in</button></div><div id="kOtpMsg">${note?`<p class="kok">${esc(note)}</p>`:""}</div></div>
@@ -5954,10 +5964,10 @@ async function kBoot(){KSB=window.supabase.createClient(KCFG.supabaseUrl,KCFG.su
  addEventListener("focus",()=>{if(KUSER&&KGRANT&&!KPT&&!document.querySelector(".sheet-bg,#frWrap:not([hidden]) .frbox,.bkov"))kPull().then(()=>render())});
  addEventListener("online",()=>{if(KUSER){window.__kofviPush();kFlush()}})}
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="kOtp"){e.preventDefault();kDoOtp()}},true);
-document.addEventListener("submit",e=>{if(e.target.id==="kLoginF"){e.preventDefault();kDoLogin()}else if(e.target.id==="kUnlockF"){e.preventDefault();kDoUnlock()}},true);
+document.addEventListener("submit",e=>{if(e.target.id==="kLoginF"){e.preventDefault();kDoLogin()}else if(e.target.id==="kUnlockF"){e.preventDefault();kDoUnlock()}else if(e.target.id==="kPwF"){e.preventDefault();kDoPw()}},true);
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-kact]");if(!t)return;const a=t.dataset.kact;
  if(a==="signout"&&KSB){if(confirm("Sign out on this device? Your planner stays safe in your account.")){KSB.auth.signOut();try{localStorage.removeItem(KEY)}catch(e){}}}
- else if(a==="otp")kDoOtp();else if(a==="resend")kResend();else if(a==="restart"){kSetPend("");kLogin("","start")}else if(a==="install")kInstall();else if(a==="notify")kNotifyOn()});
+ else if(a==="otp")kDoOtp();else if(a==="resend")kResend();else if(a==="pw")kPwScreen();else if(a==="restart"){kSetPend("");kLogin("","start")}else if(a==="install")kInstall();else if(a==="notify")kNotifyOn()});
 
 /* ---- install to Home Screen + offline (service worker) ---- */
 let KBIP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();KBIP=e});
