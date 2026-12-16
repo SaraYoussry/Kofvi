@@ -2961,6 +2961,9 @@ body:has(#frWrap:not([hidden]) .frbox) #tourChip{display:none!important}
 .kcode .btn{flex:none}
 .kcode input::placeholder{font-size:15px;letter-spacing:0}
 .kfoot{font-size:13px;margin:16px 0 0!important}.kfoot a{color:var(--pri)}
+.kfoot .klink{background:none;border:0;padding:4px 0;font:inherit;font-weight:600;color:var(--pri);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.kfoot .klink:disabled{opacity:.5}
+.ksteps2{display:flex;gap:8px;margin:0 0 12px;font-size:12px;font-weight:700}.ksteps2 span{padding:5px 10px;border-radius:99px;background:var(--line,#ECEEF2);opacity:.75}.ksteps2 .on{background:var(--pri);color:#fff;opacity:1}.ksteps2 .done{opacity:.6}.ksteps2 .done::before{content:"✓ "}
+.khelp{margin:14px 0 0;padding-left:18px;font-size:13px;line-height:1.5;opacity:.85}.khelp li{margin:3px 0}
 .ksteps{margin:0 0 16px;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.45}
 .kacct{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--soft);text-decoration:none;padding:8px 14px}
 .kacct i{width:8px;height:8px;border-radius:50%;background:#20B26B;flex:none}.kacct.saving i{background:#F2B705}.kacct.offline i{background:#9AA5B5}.kacct.error i{background:#E5484D}
@@ -5905,36 +5908,48 @@ function kGate(html){let g=document.getElementById("kGate");if(!g){g=document.cr
  g.innerHTML=`<div class="frbg"></div><div class="frbox kbox" role="dialog" aria-modal="true" aria-label="Kofvi account"><div class="kbrand"><span class="kk">k</span><b>Kofvi</b><small>ADHD Life Planner</small></div>${html}</div>`;g.hidden=false;
  setTimeout(()=>{const f=g.querySelector("input");f&&f.focus()},50)}
 function kUngate(){const g=document.getElementById("kGate");if(g){g.hidden=true;g.innerHTML=""}}
-function kLogin(msg){kGate(`<h2>Sign in to your planner</h2><p>Everything is saved to your own private account, so it's the same on your phone and your computer. No password: we email you a sign-in link.</p>
- <form id="kLoginF" class="kform"><label class="field">Email<input id="kEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+function kLogin(msg,mode){const pend=kPend();if(!msg&&pend&&mode!=="start")return kCodeScreen(pend.email);
+ kGate(`<div class="ksteps2"><span class="on">1 Your email</span><span>2 Your code</span></div><h2>Sign in to your planner</h2><p>No password needed. We email you a short code, you type it here, and you're in. It works on your phone, iPad and computer.</p>
+ <form id="kLoginF" class="kform"><label class="field">Email<input id="kEmail" type="email" required autocomplete="email" placeholder="you@example.com" value="${esc(kLastEmail())}"></label>
  <label class="field">Access code <small>first time only, it's in your Etsy download</small><input id="kCode" autocomplete="off" placeholder="e.g. KOFVI-ADHD-XXXX"></label>
- <button class="btn" type="submit" id="kBtn">Email me a sign-in link</button><div id="kMsg">${msg?`<p class="kerr">${esc(msg)}</p>`:""}</div></form>
+ <button class="btn" type="submit" id="kBtn">Email me my code</button><div id="kMsg">${msg?`<p class="kerr">${esc(msg)}</p>`:""}</div></form>
  <p class="kfoot">Just looking? <a href="?demo">Try the demo</a>, no sign-in needed · <a href="/planner/">All Kofvi planners</a></p>`)}
+function kCodeScreen(email,note){KEMAIL=email;kGate(`<div class="ksteps2"><span class="done">1 Your email</span><span class="on">2 Your code</span></div><h2>Check your email</h2>
+ <p>We sent a sign-in code to <b>${esc(email)}</b>. Open that email, then come back and type the code here.</p>
+ <div class="kform"><div class="kcode"><input id="kOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code from the email" aria-label="Code from the email"><button type="button" class="btn" data-kact="otp" id="kOtpBtn">Sign in</button></div><div id="kOtpMsg">${note?`<p class="kok">${esc(note)}</p>`:""}</div></div>
+ <ul class="khelp"><li>No email after a minute? Check <b>Spam</b>, <b>Junk</b> or <b>Promotions</b>. It comes from Kofvi.</li><li>Type the code here instead of tapping the button in the email. That works on any phone, iPad or computer.</li><li>Each code works once, for one hour. Use the newest email.</li></ul>
+ <p class="kfoot"><button type="button" class="klink" data-kact="resend">Send a new code</button> · <button type="button" class="klink" data-kact="restart">Use a different email</button></p>`)}
+function kPend(){try{const p=JSON.parse(localStorage.getItem("kofvi-adhd-pending")||"null");if(p&&p.email&&Date.now()-p.t<3600e3)return p}catch(e){}return null}
+function kSetPend(email,code){try{if(email){localStorage.setItem("kofvi-adhd-pending",JSON.stringify({email,code:code||"",t:Date.now()}));localStorage.setItem("kofvi-adhd-email",email)}else localStorage.removeItem("kofvi-adhd-pending")}catch(e){}}
+function kLastEmail(){try{return localStorage.getItem("kofvi-adhd-email")||""}catch(e){return ""}}
 function kUnlock(msg){kGate(`<h2>Unlock your planner</h2><p>You're signed in as <b>${esc(KUSER.email||"")}</b>, but the ADHD Life Planner isn't on your account yet. Enter the access code from your Etsy download.</p>
  <form id="kUnlockF" class="kform"><label class="field">Access code<input id="kUCode" required autocomplete="off" placeholder="e.g. KOFVI-ADHD-XXXX"></label><button class="btn" type="submit" id="kUBtn">Unlock</button>${msg?`<p class="kerr">${esc(msg)}</p>`:""}</form>
  <p class="kfoot"><a href="?demo">Try the demo</a> · <a href="/planner/">All Kofvi planners</a> · <button type="button" class="wlskip" data-kact="signout">Sign out</button></p>`)}
+async function kSend(email,code){if(code){const {data:prod,error}=await KSB.rpc("code_product",{p_code:code});if(error)return "We couldn't check the code. Check your connection and try again.";if(!prod)return "That access code isn't right. Copy it exactly as it appears in your Etsy download.";if(prod!==KPRODUCT)return "This code is for a different Kofvi planner. Open that planner from kofvi.com/planner.";try{localStorage.setItem("kofvi-pending-code",code)}catch(e){}}
+ const {error}=await KSB.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:!!code,data:code?{access_code:code}:undefined}});
+ if(error){if(/signups not allowed|not found|otp_disabled/i.test(error.message))return "We don't have an account for this email yet. If you're new, add the access code from your Etsy download.";if(/email rate limit/i.test(error.message))return "Our sign-in emails are very busy right now. Please try again in a few minutes, or message us on Etsy and we'll help.";if(/security purposes|rate|seconds/i.test(error.message)){const n=(error.message.match(/after (\d+) second/)||[])[1];return "Please wait "+(n?n+" seconds":"a minute")+" before asking for another code. Your last code still works."}return error.message}
+ kSetPend(email,code);return ""}
 async function kDoLogin(){const email=document.getElementById("kEmail").value.trim(),code=document.getElementById("kCode").value.trim(),out=document.getElementById("kMsg"),btn=document.getElementById("kBtn");if(!email)return;btn.disabled=true;btn.textContent="Sending…";
- const fail=t=>{out.innerHTML=`<p class="kerr">${esc(t)}</p>`;btn.disabled=false;btn.textContent="Email me a sign-in link"};
- try{if(code){const {data:prod,error}=await KSB.rpc("code_product",{p_code:code});if(error)return fail("We couldn't check the code. Check your connection and try again.");if(!prod)return fail("That access code isn't right. Copy it exactly as it appears in your Etsy download.");if(prod!==KPRODUCT)return fail("This code is for a different Kofvi planner. Open that planner from kofvi.com/planner.");try{localStorage.setItem("kofvi-pending-code",code)}catch(e){}}
-  const {error}=await KSB.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:!!code,data:code?{access_code:code}:undefined}});
-  if(error){if(/signups not allowed|not found|otp_disabled/i.test(error.message))return fail("We don't have an account for this email yet. If you're new, add the access code from your Etsy download.");if(/email rate limit/i.test(error.message))return fail("Our sign-in emails are very busy right now. Please try again in an hour, or message us on Etsy and we'll help.");if(/rate|seconds/i.test(error.message))return fail("Please wait a minute before asking for another link.");return fail(error.message)}
-  KEMAIL=email;out.innerHTML=`<p class="kok">Check your inbox. We emailed <b>${esc(email)}</b> a sign-in link and a code.</p><p class="kok"><b>On a phone, iPad or the Home Screen app?</b> Type the code from the email here instead of tapping the link.</p><div class="kcode"><input id="kOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code from the email" aria-label="Code from the email"><button type="button" class="btn" data-kact="otp" id="kOtpBtn">Sign in</button></div><div id="kOtpMsg"></div>`;btn.textContent="Link sent";setTimeout(()=>{const i=document.getElementById("kOtp");i&&i.focus()},50)}catch(e){fail("Something went wrong. Check your connection and try again.")}}
+ let err;try{err=await kSend(email,code)}catch(e){err="Something went wrong. Check your connection and try again."}
+ if(err){out.innerHTML=`<p class="kerr">${esc(err)}</p>`;btn.disabled=false;btn.textContent="Email me my code";return}kCodeScreen(email)}
+async function kResend(){const p=kPend()||{email:KEMAIL,code:""};if(!p.email)return kLogin("","start");const m=document.getElementById("kOtpMsg"),t=document.querySelector('[data-kact="resend"]');if(t)t.disabled=true;m.innerHTML='<p class="kok">Sending a new code…</p>';let err;try{err=await kSend(p.email,p.code)}catch(e){err="Something went wrong. Check your connection and try again."}
+ if(t)t.disabled=false;m.innerHTML=err?`<p class="kerr">${esc(err)}</p>`:'<p class="kok">New code sent. Use the code from the newest email.</p>'}
 let KEMAIL="";
-async function kDoOtp(){const i=document.getElementById("kOtp"),b=document.getElementById("kOtpBtn"),m=document.getElementById("kOtpMsg");const token=(i&&i.value||"").replace(/\D/g,"");if(!token||!KEMAIL)return;b.disabled=true;b.textContent="Checking…";
+async function kDoOtp(){const i=document.getElementById("kOtp"),b=document.getElementById("kOtpBtn"),m=document.getElementById("kOtpMsg");const token=(i&&i.value||"").replace(/\D/g,"");if(!KEMAIL)return;if(!token){m.innerHTML='<p class="kerr">Type the code from the email first.</p>';return}b.disabled=true;b.textContent="Checking…";
  const {error}=await KSB.auth.verifyOtp({email:KEMAIL,token,type:"email"});
- if(error){b.disabled=false;b.textContent="Sign in";m.innerHTML=`<p class="kerr">${/expired|invalid/i.test(error.message)?"That code didn't work. Use the code from the newest email (each code works once, for one hour).":esc(error.message)}</p>`;return}
- b.textContent="Signed in"}
+ if(error){b.disabled=false;b.textContent="Sign in";m.innerHTML=`<p class="kerr">${/expired|invalid/i.test(error.message)?"That code didn't work. Use the code from the newest email (each code works once, for one hour), or tap “Send a new code”.":esc(error.message)}</p>`;return}
+ kSetPend("");b.textContent="Signed in"}
 async function kHas(){try{const pc=localStorage.getItem("kofvi-pending-code");if(pc){await KSB.rpc("redeem_access_code",{p_code:pc});localStorage.removeItem("kofvi-pending-code")}}catch(e){}
  const {data,error}=await KSB.from("user_products").select("product").eq("user_id",KUSER.id).eq("product",KPRODUCT).maybeSingle();if(error)return null;return !!data}
 async function kDoUnlock(){const code=document.getElementById("kUCode").value.trim(),btn=document.getElementById("kUBtn");if(!code)return;btn.disabled=true;btn.textContent="Checking…";
  const {data:prod}=await KSB.rpc("code_product",{p_code:code});if(prod&&prod!==KPRODUCT)return kUnlock("This code is for a different Kofvi planner. Open that planner from kofvi.com/planner.");
  const {data,error}=await KSB.rpc("redeem_access_code",{p_code:code});if(error||data!==KPRODUCT)return kUnlock(error?"We couldn't check the code. Check your connection and try again.":"That access code isn't right. Copy it exactly as it appears in your Etsy download.");await kOpen()}
-async function kOpen(){const ok=await kHas();if(ok===null){if(S._uid===KUSER.id){KGRANT=true;kUngate();kSet("offline");render();return}kLogin("We couldn't reach your account. Check your connection and refresh.");return}
+async function kOpen(){kSetPend("");try{KUSER&&KUSER.email&&localStorage.setItem("kofvi-adhd-email",KUSER.email)}catch(e){}const ok=await kHas();if(ok===null){if(S._uid===KUSER.id){KGRANT=true;kUngate();kSet("offline");render();return}kLogin("We couldn't reach your account. Check your connection and refresh.");return}
  if(!ok){KGRANT=false;kUnlock();return}KGRANT=true;await kPull();if(/[?&]code=/.test(location.search))history.replaceState(null,"",location.pathname+location.hash);
  kUngate();kSet("synced");kFlush();render();try{cleanUndoReset()}catch(e){}setTimeout(()=>{try{if(!S.x.welcomed&&!S.x.frDone&&!document.querySelector("#frWrap:not([hidden]) .frbox"))wlOpen()}catch(e){}},400)}
 async function kBoot(){KSB=window.supabase.createClient(KCFG.supabaseUrl,KCFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}});
  let ses=null;try{ses=(await KSB.auth.getSession()).data.session}catch(e){}
- if(!ses){if(!navigator.onLine&&S._uid){KUSER={id:S._uid,email:""};KGRANT=true;kUngate();kSet("offline");return}kLogin(/error_description=([^&]+)/.test(location.href)?decodeURIComponent(RegExp.$1.replace(/\+/g," ")):/[?&]code=/.test(location.search)?"That sign-in link opened in a different browser or app than the one you asked from, so it couldn't sign you in here. Ask for a new email below and type the code from it on this screen.":"")}else{KUSER=ses.user;await kOpen()}
+ if(!ses){if(!navigator.onLine&&S._uid){KUSER={id:S._uid,email:""};KGRANT=true;kUngate();kSet("offline");return}kLogin(/error_description=([^&]+)/.test(location.href)?decodeURIComponent(RegExp.$1.replace(/\+/g," ")):/[?&]code=/.test(location.search)&&!kPend()?"That sign-in link opened in a different browser or app than the one you asked from, so it couldn't sign you in here. Ask for a new email below and type the code from it on this screen.":"")}else{KUSER=ses.user;await kOpen()}
  KSB.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_IN"&&s&&(!KUSER||KUSER.id!==s.user.id)){KUSER=s.user;kOpen()}if(ev==="SIGNED_OUT"){KUSER=null;KGRANT=false;kLogin()}});
  addEventListener("focus",()=>{if(KUSER&&KGRANT&&!KPT&&!document.querySelector(".sheet-bg,#frWrap:not([hidden]) .frbox,.bkov"))kPull().then(()=>render())});
  addEventListener("online",()=>{if(KUSER){window.__kofviPush();kFlush()}})}
@@ -5942,7 +5957,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.i
 document.addEventListener("submit",e=>{if(e.target.id==="kLoginF"){e.preventDefault();kDoLogin()}else if(e.target.id==="kUnlockF"){e.preventDefault();kDoUnlock()}},true);
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-kact]");if(!t)return;const a=t.dataset.kact;
  if(a==="signout"&&KSB){if(confirm("Sign out on this device? Your planner stays safe in your account.")){KSB.auth.signOut();try{localStorage.removeItem(KEY)}catch(e){}}}
- else if(a==="otp")kDoOtp();else if(a==="install")kInstall();else if(a==="notify")kNotifyOn()});
+ else if(a==="otp")kDoOtp();else if(a==="resend")kResend();else if(a==="restart"){kSetPend("");kLogin("","start")}else if(a==="install")kInstall();else if(a==="notify")kNotifyOn()});
 
 /* ---- install to Home Screen + offline (service worker) ---- */
 let KBIP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();KBIP=e});
