@@ -1,0 +1,137 @@
+# The Wedding Edit translations. One line per text: English<TAB>Ukrainian<TAB>French<TAB>Spanish[<TAB>s]
+# {0} {1} = numbers, dates or times found in the English text. {a} {names} = values the app fills in. $1 / {T1} = part caught by a re: pattern ({T1} is translated too).
+# Plural forms: "one ‖ few ‖ many" (Ukrainian) and "one ‖ other" (French, Spanish), picked by the first number.
+# A key with HTML (<em class="s">) replaces the whole heading. Flag s = starter text the app puts in a new plan.
+# ---------- menu and pages ----------
+Home	Головна	Accueil	Inicio
+Dashboard	Огляд	Tableau de bord	Panel
+Start here	Почніть тут	Commencer ici	Empieza aquí
+Setup	Налаштування	Configuration	Configuración
+Our story	Наша історія	Notre histoire	Nuestra historia
+Priorities	Пріоритети	Priorités	Prioridades
+Theme & moodboard	Стиль і мудборд	Thème et moodboard	Estilo y moodboard
+Checklist	Чекліст	Checklist	Lista de tareas
+Calendar	Календар	Calendrier	Calendario
+Plan & book	Плануйте та бронюйте	Organiser et réserver	Planificar y reservar
+Plan and book	Плануйте та бронюйте	Organiser et réserver	Planificar y reservar
+Vendors choice	Вибір підрядників	Choix des prestataires	Elección de proveedores
+Venue options	Варіанти локацій	Choix du lieu	Opciones de lugar
+Food & drinks	Їжа та напої	Repas et boissons	Comida y bebida
+Decor	Декор	Décoration	Decoración
+Attire	Вбрання	Tenues	Vestuario
+Contact info	Контакти	Contacts	Contactos
+Guests	Гості	Invités	Invitados
+Your guests	Ваші гості	Vos invités	Tus invitados
+Guest list	Список гостей	Liste des invités	Lista de invitados
+RSVP page	Сторінка RSVP	Page RSVP	Página RSVP
+Wedding party	Весільний почет	Cortège	Cortejo nupcial
+Seating plan	План розсадки	Plan de table	Plano de mesas
+Save the date	Save the date	Save the date	Save the date
+Travel & stay	Дорога та проживання	Voyage et hébergement	Viaje y alojamiento
+Money	Гроші	Finances	Dinero
+Wedding budget	Бюджет весілля	Budget du mariage	Presupuesto de la boda
+Payments & who pays	Платежі та хто платить	Paiements et qui paie	Pagos y quién paga
+Honeymoon budget	Бюджет медового місяця	Budget lune de miel	Presupuesto luna de miel
+The big day	Великий день	Le grand jour	El gran día
+Our events	Наші події	Nos événements	Nuestros eventos
+Wedding timeline	Таймінг весілля	Déroulé du jour J	Cronograma de la boda
+Itinerary	Програма вікенду	Programme du week-end	Itinerario
+Music	Музика	Musique	Música
+Shot list	Список кадрів	Liste des photos	Lista de fotos
+Packing list	Список речей	Liste des affaires	Lista de equipaje
+Memories	Спогади	Souvenirs	Recuerdos
+Photo gallery	Фотогалерея	Galerie photo	Galería de fotos
+Gifts & thank you	Подарунки та подяки	Cadeaux et remerciements	Regalos y agradecimientos
+All pages	Усі сторінки	Toutes les pages	Todas las páginas
+To do	Справи	À faire	Pendientes
+Budget	Бюджет	Budget	Presupuesto
+Start here guide	Короткий гід	Guide de démarrage	Guía de inicio
+# menu descriptions
+Names, date, currency, look	Імена, дата, валюта, вигляд	Prénoms, date, devise, style	Nombres, fecha, moneda, estilo
+How you met, the proposal	Як ви познайомились, пропозиція	Votre rencontre, la demande	Cómo os conocisteis, la pedida
+What matters most to you both	Що найважливіше для вас обох	Ce qui compte le plus pour vous deux	Lo que más os importa
+Colours, mood and inspiration	Кольори, настрій і натхнення	Couleurs, ambiance et inspiration	Colores, ambiente e inspiración
+20+ pages, month by month	20+ сторінок, місяць за місяцем	Plus de 20 pages, mois par mois	Más de 20 páginas, mes a mes
+Tasks, payments, appointments	Справи, платежі, зустрічі	Tâches, paiements, rendez-vous	Tareas, pagos, citas
+Quotes, questions, booking	Пропозиції, запитання, бронювання	Devis, questions, réservations	Presupuestos, preguntas, reservas
+Side by side with photos	Поруч, із фото	Côte à côte, avec photos	Lado a lado, con fotos
+Menu, bar, meal counts	Меню, бар, кількість страв	Menu, bar, nombre de repas	Menú, bar, número de platos
+Ceremony and reception ideas	Ідеї для церемонії та банкету	Idées pour la cérémonie et la réception	Ideas para la ceremonia y el banquete
+Dress, suit, fittings	Сукня, костюм, примірки	Robe, costume, essayages	Vestido, traje, pruebas
+Everyone in one place	Усі в одному місці	Tout le monde au même endroit	Todos en un solo lugar
+RSVPs, meals, photos	RSVP, страви, фото	RSVP, repas, photos	RSVP, platos, fotos
+Your link + Google Sheets	Ваше посилання + Google Таблиці	Votre lien + Google Sheets	Tu enlace + Google Sheets
+Roles, outfits, fittings	Ролі, вбрання, примірки	Rôles, tenues, essayages	Funciones, atuendos, pruebas
+Drag and drop tables	Перетягуйте столи та гостей	Glissez-déposez les tables	Arrastra y suelta las mesas
+Design and download	Створіть і завантажте	Créez et téléchargez	Diseña y descarga
+Hotels and transport for guests	Готелі та трансфер для гостей	Hôtels et transport des invités	Hoteles y transporte para invitados
+Planned, booked, paid	Заплановано, заброньовано, сплачено	Prévu, réservé, payé	Previsto, reservado, pagado
+Deposits, due dates, contributions	Завдатки, терміни, внески	Acomptes, échéances, participations	Anticipos, vencimientos, aportaciones
+Trip costs and countdown	Витрати на подорож і зворотний відлік	Coûts du voyage et compte à rebours	Gastos del viaje y cuenta atrás
+Rehearsal, welcome drinks, brunch	Репетиція, вітальні напої, бранч	Répétition, apéritif d'accueil, brunch	Ensayo, copa de bienvenida, brunch
+Run of show, hour by hour	Сценарій дня, година за годиною	Le déroulé, heure par heure	El guion del día, hora a hora
+The whole weekend	Увесь вікенд	Tout le week-end	Todo el fin de semana
+Songs for every moment	Пісні для кожного моменту	Des chansons pour chaque moment	Canciones para cada momento
+Every photo you want	Кожен кадр, який ви хочете	Toutes les photos que vous voulez	Cada foto que queréis
+Day-of kit and honeymoon	Набір на день весілля та медовий місяць	Kit du jour J et lune de miel	Kit del día y luna de miel
+Engagement to wedding	Від заручин до весілля	Des fiançailles au mariage	Del compromiso a la boda
+Who sent what, notes sent	Хто що подарував, подяки надіслано	Qui a offert quoi, mots envoyés	Quién regaló qué, notas enviadas
+# headings (the whole heading is replaced, keep the <em class="s"> part)
+Guest <em class="s">list</em>	Список <em class="s">гостей</em>	Liste des <em class="s">invités</em>	Lista de <em class="s">invitados</em>
+Seating <em class="s">plan</em>	План <em class="s">розсадки</em>	Plan de <em class="s">table</em>	Plano de <em class="s">mesas</em>
+Wedding <em class="s">budget</em>	Бюджет <em class="s">весілля</em>	Budget du <em class="s">mariage</em>	Presupuesto de la <em class="s">boda</em>
+The <em class="s">checklist</em>	<em class="s">Чекліст</em>	La <em class="s">checklist</em>	Lista de <em class="s">tareas</em>
+Save the <em class="s">date</em>	Save the <em class="s">date</em>	Save the <em class="s">date</em>	Save the <em class="s">date</em>
+Wedding <em class="s">timeline</em>	Таймінг <em class="s">весілля</em>	Déroulé du <em class="s">jour J</em>	Cronograma de la <em class="s">boda</em>
+Vendors <em class="s">choice</em>	Вибір <em class="s">підрядників</em>	Choix des <em class="s">prestataires</em>	Elección de <em class="s">proveedores</em>
+Photo <em class="s">gallery</em>	Фото<em class="s">галерея</em>	Galerie <em class="s">photo</em>	Galería de <em class="s">fotos</em>
+RSVP <em class="s">page</em>	Сторінка <em class="s">RSVP</em>	Page <em class="s">RSVP</em>	Página <em class="s">RSVP</em>
+Our <em class="s">priorities</em>	Наші <em class="s">пріоритети</em>	Nos <em class="s">priorités</em>	Nuestras <em class="s">prioridades</em>
+Theme <em class="s">&amp; moodboard</em>	Стиль <em class="s">і мудборд</em>	Thème <em class="s">et moodboard</em>	Estilo <em class="s">y moodboard</em>
+Venue <em class="s">options</em>	Варіанти <em class="s">локацій</em>	Choix du <em class="s">lieu</em>	Opciones de <em class="s">lugar</em>
+Food <em class="s">&amp; drinks</em>	Їжа <em class="s">та напої</em>	Repas <em class="s">et boissons</em>	Comida <em class="s">y bebida</em>
+Contact <em class="s">info</em>	<em class="s">Контакти</em>	<em class="s">Contacts</em>	<em class="s">Contactos</em>
+Wedding <em class="s">party</em>	Весільний <em class="s">почет</em>	Le <em class="s">cortège</em>	Cortejo <em class="s">nupcial</em>
+Travel <em class="s">&amp; stay</em>	Дорога <em class="s">та проживання</em>	Voyage <em class="s">et hébergement</em>	Viaje <em class="s">y alojamiento</em>
+Payments <em class="s">&amp; who pays</em>	Платежі <em class="s">і хто платить</em>	Paiements <em class="s">et qui paie</em>	Pagos <em class="s">y quién paga</em>
+Honeymoon <em class="s">budget</em>	Бюджет <em class="s">медового місяця</em>	Budget <em class="s">lune de miel</em>	Presupuesto <em class="s">luna de miel</em>
+Itin<em class="s">erary</em>	Програма <em class="s">вікенду</em>	Programme <em class="s">du week-end</em>	Itine<em class="s">rario</em>
+Our <em class="s">events</em>	Наші <em class="s">події</em>	Nos <em class="s">événements</em>	Nuestros <em class="s">eventos</em>
+Shot <em class="s">list</em>	Список <em class="s">кадрів</em>	Liste des <em class="s">photos</em>	Lista de <em class="s">fotos</em>
+Packing <em class="s">list</em>	Список <em class="s">речей</em>	Liste des <em class="s">affaires</em>	Lista de <em class="s">equipaje</em>
+Gifts <em class="s">&amp; thank you</em>	Подарунки <em class="s">та подяки</em>	Cadeaux <em class="s">et remerciements</em>	Regalos <em class="s">y agradecimientos</em>
+Our <em class="s">story</em>	Наша <em class="s">історія</em>	Notre <em class="s">histoire</em>	Nuestra <em class="s">historia</em>
+Your wedding <em class="s">at a glance</em>	Ваше весілля <em class="s">з першого погляду</em>	Votre mariage <em class="s">en un coup d'œil</em>	Tu boda <em class="s">de un vistazo</em>
+Everything for your <em class="s">wedding</em>	Усе для вашого <em class="s">весілля</em>	Tout pour votre <em class="s">mariage</em>	Todo para tu <em class="s">boda</em>
+SAVE THE<br>DATE	SAVE THE<br>DATE	SAVE THE<br>DATE	SAVE THE<br>DATE
+# page intros
+Your names, date, venue, budget and currency. Every page fills itself from here.	Ваші імена, дата, локація, бюджет і валюта. Звідси заповнюються всі сторінки.	Vos prénoms, la date, le lieu, le budget et la devise. Toutes les pages se remplissent à partir d'ici.	Vuestros nombres, fecha, lugar, presupuesto y moneda. Todas las páginas se rellenan desde aquí.
+How you met, the proposal and the little moments. Great for speeches and your website.	Як ви познайомились, пропозиція та маленькі моменти. Згодиться для промов і вашого сайту.	Votre rencontre, la demande et les petits moments. Parfait pour les discours et votre site.	Cómo os conocisteis, la pedida y los pequeños momentos. Ideal para los discursos y vuestra web.
+Put what matters most at the top. When choices pile up, your top three decide.	Поставте найважливіше нагору. Коли рішень стає забагато, вирішує ваша трійка лідерів.	Placez ce qui compte le plus en haut. Quand les choix s'accumulent, votre top 3 décide.	Poned lo más importante arriba. Cuando se acumulan las decisiones, vuestro top 3 decide.
+Your colours and the photos that inspire you, in one place to share with vendors.	Ваші кольори та фото, що надихають, в одному місці, щоб поділитися з підрядниками.	Vos couleurs et les photos qui vous inspirent, au même endroit pour les partager avec vos prestataires.	Vuestros colores y las fotos que os inspiran, en un solo lugar para compartir con los proveedores.
+Dates set themselves from your wedding date. Add, edit or remove any task.	Дати ставляться самі від дати весілля. Додавайте, змінюйте або видаляйте будь-яку справу.	Les dates se calculent d'après la date du mariage. Ajoutez, modifiez ou supprimez n'importe quelle tâche.	Las fechas se calculan a partir de la fecha de la boda. Añade, edita o elimina cualquier tarea.
+Tasks and payments land here by themselves. Add your own appointments, or tap any day.	Справи й платежі з'являються тут самі. Додайте власні зустрічі або торкніться будь-якого дня.	Les tâches et paiements arrivent ici tout seuls. Ajoutez vos rendez-vous ou touchez un jour.	Las tareas y los pagos aparecen aquí solos. Añade tus citas o toca cualquier día.
+Every vendor, price and status. Compare quotes, choose one, and add or edit any vendor.	Усі підрядники, ціни та статуси. Порівнюйте пропозиції, обирайте та додавайте чи змінюйте будь-кого.	Chaque prestataire, prix et statut. Comparez les devis, choisissez-en un, ajoutez ou modifiez un prestataire.	Cada proveedor, precio y estado. Compara presupuestos, elige uno y añade o edita cualquier proveedor.
+Compare your favourite venues side by side. Mark one as Booked and it flows into the budget.	Порівнюйте улюблені локації поруч. Позначте одну як «Заброньовано», і вона потрапить у бюджет.	Comparez vos lieux préférés côte à côte. Marquez-en un comme Réservé et il passe dans le budget.	Compara tus lugares favoritos lado a lado. Marca uno como Reservado y pasa al presupuesto.
+Menu options and the bar. Pick one per course and the cost per guest updates.	Варіанти меню та бар. Оберіть страву для кожної подачі, і вартість на гостя оновиться.	Options du menu et le bar. Choisissez un plat par service et le coût par invité se met à jour.	Opciones de menú y el bar. Elige uno por plato y el coste por invitado se actualiza.
+Ceremony and reception ideas, who makes them and what they cost.	Ідеї для церемонії та банкету, хто їх робить і скільки коштує.	Idées pour la cérémonie et la réception, qui les réalise et combien elles coûtent.	Ideas para la ceremonia y el banquete, quién las hace y cuánto cuestan.
+Dress, veil, suits and accessories, with fittings in one place.	Сукня, фата, костюми та аксесуари, з примірками в одному місці.	Robe, voile, costumes et accessoires, avec les essayages au même endroit.	Vestido, velo, trajes y accesorios, con las pruebas en un solo lugar.
+Every vendor and helper, one tap to call or email.	Усі підрядники та помічники: одне торкання, щоб подзвонити чи написати.	Chaque prestataire et chaque aide, un geste pour appeler ou écrire.	Cada proveedor y ayudante, un toque para llamar o escribir.
+Everyone standing with you, grouped: the two of you, bridesmaids, groomsmen, family and the little ones.	Усі, хто поруч із вами, за групами: ви двоє, подружки, дружби, родина та малеча.	Tous ceux qui vous entourent, par groupe : vous deux, demoiselles d'honneur, garçons d'honneur, famille et les petits.	Todos los que os acompañan, por grupos: vosotros dos, damas de honor, padrinos, familia y los pequeños.
+Hotel blocks and shuttles for your guests.	Готелі та трансфери для ваших гостей.	Blocs d'hôtel et navettes pour vos invités.	Bloques de hotel y traslados para tus invitados.
+Every deposit and due date, and who is paying for what. Tap Not paid to mark a payment as paid.	Усі завдатки та терміни, і хто за що платить. Торкніться «Не сплачено», щоб позначити платіж як сплачений.	Chaque acompte et échéance, et qui paie quoi. Touchez Non payé pour marquer un paiement comme payé.	Cada anticipo y vencimiento, y quién paga qué. Toca No pagado para marcar un pago como pagado.
+Every cost for the trip, what is booked or paid, and how much is left.	Усі витрати на подорож, що заброньовано чи сплачено і скільки лишилося.	Chaque dépense du voyage, ce qui est réservé ou payé, et ce qu'il reste.	Cada gasto del viaje, lo reservado o pagado y cuánto queda.
+The whole weekend, from welcome drinks to the farewell brunch.	Увесь вікенд, від вітальних напоїв до прощального бранчу.	Tout le week-end, de l'apéritif d'accueil au brunch d'au revoir.	Todo el fin de semana, de la copa de bienvenida al brunch de despedida.
+Every gathering of your wedding weekend, with its own date, place, dress code and guest list.	Кожна подія весільного вікенду з власною датою, місцем, дрес-кодом і списком гостей.	Chaque moment de votre week-end de mariage, avec sa date, son lieu, son dress code et sa liste d'invités.	Cada evento del fin de semana de la boda, con su fecha, lugar, código de vestimenta y lista de invitados.
+A song for every moment, ready to share with the DJ.	Пісня для кожного моменту, готова для діджея.	Une chanson pour chaque moment, prête à partager avec le DJ.	Una canción para cada momento, lista para compartir con el DJ.
+Every photo you want, so nothing and no one is missed. Tick them off on the day.	Кожен кадр, який ви хочете, щоб нічого й нікого не пропустити. Відмічайте їх у день весілля.	Toutes les photos que vous voulez, pour n'oublier rien ni personne. Cochez-les le jour J.	Cada foto que queréis, para que no falte nada ni nadie. Márcalas el día de la boda.
+Grouped by who carries it: the two of you, bridesmaids, groomsmen, parents and the little ones. Send each group their own list.	За тим, хто це несе: ви двоє, подружки, дружби, батьки та малеча. Надішліть кожній групі її список.	Par personne qui s'en charge : vous deux, demoiselles d'honneur, garçons d'honneur, parents et les petits. Envoyez à chaque groupe sa liste.	Según quién lo lleva: vosotros dos, damas de honor, padrinos, padres y los pequeños. Envía a cada grupo su lista.
+Who sent what, and whether the thank-you card is out.	Хто що подарував і чи надіслано листівку з подякою.	Qui a offert quoi, et si le mot de remerciement est parti.	Quién regaló qué y si ya enviasteis la tarjeta de agradecimiento.
+Move and resize tables, add chairs, then drag each guest onto a chair. Their photo sits right on the seat.	Пересувайте та змінюйте розмір столів, додавайте стільці, а потім перетягніть кожного гостя на стілець. Його фото з'явиться просто на місці.	Déplacez et redimensionnez les tables, ajoutez des chaises, puis glissez chaque invité sur une chaise. Sa photo s'affiche sur la place.	Mueve y cambia el tamaño de las mesas, añade sillas y arrastra a cada invitado a una silla. Su foto aparece en el asiento.
+Type any amount and every total, chart and alert updates as you go.	Введіть будь-яку суму, і всі підсумки, графіки та сповіщення оновляться одразу.	Tapez un montant et chaque total, graphique et alerte se met à jour.	Escribe cualquier importe y cada total, gráfico y aviso se actualiza al momento.
+Type your details, pick a layout and photo. The card updates live and downloads ready to text or email.	Введіть дані, оберіть макет і фото. Листівка оновлюється одразу й завантажується готовою до надсилання.	Saisissez vos informations, choisissez une mise en page et une photo. La carte se met à jour en direct et se télécharge prête à envoyer.	Escribe tus datos, elige un diseño y una foto. La tarjeta se actualiza al momento y se descarga lista para enviar.
+The run of the day, ready to share with your wedding party and vendors. Moments sort themselves by time.	Сценарій дня, готовий для почту та підрядників. Моменти самі сортуються за часом.	Le déroulé de la journée, prêt à partager avec votre cortège et vos prestataires. Les moments se trient par heure.	El guion del día, listo para compartir con tu cortejo y proveedores. Los momentos se ordenan solos por hora.
+Add, change or remove any photo. Tap a photo to see it big.	Додавайте, змінюйте чи видаляйте будь-яке фото. Торкніться фото, щоб побачити його великим.	Ajoutez, changez ou supprimez une photo. Touchez une photo pour l'agrandir.	Añade, cambia o elimina cualquier foto. Toca una foto para verla en grande.
+Share one link. Every answer lands in your guest list on its own, with meals, dietary needs and events.	Поділіться одним посиланням. Кожна відповідь сама потрапляє у ваш список гостей разом зі стравами, харчовими потребами та подіями.	Partagez un seul lien. Chaque réponse arrive d'elle-même dans votre liste d'invités, avec les repas, régimes et événements.	Comparte un solo enlace. Cada respuesta llega sola a tu lista de invitados, con platos, necesidades alimentarias y eventos.
+Budget, guests, seating and deadlines. Everything updates as you plan, tap any card to open its page.	Бюджет, гості, розсадка й терміни. Усе оновлюється, поки ви плануєте; торкніться картки, щоб відкрити її сторінку.	Budget, invités, plan de table et échéances. Tout se met à jour au fil de l'organisation, touchez une carte pour ouvrir sa page.	Presupuesto, invitados, mesas y plazos. Todo se actualiza mientras planificas; toca una tarjeta para abrir su página.
+Every page lives here. Tap one to open it, the dot shows what needs you.	Усі сторінки тут. Торкніться, щоб відкрити; крапка показує, що потребує уваги.	Toutes les pages sont ici. Touchez-en une pour l'ouvrir, le point indique ce qui vous attend.	Todas las páginas están aquí. Toca una para abrirla; el punto indica lo que te necesita.

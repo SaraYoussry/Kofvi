@@ -1,0 +1,125 @@
+# ---------- texts with numbers, dates and money ({0} {1} = the number, date or amount) ----------
+{0} not planned yet	{0} ще не заплановано	{0} pas encore prévu	{0} aún sin planificar
+{0} paid	{0} сплачено	{0} payé	{0} pagado
+{0} planned, not paid	{0} заплановано, не сплачено	{0} prévu, non payé	{0} previsto, sin pagar
+{0} left	залишилось {0}	{0} restant	quedan {0}
+{0} extra	{0} доплата	{0} en plus	{0} extra
+{0} to pay	{0} до сплати	{0} à payer	{0} por pagar
+{0} paid so far	{0} уже сплачено	{0} payé à ce jour	{0} pagado hasta ahora
+{0} still owed	{0} ще винні	{0} encore dû	{0} pendiente
+{0} over	перевищено на {0}	{0} de dépassement	{0} por encima
+{0} mo before	за {0} міс.	{0} mois avant	{0} mes antes ‖ {0} meses antes
+{0} month before	за {0} місяць	{0} mois avant	{0} mes antes
+{0} months before	за {0} місяць ‖ за {0} місяці ‖ за {0} місяців	{0} mois avant ‖ {0} mois avant	{0} mes antes ‖ {0} meses antes
+{0} done	{0} виконано	{0} fait ‖ {0} faits	{0} hecha ‖ {0} hechas
+{0} moments	{0} момент ‖ {0} моменти ‖ {0} моментів	{0} moment ‖ {0} moments	{0} momento ‖ {0} momentos
+{0} of {1} done	{0} з {1} виконано	{0} sur {1} faites	{0} de {1} hechas
+{0} of {1} on	{0} з {1} увімкнено	{0} sur {1} activées	{0} de {1} activadas
+{0} of {1}	{0} з {1}	{0} sur {1}	{0} de {1}
+{0} vendors and family	{0} підрядників і рідних	{0} prestataires et proches	{0} proveedores y familia
+{0} gifts	{0} подарунок ‖ {0} подарунки ‖ {0} подарунків	{0} cadeau ‖ {0} cadeaux	{0} regalo ‖ {0} regalos
+{0} notes to write	{0} подяка написати ‖ {0} подяки написати ‖ {0} подяк написати	{0} mot à écrire ‖ {0} mots à écrire	{0} nota por escribir ‖ {0} notas por escribir
+{0} things to pack	{0} річ спакувати ‖ {0} речі спакувати ‖ {0} речей спакувати	{0} chose à emporter ‖ {0} choses à emporter	{0} cosa que llevar ‖ {0} cosas que llevar
+{0}nd fitting {1}	{0}-га примірка {1}	{0}e essayage {1}	{0}.ª prueba {1}
+{0} more	ще {0}	{0} de plus	{0} más
+{0} quotes to compare	{0} пропозиція для порівняння ‖ {0} пропозиції для порівняння ‖ {0} пропозицій для порівняння	{0} devis à comparer ‖ {0} devis à comparer	{0} presupuesto por comparar ‖ {0} presupuestos por comparar
+{0} shots on the list	{0} кадр у списку ‖ {0} кадри у списку ‖ {0} кадрів у списку	{0} photo dans la liste ‖ {0} photos dans la liste	{0} foto en la lista ‖ {0} fotos en la lista
+{0} ready	{0} готово	{0} prêt	{0} listo
+{0} people	{0} особа ‖ {0} особи ‖ {0} осіб	{0} personne ‖ {0} personnes	{0} persona ‖ {0} personas
+{0} still to seat	{0} ще без місця	{0} encore à placer	{0} aún sin asiento
+{0} coming	прийде {0}	{0} vient ‖ {0} viennent	{0} viene ‖ {0} vienen
+{0} guests coming	прийде {0} гість ‖ прийдуть {0} гості ‖ прийдуть {0} гостей	{0} invité présent ‖ {0} invités présents	{0} invitado viene ‖ {0} invitados vienen
+{0} meals	{0} страва ‖ {0} страви ‖ {0} страв	{0} repas ‖ {0} repas	{0} plato ‖ {0} platos
+{0} dietary	{0} з особливим харчуванням	{0} régime ‖ {0} régimes	{0} con dieta especial
+{0} free	{0} вільне ‖ {0} вільні ‖ {0} вільних	{0} libre ‖ {0} libres	{0} libre ‖ {0} libres
+{0} fittings	{0} примірка ‖ {0} примірки ‖ {0} примірок	{0} essayage ‖ {0} essayages	{0} prueba ‖ {0} pruebas
+{0} guests	{0} гість ‖ {0} гості ‖ {0} гостей	{0} invité ‖ {0} invités	{0} invitado ‖ {0} invitados
+{0} guest	{0} гість	{0} invité	{0} invitado
+{0} invited	запрошено {0}	{0} invité ‖ {0} invités	{0} invitado ‖ {0} invitados
+{0} waiting	чекаємо на {0}	{0} en attente	{0} pendiente ‖ {0} pendientes
+{0} can't come	{0} не зможе ‖ {0} не зможуть ‖ {0} не зможуть	{0} ne vient pas ‖ {0} ne viennent pas	{0} no puede venir ‖ {0} no pueden venir
+{0} of guests have answered.	{0} гостей уже відповіли.	{0} des invités ont répondu.	El {0} de los invitados ha respondido.
+{0} photos	{0} фото	{0} photo ‖ {0} photos	{0} foto ‖ {0} fotos
+{0} of budget	{0} бюджету	{0} du budget	{0} del presupuesto
+{0} booked	{0} заброньовано	{0} réservé ‖ {0} réservés	{0} reservado ‖ {0} reservados
+{0} booked, {1} paid	{0} заброньовано, {1} сплачено	{0} réservé, {1} payé	{0} reservado, {1} pagado
+{0} planned of {1}	{0} заплановано з {1}	{0} prévu sur {1}	{0} previsto de {1}
+{0} chairs	{0} стілець ‖ {0} стільці ‖ {0} стільців	{0} chaise ‖ {0} chaises	{0} silla ‖ {0} sillas
+{0} of {1} guests who are coming	{0} з {1} гостей, які прийдуть	{0} sur {1} invités présents	{0} de {1} invitados que vienen
+of {0} not booked	з {0} не заброньовано	sur {0} non réservé	de {0} sin reservar
+Budget {0}	Бюджет {0}	Budget {0}	Presupuesto {0}
+By {0}	До {0}	Avant le {0}	Antes del {0}
+Due {0}	Термін {0}	Échéance {0}	Vence el {0}
+was due {0}	мало бути {0}	prévu le {0}	vencía el {0}
+Overdue	Прострочено	En retard	Atrasado
+Coming to {0} of {1}	Прийде на {0} з {1}	Vient à {0} sur {1}	Viene a {0} de {1}
+First dance + {0} songs	Перший танець + {0} пісень	Première danse + {0} chansons	Primer baile + {0} canciones
+in {0} days	за {0} день ‖ за {0} дні ‖ за {0} днів	dans {0} jour ‖ dans {0} jours	en {0} día ‖ en {0} días
+Next: {0} {1}	Далі: {0} {1}	Prochain : {0} {1}	Siguiente: {0} {1}
+Next: {0}	Далі: {0}	Prochain : {0}	Siguiente: {0}
+Showing {0} of {1}. Tap	Показано {0} з {1}. Торкніться	{0} sur {1} affichés. Touchez	Mostrando {0} de {1}. Toca
+See the {0} waiting	Переглянути {0}, на кого чекаємо	Voir les {0} en attente	Ver los {0} pendientes
+Booked so far {0}	Заброньовано на зараз {0}	Réservé à ce jour {0}	Reservado hasta ahora {0}
+Paid so far {0}	Сплачено на зараз {0}	Payé à ce jour {0}	Pagado hasta ahora {0}
+Booked {0} − paid {1}	Заброньовано {0} − сплачено {1}	Réservé {0} − payé {1}	Reservado {0} − pagado {1}
+Budget {0} − booked {1}	Бюджет {0} − заброньовано {1}	Budget {0} − réservé {1}	Presupuesto {0} − reservado {1}
+Reminder copied. Send it to the {0} waiting	Нагадування скопійовано. Надішліть його {0} гостям, на яких чекаємо	Rappel copié. Envoyez-le aux {0} en attente	Recordatorio copiado. Envíalo a los {0} pendientes
+{0} guests added. Undo if it looks wrong	Додано гостей: {0}. Скасуйте, якщо щось не так	{0} invités ajoutés. Annulez si quelque chose ne va pas	{0} invitados añadidos. Deshaz si algo no cuadra
+Add {0} guests	Додати гостей: {0}	Ajouter {0} invités	Añadir {0} invitados
+Add {0} guest	Додати {0} гостя	Ajouter {0} invité	Añadir {0} invitado
+{0} min ago	{0} хв тому	il y a {0} min	hace {0} min
+{0} h ago	{0} год тому	il y a {0} h	hace {0} h
+{0} days ago	{0} день тому ‖ {0} дні тому ‖ {0} днів тому	il y a {0} jour ‖ il y a {0} jours	hace {0} día ‖ hace {0} días
+just now	щойно	à l'instant	ahora mismo
+yesterday	учора	hier	ayer
+Table {0}	Стіл {0}	Table {0}	Mesa {0}
+{0} booked into the budget	{0} внесено в бюджет	{0} ajouté au budget	{0} añadido al presupuesto
+Put it on your save the date, wedding website or a text to guests. {0} guests are still waiting to answer.	Додайте його на save the date, весільний сайт або в повідомлення гостям. Ще не відповіли гостей: {0}.	Mettez-le sur votre save the date, votre site de mariage ou un message aux invités. {0} invités n'ont pas encore répondu.	Ponlo en tu save the date, tu web de boda o un mensaje a los invitados. {0} invitados aún no han respondido.
+Put it on your save the date, wedding website or a text to guests. {0} guest is still waiting to answer.	Додайте його на save the date, весільний сайт або в повідомлення гостям. Ще не відповів {0} гість.	Mettez-le sur votre save the date, votre site de mariage ou un message aux invités. {0} invité n'a pas encore répondu.	Ponlo en tu save the date, tu web de boda o un mensaje a los invitados. {0} invitado aún no ha respondido.
+appear here. {0} idea is waiting in Cards. Your names, date and venue come from Setup.	з'являються тут. Ще {0} ідея чекає в Картках. Імена, дата й локація беруться з Налаштувань.	apparaissent ici. {0} idée attend dans Cartes. Vos prénoms, la date et le lieu viennent de Configuration.	aparecen aquí. {0} idea espera en Tarjetas. Vuestros nombres, fecha y lugar vienen de Configuración.
+appear here. {0} ideas are waiting in Cards. Your names, date and venue come from Setup.	з'являються тут. Ще {0} ідеї чекають у Картках. Імена, дата й локація беруться з Налаштувань.	apparaissent ici. {0} idées attendent dans Cartes. Vos prénoms, la date et le lieu viennent de Configuration.	aparecen aquí. {0} ideas esperan en Tarjetas. Vuestros nombres, fecha y lugar vienen de Configuración.
+appear here. Your names, date and venue come from Setup.	з'являються тут. Імена, дата й локація беруться з Налаштувань.	apparaissent ici. Vos prénoms, la date et le lieu viennent de Configuration.	aparecen aquí. Vuestros nombres, fecha y lugar vienen de Configuración.
+Only dishes marked	Тут з'являються лише страви з позначкою	Seuls les plats marqués	Solo los platos marcados
+# ---------- patterns (re: = regular expression; $1 = caught text as is, {T1} = caught text translated) ----------
+re:^(Good morning|Good afternoon|Good evening), (.+)$	{T1}, $2	{T1}, $2	{T1}, $2
+re:^(.+)['’]s side$	Сторона $1	Côté de $1	Lado de $1
+re:^From (.+)['’]s parents$	Від батьків $1	Des parents de $1	De los padres de $1
+re:^(.+)['’]s parents$	Батьки $1	Parents de $1	Padres de $1
+re:^Change photo for (.+)$	Змінити фото: {T1}	Changer la photo : {T1}	Cambiar foto: {T1}
+re:^Show (.+)$	Показати: {T1}	Afficher : {T1}	Mostrar: {T1}
+re:^New here: (.+)$	Нове: {T1}	Nouveau : {T1}	Nuevo: {T1}
+re:^‹ (.+)$	‹ {T1}	‹ {T1}	‹ {T1}
+re:^(.+) ›$	{T1} ›	{T1} ›	{T1} ›
+re:^Nothing found for “(.*)”\.$	Нічого не знайдено за запитом «$1».	Aucun résultat pour « $1 ».	No se encontró nada para «$1».
+re:^Photo added for (.+)$	Фото додано: $1	Photo ajoutée pour $1	Foto añadida para $1
+re:^Swap places with (.+)$	Помінятися місцями з $1	Échanger de place avec $1	Cambiar de sitio con $1
+re:^RSVP at (.+)$	RSVP: $1	RSVP : $1	RSVP: $1
+re:^(.+)'s RSVP is in your guest list$	Відповідь від $1 уже у вашому списку гостей	La réponse de $1 est dans votre liste d'invités	La respuesta de $1 ya está en tu lista de invitados
+re:^(.+) marked as paid$	$1: позначено сплаченим	$1 marqué comme payé	$1 marcado como pagado
+re:^Fill in (.+) first$	Спершу заповніть поле «{T1}»	Remplissez d'abord : {T1}	Rellena primero: {T1}
+re:^(.+) is on$	{T1}: увімкнено	{T1} : activée	{T1}: activada
+re:^(.+) is switched off$	{T1}: вимкнено	{T1} : désactivée	{T1}: desactivada
+re:^Welcome, (.+) and (.+)! Your plan is set$	Вітаємо, $1 і $2! Ваш план готовий	Bienvenue, $1 et $2 ! Votre plan est prêt	¡Bienvenidos, $1 y $2! Vuestro plan está listo
+re:^(.+) removed, guests are back in the list$	{T1} прибрано, гості повернулися до списку	{T1} retirée, les invités sont de retour dans la liste	{T1} eliminada, los invitados vuelven a la lista
+re:^(.+) is full\. Drop onto a guest to swap places, or tap \+ Chairs above to add a seat$	{T1}: місць немає. Перетягніть на гостя, щоб помінятися, або торкніться «+ Стільці» вище, щоб додати місце	{T1} est complète. Déposez sur un invité pour échanger, ou touchez + Chaises au-dessus pour ajouter une place	{T1} está completa. Suelta sobre un invitado para cambiar de sitio o toca + Sillas arriba para añadir un asiento
+re:^(.+) is back in the list$	$1 знову у списку	$1 est de retour dans la liste	$1 vuelve a la lista
+re:^(.+) added$	$1: додано	$1 ajouté	$1 añadido
+re:^(.+) → (.+)$	$1 → {T2}	$1 → {T2}	$1 → {T2}
+re:^(.+) (\d{1,2}:\d\d [AP]M)$	{T1} {T2}	{T1} {T2}	{T1} {T2}
+re:^Drop to seat at (.+)$	Відпустіть, щоб посадити: {T1}	Relâchez pour placer : {T1}	Suelta para sentar en {T1}
+re:^Take this seat \((.+) goes back to the list\)$	Зайняти це місце ($1 повернеться до списку)	Prendre cette place ($1 retourne dans la liste)	Tomar este asiento ($1 vuelve a la lista)
+re:^Send to (.+)$	Надіслати: {T1}	Envoyer à {T1}	Enviar a {T1}
+re:^Just the (.+) part, ready to paste into a message or email\. You can edit the text here first\.$	Лише частина «{T1}», готова для повідомлення чи листа. Спершу можна змінити текст тут.	Seulement la partie {T1}, prête à coller dans un message ou un e-mail. Vous pouvez d'abord modifier le texte ici.	Solo la parte {T1}, lista para pegar en un mensaje o correo. Puedes editar el texto aquí primero.
+Your whole list, ready to paste into a message or email. You can edit the text here first.	Увесь ваш список, готовий для повідомлення чи листа. Спершу можна змінити текст тут.	Toute votre liste, prête à coller dans un message ou un e-mail. Vous pouvez d'abord modifier le texte ici.	Toda tu lista, lista para pegar en un mensaje o correo. Puedes editar el texto aquí primero.
+your wedding party	ваш почет	votre cortège	tu cortejo
+your DJ	ваш діджей	votre DJ	tu DJ
+your photographer	ваш фотограф	votre photographe	tu fotógrafo
+anyone helping	усі, хто допомагає	ceux qui aident	quien ayude
+# weekdays shown alone
+Mon	Пн	Lun	Lun
+Tue	Вт	Mar	Mar
+Wed	Ср	Mer	Mié
+Thu	Чт	Jeu	Jue
+Fri	Пт	Ven	Vie
+Sat	Сб	Sam	Sáb
+Sun	Нд	Dim	Dom

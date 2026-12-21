@@ -1,0 +1,212 @@
+# ---------- starter texts (flag s): the sample wedding and the lists a new plan starts with ----------
+# Checklist
+Set our budget together	Разом визначити бюджет	Fixer notre budget ensemble	Fijar juntos el presupuesto	s
+Draft the guest list	Скласти чернетку списку гостей	Faire une première liste d'invités	Hacer un borrador de la lista de invitados	s
+Book the venue	Забронювати локацію	Réserver le lieu	Reservar el lugar	s
+Hire a day-of coordinator	Найняти координатора на день весілля	Engager une coordinatrice du jour J	Contratar a un coordinador para el día	s
+Book the photographer	Забронювати фотографа	Réserver le photographe	Reservar al fotógrafo	s
+Book the caterer	Забронювати кейтеринг	Réserver le traiteur	Reservar el catering	s
+Engagement photos	Фотосесія заручин	Photos de fiançailles	Fotos de compromiso	s
+Launch our wedding website	Запустити весільний сайт	Lancer notre site de mariage	Lanzar nuestra web de boda	s
+Book the florist	Забронювати флориста	Réserver le fleuriste	Reservar la floristería	s
+Book the band	Забронювати гурт	Réserver le groupe	Reservar la banda	s
+Find the dress and veil	Знайти сукню та фату	Trouver la robe et le voile	Encontrar el vestido y el velo	s
+Send save-the-dates	Надіслати save the date	Envoyer les save the date	Enviar los save the date	s
+Book hair and makeup	Забронювати зачіску та макіяж	Réserver coiffure et maquillage	Reservar peluquería y maquillaje	s
+Cake tasting	Дегустація торта	Dégustation du gâteau	Prueba de la tarta	s
+Plan the honeymoon	Спланувати медовий місяць	Organiser la lune de miel	Planificar la luna de miel	s
+Book the officiant	Забронювати ведучого церемонії	Réserver l'officiant	Reservar al oficiante	s
+Suits and tuxedos for the wedding party	Костюми для почту	Costumes pour le cortège	Trajes para el cortejo	s
+Book the rehearsal dinner	Забронювати вечерю після репетиції	Réserver le dîner de répétition	Reservar la cena de ensayo	s
+Create our registry	Скласти список побажань	Créer notre liste de mariage	Crear nuestra lista de bodas	s
+Order invitations	Замовити запрошення	Commander les faire-part	Encargar las invitaciones	s
+Book guest transport	Забронювати трансфер для гостей	Réserver le transport des invités	Reservar el transporte de invitados	s
+Choose wedding bands	Обрати обручки	Choisir les alliances	Elegir las alianzas	s
+Final menu tasting	Фінальна дегустація меню	Dégustation finale du menu	Prueba final del menú	s
+Write our vows	Написати обітниці	Écrire nos vœux	Escribir nuestros votos	s
+Mail invitations	Розіслати запрошення	Envoyer les faire-part	Enviar las invitaciones	s
+First dress fitting	Перша примірка сукні	Premier essayage de la robe	Primera prueba del vestido	s
+Chase missing RSVPs	Нагадати тим, хто не відповів	Relancer les réponses manquantes	Recordar a quien no ha respondido	s
+Final seating plan	Остаточна розсадка	Plan de table final	Plano de mesas final	s
+Marriage license	Документи для реєстрації шлюбу	Dossier de mariage à la mairie	Licencia de matrimonio	s
+Pack for the honeymoon	Спакуватися на медовий місяць	Faire les valises pour la lune de miel	Hacer la maleta de la luna de miel	s
+# Timeline
+Hair, makeup and the veil	Зачіска, макіяж і фата	Coiffure, maquillage et voile	Peluquería, maquillaje y velo	s
+Bridal suite	Кімната нареченої	Suite de la mariée	Suite nupcial	s
+Getting dressed	Одягаємось	Habillage	Vestirse	s
+Photographer captures the details	Фотограф знімає деталі	Le photographe capte les détails	El fotógrafo capta los detalles	s
+First look	Перша зустріч	First look	Primer encuentro	s
+The garden courtyard	Внутрішній дворик із садом	La cour du jardin	El patio del jardín	s
+Wedding party portraits	Портрети з почтом	Portraits avec le cortège	Retratos con el cortejo	s
+Grand staircase	Парадні сходи	Grand escalier	Escalera principal	s
+Guests arrive	Прибуття гостей	Arrivée des invités	Llegada de los invitados	s
+Champagne in the foyer	Шампанське у фоє	Champagne dans le hall	Champán en el vestíbulo	s
+Ceremony	Церемонія	Cérémonie	Ceremonia	s
+Reception	Банкет	Réception	Banquete	s
+The Magnolia Room	Зала «Магнолія»	Le salon Magnolia	El salón Magnolia	s
+Cocktail hour	Фуршет	Cocktail	Hora del cóctel	s
+Terrace, string quartet	Тераса, струнний квартет	Terrasse, quatuor à cordes	Terraza, cuarteto de cuerda	s
+Grand entrance and first dance	Вихід молодят і перший танець	Entrée des mariés et première danse	Entrada de los novios y primer baile	s
+Ballroom	Бальна зала	Salle de bal	Salón de baile	s
+Dinner by candlelight	Вечеря при свічках	Dîner aux chandelles	Cena a la luz de las velas	s
+Three courses	Три подачі	Trois plats	Tres platos	s
+Toasts and cake	Тости й торт	Discours et gâteau	Brindis y tarta	s
+Maid of honor and best man	Головна подружка та дружба	Demoiselle d'honneur et témoin	Dama de honor y padrino	s
+Dancing	Танці	Danse	Baile	s
+Sparkler send-off	Проводи з бенгальськими вогнями	Sortie sous les cierges magiques	Despedida con bengalas	s
+Front steps	Головний вхід	Marches de l'entrée	Escalinata de entrada	s
+# RSVP questions and answers
+Will you need a shuttle from the hotel?	Чи потрібен вам трансфер із готелю?	Aurez-vous besoin d'une navette depuis l'hôtel ?	¿Necesitarás traslado desde el hotel?	s
+Which hotel are you staying at?	У якому готелі ви зупинитесь?	Dans quel hôtel logez-vous ?	¿En qué hotel te alojas?	s
+Somewhere else	Деінде	Ailleurs	En otro sitio	s
+Meal	Страва	Repas	Plato	s
+Dietary needs	Харчові потреби	Régimes alimentaires	Necesidades alimentarias	s
+Which events?	На які події?	Quels événements ?	¿Qué eventos?	s
+Plus-one name	Ім'я супутника	Nom de l'accompagnant	Nombre del acompañante	s
+A song that will get you dancing	Пісня, під яку ви точно затанцюєте	Une chanson qui vous fera danser	Una canción que te haga bailar	s
+A note to the couple	Кілька слів для пари	Un mot pour les mariés	Unas palabras para los novios	s
+Filet	Філе міньйон	Filet de bœuf	Solomillo	s
+Sea bass	Сибас	Bar	Lubina	s
+Risotto	Різото	Risotto	Risotto	s
+Kids meal	Дитяче меню	Menu enfant	Menú infantil	s
+Gluten free	Без глютену	Sans gluten	Sin gluten	s
+Vegan	Веганське	Végan	Vegano	s
+Vegetarian	Вегетаріанське	Végétarien	Vegetariano	s
+Nut allergy	Алергія на горіхи	Allergie aux noix	Alergia a los frutos secos	s
+Dairy free	Без лактози	Sans lactose	Sin lactosa	s
+Can't wait to celebrate you both!	Не можемо дочекатися, щоб відсвяткувати з вами!	Trop hâte de vous célébrer tous les deux !	¡Qué ganas de celebrarlo con vosotros!	s
+So sorry we'll miss it. Sending love.	Шкода, що не зможемо бути. Обіймаємо!	Désolés de le manquer. Plein d'amour.	Sentimos mucho no poder ir. Os mandamos cariño.	s
+# Appointments
+Dress fitting	Примірка сукні	Essayage de la robe	Prueba del vestido	s
+Venue walkthrough	Огляд локації	Visite du lieu	Visita al lugar	s
+# Priorities
+Food and drinks	Їжа та напої	Repas et boissons	Comida y bebida	s
+Photos and video	Фото та відео	Photos et vidéo	Fotos y vídeo	s
+Music and dancing	Музика й танці	Musique et danse	Música y baile	s
+The venue	Локація	Le lieu	El lugar	s
+Flowers and decor	Квіти та декор	Fleurs et décoration	Flores y decoración	s
+The dress and suits	Сукня та костюми	La robe et les costumes	El vestido y los trajes	s
+Guest experience	Враження гостей	L'expérience des invités	La experiencia de los invitados	s
+The honeymoon	Медовий місяць	La lune de miel	La luna de miel	s
+# Venues, food, decor, attire
+Ballroom + courtyard for the first look.	Бальна зала + дворик для першої зустрічі.	Salle de bal + cour pour le first look.	Salón de baile + patio para el primer encuentro.	s
+Olive tree arch, outdoor only.	Арка з оливкових гілок, лише надворі.	Arche d'olivier, seulement en extérieur.	Arco de olivo, solo al aire libre.	s
+Water views, needs a tent plan B.	Вид на воду, потрібен намет на випадок дощу.	Vue sur l'eau, prévoir une tente en plan B.	Vistas al agua, hace falta una carpa de plan B.	s
+Crab cakes with remoulade	Крабові котлетки з соусом ремулад	Croquettes de crabe, sauce rémoulade	Pastelitos de cangrejo con remoulade	s
+Lowcountry blue crab, lemon, chives	Блакитний краб, лимон, шніт-цибуля	Crabe bleu, citron, ciboulette	Cangrejo azul, limón, cebollino	s
+Burrata and heirloom tomato	Бурата з фермерськими томатами	Burrata et tomates anciennes	Burrata con tomate de huerta	s
+Basil oil, sea salt, grilled sourdough	Олія з базиліком, морська сіль, грильований хліб	Huile de basilic, sel de mer, pain au levain grillé	Aceite de albahaca, sal marina, pan de masa madre a la brasa	s
+Filet mignon, red wine jus	Філе міньйон із соусом з червоного вина	Filet mignon, jus au vin rouge	Solomillo con jugo de vino tinto	s
+Potato gratin, charred green beans	Картопляний гратен, запечена зелена квасоля	Gratin de pommes de terre, haricots verts grillés	Gratén de patata, judías verdes a la brasa	s
+Seared sea bass, lemon butter	Обсмажений сибас, лимонне масло	Bar saisi, beurre citronné	Lubina marcada, mantequilla de limón	s
+Herbed rice, spring asparagus	Рис із травами, весняна спаржа	Riz aux herbes, asperges de printemps	Arroz con hierbas, espárragos de temporada	s
+Wild mushroom risotto	Різото з лісовими грибами	Risotto aux champignons des bois	Risotto de setas silvestres	s
+Parmesan, thyme, truffle oil (vegetarian)	Пармезан, чебрець, трюфельна олія (вегетаріанське)	Parmesan, thym, huile de truffe (végétarien)	Parmesano, tomillo, aceite de trufa (vegetariano)	s
+Three-tier lemon elderflower cake	Триярусний лимонний торт із бузиною	Gâteau trois étages citron et sureau	Tarta de tres pisos de limón y flor de saúco	s
+Vanilla buttercream, fresh berries	Ванільний крем, свіжі ягоди	Crème au beurre vanille, fruits rouges frais	Crema de mantequilla de vainilla, frutos rojos	s
+Signature cocktail: The Magnolia	Фірмовий коктейль «Магнолія»	Cocktail signature : The Magnolia	Cóctel de la casa: The Magnolia	s
+Gin, elderflower, lemon, sparkling wine	Джин, бузина, лимон, ігристе вино	Gin, sureau, citron, vin pétillant	Ginebra, flor de saúco, limón, espumoso	s
+Wine and beer, 4 hours	Вино та пиво, 4 години	Vin et bière, 4 heures	Vino y cerveza, 4 horas	s
+Red, white, rosé and local craft beer	Червоне, біле, рожеве та місцеве крафтове пиво	Rouge, blanc, rosé et bière artisanale locale	Tinto, blanco, rosado y cerveza artesana local	s
+Olive tree arch	Арка з оливкових гілок	Arche d'olivier	Arco de olivo	s
+Taper candles + ivory roses	Високі свічки + троянди кольору айворі	Bougies fines + roses ivoire	Velas altas + rosas marfil	s
+Letterpress place cards	Картки розсадки з тисненням	Marque-places en typographie	Tarjetas de mesa en letterpress	s
+Champagne tower	Піраміда з шампанського	Fontaine de champagne	Torre de champán	s
+Wedding dress	Весільна сукня	Robe de mariée	Vestido de novia	s
+Cathedral veil	Довга фата	Voile cathédrale	Velo catedral	s
+Black tuxedo	Чорний смокінг	Smoking noir	Esmoquin negro	s
+Satin heels	Атласні туфлі	Escarpins en satin	Tacones de satén	s
+Online	Онлайн	En ligne	En línea	s
+# Contacts, vendors, wedding party
+Venue coordinator	Координатор локації	Coordinatrice du lieu	Coordinadora del lugar	s
+Photographer	Фотограф	Photographe	Fotógrafo	s
+Florist	Флорист	Fleuriste	Florista	s
+Caterer	Кейтеринг	Traiteur	Catering	s
+Band & DJ	Гурт і діджей	Groupe et DJ	Banda y DJ	s
+Officiant	Ведучий церемонії	Officiant	Oficiante	s
+10 hours, 2 shooters	10 годин, 2 фотографи	10 heures, 2 photographes	10 horas, 2 fotógrafos	s
+Arch, 12 centerpieces	Арка, 12 композицій на столи	Arche, 12 centres de table	Arco, 12 centros de mesa	s
+Tasting Jan 9	Дегустація 9 січня	Dégustation le 9 janvier	Prueba el 9 de enero	s
+Letterpress suite	Поліграфія з тисненням	Papeterie en typographie	Papelería en letterpress	s
+Dress, veil, heels	Сукня, фата, туфлі	Robe, voile, escarpins	Vestido, velo, tacones	s
+6-piece band, 4 hours	Гурт із 6 музикантів, 4 години	Groupe de 6 musiciens, 4 heures	Banda de 6 músicos, 4 horas	s
+Ivory silk gown, cathedral lace veil	Шовкова сукня айворі, довга мереживна фата	Robe en soie ivoire, voile cathédrale en dentelle	Vestido de seda marfil, velo catedral de encaje	s
+Black tux, sage pocket square	Чорний смокінг, шавлієва хусточка	Smoking noir, pochette sauge	Esmoquin negro, pañuelo verde salvia	s
+Sage satin, long	Довга атласна сукня кольору шавлії	Satin sauge, long	Satén verde salvia, largo	s
+Black tux	Чорний смокінг	Smoking noir	Esmoquin negro	s
+Dusty blue, midi	Пильно-блакитна, міді	Bleu poudré, midi	Azul empolvado, midi	s
+Charcoal suit	Костюм кольору графіт	Costume anthracite	Traje gris marengo	s
+Ivory tulle, sage sash	Фатин айворі, шавлієвий пояс	Tulle ivoire, ceinture sauge	Tul marfil, fajín verde salvia	s
+Mini black tux	Маленький чорний смокінг	Mini smoking noir	Mini esmoquin negro	s
+Parent: (843) 555-0181	Батьки: (843) 555-0181	Parent : (843) 555-0181	Padres: (843) 555-0181	s
+Parent: (843) 555-0182	Батьки: (843) 555-0182	Parent : (843) 555-0182	Padres: (843) 555-0182	s
+# Travel, payments, honeymoon
+Guest shuttle	Трансфер для гостей	Navette des invités	Traslado de invitados	s
+4:15 PM from both hotels	16:15 від обох готелів	16 h 15 depuis les deux hôtels	16:15 desde ambos hoteles	s
+Second deposit	Другий завдаток	Deuxième acompte	Segundo anticipo	s
+Catering deposit	Завдаток за кейтеринг	Acompte traiteur	Anticipo del catering	s
+Photo & film, 2nd	Фото та відео, 2-й платіж	Photo et vidéo, 2e versement	Foto y vídeo, 2.º pago	s
+Florist balance	Решта оплати флористу	Solde du fleuriste	Saldo de la floristería	s
+First deposit	Перший завдаток	Premier acompte	Primer anticipo	s
+Dress	Сукня	Robe	Vestido	s
+CHS to Naples, round trip x2	Чарлстон–Неаполь, туди й назад ×2	Charleston–Naples, aller-retour ×2	Charleston–Nápoles, ida y vuelta ×2	s
+Positano, 5 nights	Позітано, 5 ночей	Positano, 5 nuits	Positano, 5 noches	s
+Ravello, 4 nights	Равелло, 4 ночі	Ravello, 4 nuits	Ravello, 4 noches	s
+Private boat to Capri	Приватний човен на Капрі	Bateau privé pour Capri	Barco privado a Capri	s
+Dinners and cafés	Вечері та кав'ярні	Dîners et cafés	Cenas y cafés	s
+# Itinerary and events
+Rehearsal	Репетиція	Répétition	Ensayo	s
+Rehearsal dinner	Вечеря після репетиції	Dîner de répétition	Cena de ensayo	s
+Welcome drinks	Вітальні напої	Apéritif d'accueil	Copa de bienvenida	s
+Farewell brunch	Прощальний бранч	Brunch d'au revoir	Brunch de despedida	s
+The Harbor Inn rooftop	Дах готелю The Harbor Inn	Le rooftop du Harbor Inn	La azotea del Harbor Inn	s
+Rosewood Hall courtyard	Дворик Rosewood Hall	Cour de Rosewood Hall	Patio de Rosewood Hall	s
+Rosewood Hall ballroom	Бальна зала Rosewood Hall	Salle de bal de Rosewood Hall	Salón de baile de Rosewood Hall	s
+Rosewood Hall, garden	Rosewood Hall, сад	Rosewood Hall, jardin	Rosewood Hall, jardín	s
+Rosewood Hall, ballroom	Rosewood Hall, бальна зала	Rosewood Hall, salle de bal	Rosewood Hall, salón de baile	s
+Harbor Hotel terrace	Тераса Harbor Hotel	Terrasse du Harbor Hotel	Terraza del Harbor Hotel	s
+# Shot list
+First look in the courtyard	Перша зустріч у дворику	First look dans la cour	Primer encuentro en el patio	s
+Veil lift by candlelight	Піднята фата при свічках	Voile levé à la lueur des bougies	Velo levantado a la luz de las velas	s
+Walking with the veil flowing	Прогулянка з фатою на вітрі	Marche avec le voile au vent	Caminando con el velo al viento	s
+Ava with her parents	Ava з батьками	Ava avec ses parents	Ava con sus padres	s
+Both families together	Обидві родини разом	Les deux familles réunies	Las dos familias juntas	s
+Bridesmaids from behind, bouquets	Подружки зі спини, букети	Demoiselles d'honneur de dos, bouquets	Damas de honor de espaldas, ramos	s
+Rings on the invitation	Обручки на запрошенні	Alliances sur le faire-part	Anillos sobre la invitación	s
+Champagne toast close-up	Келихи з шампанським крупним планом	Toast au champagne en gros plan	Brindis con champán en primer plano	s
+# Packing list
+Vows (printed)	Обітниці (роздруковані)	Vœux (imprimés)	Votos (impresos)	s
+Phone chargers	Зарядки для телефонів	Chargeurs de téléphone	Cargadores del móvil	s
+Passports	Паспорти	Passeports	Pasaportes	s
+Swimsuits and linen	Купальники та льняний одяг	Maillots de bain et lin	Bañadores y ropa de lino	s
+Veil and hair pins	Фата та шпильки	Voile et épingles à cheveux	Velo y horquillas	s
+Flats for dancing	Балетки для танців	Ballerines pour danser	Bailarinas para bailar	s
+Sewing kit and safety pins	Набір для шиття та англійські шпильки	Kit de couture et épingles à nourrice	Costurero e imperdibles	s
+Rings	Обручки	Alliances	Anillos	s
+Cufflinks and watch	Запонки та годинник	Boutons de manchette et montre	Gemelos y reloj	s
+Adapters for Italy	Перехідники для Італії	Adaptateurs pour l'Italie	Adaptadores para Italia	s
+Matching robes	Однакові халатики	Peignoirs assortis	Batas a juego	s
+Steamer for the dresses	Відпарювач для суконь	Défroisseur pour les robes	Vaporizador para los vestidos	s
+Lipstick, blotting papers, tissues	Помада, матувальні серветки, хусточки	Rouge à lèvres, papiers matifiants, mouchoirs	Pintalabios, papel matificante, pañuelos	s
+Boutonnieres	Бутоньєрки	Boutonnières	Prendidos	s
+Matching socks	Однакові шкарпетки	Chaussettes assorties	Calcetines a juego	s
+Lint roller	Ролик для одягу	Rouleau anti-peluches	Rodillo quitapelusas	s
+Envelopes for vendor tips	Конверти з чайовими для підрядників	Enveloppes pour les pourboires	Sobres para las propinas	s
+Reading glasses for the toasts	Окуляри для читання тостів	Lunettes de lecture pour les discours	Gafas de lectura para los brindis	s
+Ring pillow and flower basket	Подушечка для обручок і кошик із квітами	Coussin d'alliances et panier de fleurs	Cojín de anillos y cesta de flores	s
+Snacks and a change of clothes	Перекус і змінний одяг	En-cas et vêtements de rechange	Tentempiés y ropa de cambio	s
+# Gifts
+Le Creuset dutch oven	Чавунна каструля Le Creuset	Cocotte Le Creuset	Cocotte Le Creuset	s
+Honeymoon fund	Внесок на медовий місяць	Cagnotte lune de miel	Fondo para la luna de miel	s
+Linen bedding set	Комплект лляної постільної білизни	Parure de lit en lin	Juego de cama de lino	s
+Espresso machine	Еспресо-машина	Machine à expresso	Cafetera espresso	s
+Cash	Гроші	Espèces	Efectivo	s
+Aunt Carol	Тітка Керол	Tante Carol	Tía Carol	s
+# Our story
+How we met	Як ми познайомились	Notre rencontre	Cómo nos conocimos	s
+First date	Перше побачення	Premier rendez-vous	Primera cita	s
+The proposal	Пропозиція	La demande	La pedida	s
+Fall 2021	Осінь 2021	Automne 2021	Otoño de 2021	s
+A rainy book fair in Charleston, and one umbrella between two strangers.	Дощовий книжковий ярмарок у Чарлстоні й одна парасолька на двох незнайомців.	Un salon du livre pluvieux à Charleston, et un seul parapluie pour deux inconnus.	Una feria del libro lluviosa en Charleston y un paraguas para dos desconocidos.	s
+Oysters on the harbor, then a walk that went on until midnight.	Устриці в гавані, а потім прогулянка до самої півночі.	Des huîtres sur le port, puis une balade jusqu'à minuit.	Ostras en el puerto y luego un paseo que duró hasta medianoche.	s
+Sunrise on Sullivan’s Island. He forgot the speech, she said yes anyway.	Світанок на острові Салліванс. Він забув промову, а вона все одно сказала «так».	Lever de soleil sur Sullivan's Island. Il a oublié son discours, elle a dit oui quand même.	Amanecer en Sullivan's Island. Él olvidó el discurso y ella dijo que sí igualmente.	s
