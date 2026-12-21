@@ -1,4 +1,4 @@
--- The Wedding Edit 1.1: shared plans.
+-- The Wedding Edit 1.1: shared plans, and several weddings per account (for wedding planners).
 -- The plan owner invites people by email (a partner, a wedding planner, family). Each person signs in
 -- with their own email on their own devices and edits the same plan. Invited people need no access code.
 -- Run once in Supabase > SQL Editor, after 20261205190000_wedding_rsvp.sql. Safe to run again.
@@ -43,7 +43,8 @@ declare v_email text := lower(trim(coalesce(p_email, '')));
         v_me text := lower(coalesce(auth.jwt() ->> 'email', ''));
 begin
   if auth.uid() is null then return 'denied'; end if;
-  if not exists (select 1 from public.user_products where user_id = auth.uid() and product = p_product) then return 'denied'; end if;
+  if not exists (select 1 from public.user_products where user_id = auth.uid() and product = split_part(p_product, '#', 1)) then return 'denied'; end if;
+  if not exists (select 1 from public.planners where user_id = auth.uid() and product = p_product) then return 'denied'; end if;
   if v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or length(v_email) > 254 then return 'bad-email'; end if;
   if v_email = v_me then return 'self'; end if;
   if exists (select 1 from public.plan_members where owner = auth.uid() and product = p_product and email = v_email) then return 'exists'; end if;
@@ -78,16 +79,29 @@ create policy "Members read shared planner" on public.planners for select to aut
 create policy "Members update shared planner" on public.planners for update to authenticated
   using (public.is_plan_member(user_id, product)) with check (public.is_plan_member(user_id, product));
 
--- 5. Members keep the RSVP page up to date and see guests' replies.
+-- 5. Each RSVP page belongs to one wedding. Members keep it up to date and see that wedding's replies.
+alter table public.rsvp_pages add column if not exists product text not null default 'wedding-planner';
 drop policy if exists "RSVP pages: members"          on public.rsvp_pages;
 drop policy if exists "RSVP replies: members read"   on public.rsvp_replies;
 drop policy if exists "RSVP replies: members delete" on public.rsvp_replies;
 create policy "RSVP pages: members" on public.rsvp_pages for all to authenticated
-  using (public.is_plan_member(owner, 'wedding-planner')) with check (public.is_plan_member(owner, 'wedding-planner'));
+  using (public.is_plan_member(owner, product)) with check (public.is_plan_member(owner, product));
 create policy "RSVP replies: members read" on public.rsvp_replies for select to authenticated
-  using (public.is_plan_member(owner, 'wedding-planner'));
+  using (exists (select 1 from public.rsvp_pages p where p.code = rsvp_replies.code and public.is_plan_member(p.owner, p.product)));
 create policy "RSVP replies: members delete" on public.rsvp_replies for delete to authenticated
-  using (public.is_plan_member(owner, 'wedding-planner'));
+  using (exists (select 1 from public.rsvp_pages p where p.code = rsvp_replies.code and public.is_plan_member(p.owner, p.product)));
+
+-- 5b. Wedding planners: more weddings on one account. Extra weddings are saved as product 'wedding-planner#<id>'
+--     and need The Wedding Edit unlocked on the account. (The first wedding keeps using 'wedding-planner'.)
+drop policy if exists "Create extra wedding plan" on public.planners;
+drop policy if exists "Update extra wedding plan" on public.planners;
+create policy "Create extra wedding plan" on public.planners for insert to authenticated
+  with check (auth.uid() = user_id and product ~ '^wedding-planner#[a-z0-9]{6}$'
+              and exists (select 1 from public.user_products up where up.user_id = auth.uid() and up.product = 'wedding-planner'));
+create policy "Update extra wedding plan" on public.planners for update to authenticated
+  using (auth.uid() = user_id and product ~ '^wedding-planner#[a-z0-9]{6}$')
+  with check (auth.uid() = user_id and product ~ '^wedding-planner#[a-z0-9]{6}$'
+              and exists (select 1 from public.user_products up where up.user_id = auth.uid() and up.product = 'wedding-planner'));
 
 -- 6. Invited people can create an account without an access code (only with the exact invited email).
 create or replace function public.enforce_access_code()

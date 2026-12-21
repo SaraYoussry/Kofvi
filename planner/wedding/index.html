@@ -1462,7 +1462,9 @@ const KCFG=window.KOFVI_CONFIG||{};
 const KCLOUD=!!(KCFG.supabaseUrl&&KCFG.supabaseKey&&window.supabase)&&!/[?&]demo\b/.test(location.search);
 let KSB=null,KUSER=null,KGRANT=false,KPULL=false,KPT=null,KSYNC='',KEMAIL='',KRSVPJ='';
 /* shared plans (1.1): KPLAN = whose plan is open (owner id); KBT/KBJ = the server copy we last saw (for safe merging) */
-let KPLAN=null,KPROD=false,KPLANS=[],KALLM=[],KMEM=[],KBT='',KBJ='',KPUSHING=false,KSHAREOK=true,KJOINED=0,KINV=null,KTICK=0,KDOWN=false;
+/* A plan is an owner + a product row: 'wedding-planner' (their first wedding) or 'wedding-planner#xxxxxx' (more weddings, for wedding planners).
+   KPLAN is its key: the owner id for the first wedding (as in 1.0), owner|product for the others. */
+let KPO=null,KPP='wedding-planner',KPLAN=null,KPROD=false,KPLANS=[],KALLM=[],KMEM=[],KBT='',KBJ='',KPUSHING=false,KSHAREOK=true,KJOINED=0,KINV=null,KTICK=0,KDOWN=false;
 const KAPPV='1.1';
 const KBASE='https://kofvi.com/planner/wedding/';
 {const st=document.createElement('style');st.textContent=`
@@ -1492,7 +1494,9 @@ window.__kAcct=()=>kAcctLine();
 const kAcctLine=()=>{if(!KCLOUD||!KUSER)return '';const t={saving:'Saving…',synced:KPLAN&&(!kOwn()||KMEM.some(m=>m.member))?'Saved for everyone on this plan':'Saved to your account',offline:'Offline. Saved on this device',error:"Couldn't save. Trying again soon"}[KSYNC]||'Saved to your account';return `<a id="kAcct" class="kacct ${KSYNC}" href="#setup"><i></i><span>${t}</span></a>`};
 /* the account layer changes a few bookkeeping fields: keep undo's baseline in step so this never reads as the buyer's own change */
 const kKeep=()=>{const j=JSON.stringify(S);LAST=j;try{localStorage.setItem(K,j)}catch(e){}};
-const kOwn=()=>!!(KUSER&&KPLAN&&KPLAN===KUSER.id);
+const kKey=(o,pr)=>!pr||pr===KPRODUCT?o:o+'|'+pr;
+const kSetPlan=k=>{KPLAN=k||null;const i=k?k.indexOf('|'):-1;KPO=k?(i<0?k:k.slice(0,i)):null;KPP=i<0?KPRODUCT:k.slice(i+1)};
+const kOwn=()=>!!(KUSER&&KPO&&KPO===KUSER.id);
 const kShared=()=>KMEM.length>0||!kOwn();
 const kWho=e=>{const m=KALLM.find(x=>x.email===String(e||'').toLowerCase()&&x.name);return m?m.name.split(/[ ,]/)[0]:String(e||'Someone').split('@')[0]};
 /* ---- safe merging when two people edit at once ----
@@ -1523,7 +1527,7 @@ addEventListener('pointerdown',()=>{KDOWN=true},true);addEventListener('pointeru
 function kApply(obj){S=obj;S._uid=KPLAN;const j=JSON.stringify(S);LAST=j;try{localStorage.setItem(K,j)}catch(e){}applyS();UND.length=0;try{$('#undo').classList.remove('on')}catch(e){}
   if(P.selT&&!(S.tables||[]).some(t=>t.id===P.selT))P.selT=null;render()}
 /* fetch the server copy and merge it with ours. Returns true (we still have changes to save), false (all in sync), 'busy', 'gone' or 'error'. */
-async function kRefresh(quiet){const {data,error}=await KSB.from('planners').select('data,updated_at').eq('user_id',KPLAN).eq('product',KPRODUCT).maybeSingle();
+async function kRefresh(quiet){const {data,error}=await KSB.from('planners').select('data,updated_at').eq('user_id',KPO).eq('product',KPP).maybeSingle();
   if(error)return 'error';if(!data||!data.data)return 'gone';if(data.updated_at===KBT)return kStrip(S)!==KBJ&&KBJ?true:false;if(kBusy())return 'busy';
   const r=data.data,base=KBJ?JSON.parse(KBJ):r,before=kStrip(S),m=kMergeTop(base,S,r);kBase(data.updated_at,r);
   const need=kStrip(m)!==kStrip(r);if(kStrip(m)!==before){kApply(m);if(!quiet&&r._by&&KUSER&&r._by!==KUSER.email)toast(kWho(r._by)+' updated the plan')}else{S._uid=KPLAN;kKeep()}
@@ -1531,8 +1535,8 @@ async function kRefresh(quiet){const {data,error}=await KSB.from('planners').sel
 window.__kofviPush=()=>{if(!KCLOUD||!KSB||!KUSER||KPULL||!KGRANT||!KPLAN)return;kSet('saving');clearTimeout(KPT);KPT=setTimeout(()=>kPushNow(0),1500)};
 async function kPushNow(n){KPT=null;if(KPUSHING){KPT=setTimeout(()=>kPushNow(n),700);return}KPUSHING=true;let again=false;
   try{const t=new Date().toISOString();S._uid=KPLAN;S._by=(KUSER&&KUSER.email)||'';kKeep();let res;
-    if(KBT)res=await KSB.from('planners').update({data:S,updated_at:t}).eq('user_id',KPLAN).eq('product',KPRODUCT).eq('updated_at',KBT).select('updated_at');
-    else if(kOwn())res=await KSB.from('planners').upsert({user_id:KPLAN,product:KPRODUCT,data:S,updated_at:t},{onConflict:'user_id,product'}).select('updated_at');
+    if(KBT)res=await KSB.from('planners').update({data:S,updated_at:t}).eq('user_id',KPO).eq('product',KPP).eq('updated_at',KBT).select('updated_at');
+    else if(kOwn())res=await KSB.from('planners').upsert({user_id:KPO,product:KPP,data:S,updated_at:t},{onConflict:'user_id,product'}).select('updated_at');
     else res={data:[]};
     if(res.error){kSet(navigator.onLine?'error':'offline');if(navigator.onLine)KPT=setTimeout(()=>kPushNow(0),15000);return}
     if(res.data&&res.data.length){kBase(res.data[0].updated_at,S);S._t=Date.parse(KBT);kKeep();kSet('synced');kRsvpPublish();return}
@@ -1544,7 +1548,7 @@ async function kPushNow(n){KPT=null;if(KPUSHING){KPT=setTimeout(()=>kPushNow(n),
   if(again)kPushNow(n+1)}
 window.__kofviFlush=async()=>{if(KPT){clearTimeout(KPT);await kPushNow(0)}let i=0;while(KPUSHING&&i++<40)await new Promise(r=>setTimeout(r,150))};
 async function kPull(){if(!KSB||!KUSER||!KGRANT||!KPLAN)return;KPULL=true;let push=false;
-  try{const {data,error}=await KSB.from('planners').select('data,updated_at').eq('user_id',KPLAN).eq('product',KPRODUCT).maybeSingle();
+  try{const {data,error}=await KSB.from('planners').select('data,updated_at').eq('user_id',KPO).eq('product',KPP).maybeSingle();
     if(error){kSet(navigator.onLine?'error':'offline');return}
     if(data&&data.data&&data.data.std){const rt=Date.parse(data.updated_at),r=data.data;
       if(S._uid===KPLAN){/* our copy of this plan: merge, so changes made offline are kept */const base=kLoadBase()?JSON.parse(KBJ):(S._t>=rt?r:JSON.parse(JSON.stringify(S)));
@@ -1552,38 +1556,42 @@ async function kPull(){if(!KSB||!KUSER||!KGRANT||!KPLAN)return;KPULL=true;let pu
       else{const d=JSON.parse(JSON.stringify(r));KLOCAL.forEach(k=>{if(k in S)d[k]=S[k];else delete d[k]});d._uid=KPLAN;kBase(data.updated_at,r);kApply(d)}
       S._t=rt;kKeep()}
     else if(!kOwn()){KGRANT=false;kNotReady();return}
-    else if(S._uid!==KUSER.id){/* a brand-new account: start from a clean plan, not whatever this device had */let f='';try{f=localStorage.getItem('kofvi-wed-fresh')}catch(e){}
-      if(f!==KUSER.id&&(S.seen||S._uid)){try{localStorage.removeItem(K);localStorage.setItem('kofvi-wed-fresh',KUSER.id)}catch(e){}location.reload();return}
-      S._uid=KUSER.id;KBT='';KPULL=false;window.__kofviPush()}
+    else if(S._uid!==KPLAN){/* a brand-new account or a new wedding: start from a clean plan, not whatever this device had */let f='';try{f=localStorage.getItem('kofvi-wed-fresh')}catch(e){}
+      if(f!==KPLAN&&(S.seen||S._uid)){try{localStorage.removeItem(K);localStorage.setItem('kofvi-wed-fresh',KPLAN)}catch(e){}location.reload();return}
+      S._uid=KPLAN;KBT='';KPULL=false;window.__kofviPush()}
     kSet('synced')}finally{KPULL=false}
   if(push)window.__kofviPush()}
 /* live updates: while a plan is shared, check for other people's changes every few seconds */
 async function kPoll(){if(!KUSER||!KGRANT||!KPLAN||document.hidden||KPT||KPUSHING||KPULL)return;KTICK++;
   if(KTICK%6===0||!kShared()||location.hash==='#setup')await kLoadPlans(true);if(!kShared())return;
-  const {data,error}=await KSB.from('planners').select('updated_at').eq('user_id',KPLAN).eq('product',KPRODUCT).maybeSingle();if(error)return;if(!data)return kLost();
+  const {data,error}=await KSB.from('planners').select('updated_at').eq('user_id',KPO).eq('product',KPP).maybeSingle();if(error)return;if(!data)return kLost();
   if(data.updated_at!==KBT){const r=await kRefresh();if(r===true)window.__kofviPush();else if(r==='gone')kLost();if(r!=='busy')kRsvpPull()}}
 /* ---- shared plans: who is on which plan ---- */
 async function kLoadPlans(quiet){if(!KSHAREOK&&quiet)return;let j=0;try{const r=await KSB.rpc('plan_join');if(r.error){KSHAREOK=false}else{KSHAREOK=true;j=r.data||0}}catch(e){KSHAREOK=false}
-  if(!KSHAREOK){KALLM=[];KMEM=[];KPLANS=KPROD?[{owner:KUSER.id,mine:true}]:[];return 0}
-  const {data:m,error}=await KSB.from('plan_members').select('owner,email,name,owner_email,member,invited_at,joined_at').eq('product',KPRODUCT).order('invited_at',{ascending:true});
+  if(!KSHAREOK){KALLM=[];KMEM=[];KPLANS=KPROD?[{key:KUSER.id,owner:KUSER.id,product:KPRODUCT,mine:true}]:[];return 0}
+  const {data:m,error}=await KSB.from('plan_members').select('owner,product,email,name,owner_email,member,invited_at,joined_at').like('product',KPRODUCT+'%').order('invited_at',{ascending:true});
   if(error)return j;const before=JSON.stringify(KALLM);KALLM=m||[];
+  let mine=[];if(KPROD){const {data:op}=await KSB.from('planners').select('product,std:data->std').eq('user_id',KUSER.id).like('product',KPRODUCT+'%');
+    mine=(op||[]).map(r=>({key:kKey(KUSER.id,r.product),owner:KUSER.id,product:r.product,mine:true,std:r.std}));if(!mine.some(p=>p.product===KPRODUCT))mine.unshift({key:KUSER.id,owner:KUSER.id,product:KPRODUCT,mine:true});
+    if(KPLAN&&kOwn()&&!mine.some(p=>p.key===KPLAN))mine.push({key:KPLAN,owner:KUSER.id,product:KPP,mine:true});mine.sort((x,y)=>(x.product===KPRODUCT?0:1)-(y.product===KPRODUCT?0:1))}
   const sh=KALLM.filter(x=>x.member===KUSER.id&&x.owner!==KUSER.id);
-  KPLANS=(KPROD?[{owner:KUSER.id,mine:true}]:[]).concat(sh.map(x=>({owner:x.owner,by:x.owner_email,at:x.joined_at})));
-  if(KPLANS.length>1){const {data:pl}=await KSB.from('planners').select('user_id,std:data->std').eq('product',KPRODUCT).in('user_id',KPLANS.map(p=>p.owner));(pl||[]).forEach(r=>{const p=KPLANS.find(x=>x.owner===r.user_id);if(p&&r.std)p.names=[r.std.a,r.std.b].filter(Boolean).join(' & ')})}
-  if(KPLAN){KMEM=KALLM.filter(x=>x.owner===KPLAN&&x.member!==KUSER.id);if(!kOwn()){const me=KALLM.find(x=>x.owner===KPLAN&&x.member===KUSER.id);if(!me&&KGRANT)return kLost()}}
+  KPLANS=mine.concat(sh.map(x=>({key:kKey(x.owner,x.product),owner:x.owner,product:x.product,by:x.owner_email,at:x.joined_at})));
+  const others=sh.map(x=>x.owner);if(others.length){const {data:pl}=await KSB.from('planners').select('user_id,product,std:data->std').like('product',KPRODUCT+'%').in('user_id',others);(pl||[]).forEach(r=>{const p=KPLANS.find(x=>x.key===kKey(r.user_id,r.product));if(p)p.std=r.std})}
+  KPLANS.forEach(p=>{if(p.std)p.names=[p.std.a,p.std.b].filter(Boolean).join(' & ')});
+  if(KPLAN){KMEM=KALLM.filter(x=>x.owner===KPO&&x.product===KPP&&x.member!==KUSER.id);if(!kOwn()){const me=KALLM.find(x=>x.owner===KPO&&x.product===KPP&&x.member===KUSER.id);if(!me&&KGRANT)return kLost()}}
   if(KGRANT)kNewPlans();if(quiet&&JSON.stringify(KALLM)!==before&&location.hash==='#setup'&&!kBusy())render();return j}
 /* someone added me to their plan while I was on another one: offer to open it */
-function kNewPlans(){let k=null;try{k=JSON.parse(localStorage.getItem('kofvi-wed-known')||'null')}catch(e){}const ids=KPLANS.map(p=>p.owner);try{localStorage.setItem('kofvi-wed-known',JSON.stringify(ids))}catch(e){}
-  const fresh=KPLANS.filter(p=>!p.mine&&p.owner!==KPLAN&&!(k||[]).includes(p.owner));if(!fresh.length||(!k&&!KPROD))return false;const p=fresh[fresh.length-1];
+function kNewPlans(){let k=null;try{k=JSON.parse(localStorage.getItem('kofvi-wed-known')||'null')}catch(e){}const ids=KPLANS.map(p=>p.key);try{localStorage.setItem('kofvi-wed-known',JSON.stringify(ids))}catch(e){}
+  const fresh=KPLANS.filter(p=>!p.mine&&p.key!==KPLAN&&!(k||[]).includes(p.key));if(!fresh.length||(!k&&!KPROD))return false;const p=fresh[fresh.length-1];
   const show=()=>{if(kBusy())return setTimeout(show,2000);$('#layer').innerHTML=`<div class="drawer" data-dclose><aside><div class="ch"><h3>You've been added to ${esc(p.names?p.names+"'s plan":'a shared plan')}</h3><button class="ib" data-dclose aria-label="Close">✕</button></div>
-    <p class="meta" style="margin:0 0 16px">${esc(p.by||'Someone')} shared their wedding plan with you. You can switch between your plans any time in Setup › Your plans.</p><div class="kbtns"><button class="btn" data-kact="switch" data-o="${esc(p.owner)}">Open it now</button><button class="ghost" data-dclose>Later</button></div></aside></div>`};show();return true}
+    <p class="meta" style="margin:0 0 16px">${esc(p.by||'Someone')} shared their wedding plan with you. You can switch between them any time in Setup › Your weddings.</p><div class="kbtns"><button class="btn" data-kact="switch" data-o="${esc(p.key)}">Open it now</button><button class="ghost" data-dclose>Later</button></div></aside></div>`};show();return true}
 function kChoosePlan(){let st='';try{st=localStorage.getItem('kofvi-wed-plan')||''}catch(e){}
-  if(KJOINED>0){const n=KPLANS.filter(p=>!p.mine).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];if(n)return n.owner}
-  if(st&&KPLANS.some(p=>p.owner===st))return st;return KPLANS.length?KPLANS[0].owner:null}
-async function kSwitch(owner){if(owner===KPLAN)return;await window.__kofviFlush();try{localStorage.setItem('kofvi-wed-plan',owner);localStorage.removeItem(K);localStorage.removeItem('kofvi-wed-base')}catch(e){}location.hash='#home';location.reload()}
+  if(KJOINED>0){const n=KPLANS.filter(p=>!p.mine).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];if(n)return n.key}
+  if(st&&(KPLANS.some(p=>p.key===st)||(KPROD&&st.startsWith(KUSER.id+'|'+KPRODUCT+'#'))))return st;return KPLANS.length?KPLANS[0].key:null}
+async function kSwitch(key){if(key===KPLAN)return;await window.__kofviFlush();try{localStorage.setItem('kofvi-wed-plan',key);localStorage.removeItem(K);localStorage.removeItem('kofvi-wed-base')}catch(e){}location.hash='#home';location.reload()}
 function kLost(){if(kOwn())return;try{localStorage.removeItem('kofvi-wed-plan');localStorage.removeItem(K);localStorage.removeItem('kofvi-wed-base')}catch(e){}KGRANT=false;
   kGate(`<h2>You're no longer on this plan</h2><p>The person who shared it removed you, or you left it. Nothing in the plan was deleted, and they can add you again any time.</p><button class="btn" type="button" data-kact="reload" style="width:100%;justify-content:center;min-height:48px">Continue</button>`)}
-function kNotReady(){const p=KPLANS.find(x=>x.owner===KPLAN)||{};kGate(`<h2>This plan isn't ready yet</h2><p>${esc(p.by||'The person who invited you')} hasn't opened their planner yet. Ask them to open it once, then come back here.</p>
+function kNotReady(){const p=KPLANS.find(x=>x.key===KPLAN)||{};kGate(`<h2>This plan isn't ready yet</h2><p>${esc(p.by||'The person who invited you')} hasn't opened their planner yet. Ask them to open it once, then come back here.</p>
   <button class="btn" type="button" data-kact="reload" style="width:100%;justify-content:center;min-height:48px">Try again</button><p class="kfoot"><button type="button" data-kact="signout">Sign out</button></p>`)}
 
 /* ---- RSVP: publish the guest-facing page, collect replies ---- */
@@ -1595,11 +1603,11 @@ async function kRsvpData(){const Q=rq(),ev=evList();const inv={};
   const bi={};['meal','diet','events','plus','song','note'].forEach(k=>{bi[k]=bq(k)});
   return {a:S.std.a,b:S.std.b,d:S.std.d,p:(S.std.p||'').split(' · ')[0],img:kAbs(S.rimg.rsvp||S.std.img),q:{meal:!!Q.meal,diet:!!Q.diet,events:!!Q.events,plus:!!Q.plus,song:!!Q.song,note:!!Q.note},bi,custom:(Q.custom||[]).map(c=>({id:c.id,q:c.q,t:c.t,o:c.o||[]})),ev:ev.map(e=>({id:e.id,n:e.n,day:e.day||'',tm:e.tm||''})),inv,only:!!S.ronly,look:S.look||'Outline'}}
 async function kRsvpPublish(){if(!KSB||!KUSER||!KGRANT||!KPLAN||S.mode!=='own')return;try{const d=await kRsvpData();const j=JSON.stringify(d);if(j===KRSVPJ)return;
-  let code=rcode();let {error}=await KSB.from('rsvp_pages').upsert({code,owner:KPLAN,data:d,updated_at:new Date().toISOString()},{onConflict:'code'});
-  if(error&&/row-level|duplicate|policy/i.test(error.message||'')){S.rcode=null;code=rcode();({error}=await KSB.from('rsvp_pages').upsert({code,owner:KPLAN,data:d,updated_at:new Date().toISOString()},{onConflict:'code'}))}
+  let code=rcode();let {error}=await KSB.from('rsvp_pages').upsert({code,owner:KPO,product:KPP,data:d,updated_at:new Date().toISOString()},{onConflict:'code'});
+  if(error&&/row-level|duplicate|policy/i.test(error.message||'')){S.rcode=null;code=rcode();({error}=await KSB.from('rsvp_pages').upsert({code,owner:KPO,product:KPP,data:d,updated_at:new Date().toISOString()},{onConflict:'code'}))}
   if(!error)KRSVPJ=j}catch(e){}}
 async function kRsvpPull(){if(!KSB||!KUSER||!KGRANT||!KPLAN)return;try{const done=new Set(S.rin||[]);
-  const {data,error}=await KSB.from('rsvp_replies').select('id,reply,created_at').eq('owner',KPLAN).order('id',{ascending:true}).limit(1000);if(error||!data)return;
+  const {data,error}=await KSB.from('rsvp_replies').select('id,reply,created_at').eq('owner',KPO).eq('code',S.rcode||'-').order('id',{ascending:true}).limit(1000);if(error||!data)return;
   const fresh=data.filter(r=>!done.has(r.id));if(!fresh.length)return;
   const hs={};for(const g of G)hs[await kHash(g.n)]=g;
   const names=[];fresh.forEach(r=>{try{kApplyReply(r.reply||{},hs,r.id,Date.parse(r.created_at));names.push((r.reply&&r.reply.name)||'A guest')}catch(e){}(S.rin=S.rin||[]).push(r.id)});
@@ -1659,15 +1667,15 @@ async function kHas(){try{const pc=localStorage.getItem('kofvi-pending-code');if
 async function kDoUnlock(){const code=document.getElementById('kUCode').value.trim(),btn=document.getElementById('kUBtn');if(!code)return;btn.disabled=true;btn.textContent='Checking…';
   const {data:prod}=await KSB.rpc('code_product',{p_code:code});if(prod&&prod!==KPRODUCT)return kUnlock('This code is for a different Kofvi planner. Open that planner from kofvi.com/planner.');
   const {data,error}=await KSB.rpc('redeem_access_code',{p_code:code});if(error||data!==KPRODUCT)return kUnlock(error?"We couldn't check the code. Check your connection and try again.":"That access code isn't right. Copy it exactly as it appears in your Etsy download.");await kOpen()}
-async function kOpen(){const ok=await kHas();if(ok===null){if(S._uid){KPLAN=S._uid;kLoadBase();KGRANT=true;kUngate();kSet('offline');render();return}kLogin("We couldn't reach your account. Check your connection and refresh.");return}
+async function kOpen(){const ok=await kHas();if(ok===null){if(S._uid){kSetPlan(S._uid);kLoadBase();KGRANT=true;kUngate();kSet('offline');render();return}kLogin("We couldn't reach your account. Check your connection and refresh.");return}
   kSetPend('');try{KUSER&&KUSER.email&&localStorage.setItem('kofvi-wed-email',KUSER.email)}catch(e){}
-  KJOINED=await kLoadPlans();KPLAN=kChoosePlan();if(!KPLAN){KGRANT=false;kUnlock();return}try{localStorage.setItem('kofvi-wed-plan',KPLAN)}catch(e){}
-  KMEM=KALLM.filter(x=>x.owner===KPLAN&&x.member!==KUSER.id);KGRANT=true;await kPull();if(!KGRANT)return;
+  KJOINED=await kLoadPlans();kSetPlan(kChoosePlan());if(!KPLAN){KGRANT=false;kUnlock();return}try{localStorage.setItem('kofvi-wed-plan',KPLAN)}catch(e){}
+  KMEM=KALLM.filter(x=>x.owner===KPO&&x.product===KPP&&x.member!==KUSER.id);KGRANT=true;await kPull();if(!KGRANT)return;
   if(/[?&](code|invite)\b/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
   kUngate();kSet('synced');render();if(!S.seen&&kOwn())setTimeout(welcome,300);else if(!kNewPlans())setTimeout(kNews,500);kRsvpPublish();kRsvpPull()}
 async function kBoot(){KSB=window.supabase.createClient(KCFG.supabaseUrl,KCFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
   let ses=null;try{ses=(await KSB.auth.getSession()).data.session}catch(e){}
-  if(!ses){if(!navigator.onLine&&S._uid){KUSER={id:S._uid,email:''};KPLAN=S._uid;kLoadBase();KGRANT=true;kUngate();kSet('offline');return}
+  if(!ses){if(!navigator.onLine&&S._uid){KUSER={id:String(S._uid).split('|')[0],email:''};kSetPlan(S._uid);kLoadBase();KGRANT=true;kUngate();kSet('offline');return}
     kLogin(/error_description=([^&]+)/.test(location.href)?decodeURIComponent(RegExp.$1.replace(/\+/g,' ')):/[?&]code=/.test(location.search)&&!kPend()?"That button opened in a different app than the one you signed in from. Ask for a new code below, then type the code from the email.":'')}
   else{KUSER=ses.user;await kOpen()}
   KSB.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_IN'&&s&&(!KUSER||KUSER.id!==s.user.id)){KUSER=s.user;kOpen()}if(ev==='SIGNED_OUT'){KUSER=null;KGRANT=false;kLogin()}});
@@ -1680,7 +1688,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='kLoginF'){e.preventDefa
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-kact]');if(!t)return;e.stopPropagation();const a=t.dataset.kact;
   if(a==='signout'&&KSB){if(confirm('Sign out on this device? Your plan stays safe in your account.')){KSB.auth.signOut();try{localStorage.removeItem(K);localStorage.removeItem('kofvi-wed-base');localStorage.removeItem('kofvi-wed-plan')}catch(e){}}}
   else if(a==='otp')kDoOtp();else if(a==='resend')kResend();else if(a==='restart'){kSetPend('');kLogin('','start')}else if(a==='mode'){const f=document.getElementById('kEmail');const v=f?f.value:'';kLogin('',t.dataset.m);const g=document.getElementById('kEmail');if(g&&v)g.value=v}else if(a==='install')kInstall();else if(a==='reload')location.reload();else if(a==='invite')kInvite();else if(a==='rm')kRemove(t.dataset.e);else if(a==='leave')kLeave();
-  else if(a==='copyinv')kCopy(kInvMsg(t.dataset.e,t.dataset.n),'Invite copied. Paste it in a text or email.');else if(a==='switch')kSwitch(t.dataset.o);else if(a==='news')kNews(true);else if(a==='invdone'){KINV=null;render()}},true);
+  else if(a==='copyinv')kCopy(kInvMsg(t.dataset.e,t.dataset.n),'Invite copied. Paste it in a text or email.');else if(a==='switch')kSwitch(t.dataset.o);else if(a==='news')kNews(true);else if(a==='newplan')kNewPlan();else if(a==='delplan')kDelPlan(t.dataset.o);else if(a==='invdone'){KINV=null;render()}},true);
 
 /* ---- Home Screen + offline ---- */
 let KBIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();KBIP=e});
@@ -1697,13 +1705,13 @@ const kInvMsg=(email,name)=>`Hi${name?' '+String(name).split(/[ ,]/)[0]:''}! I'v
 async function kCopy(txt,msg){try{await navigator.clipboard.writeText(txt)}catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e2){}ta.remove()}toast(msg)}
 async function kInvite(){const e=document.getElementById('kInvE'),n=document.getElementById('kInvN'),m=document.getElementById('kInvMsg'),b=document.getElementById('kInvB');const email=(e.value||'').trim().toLowerCase(),name=(n.value||'').trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.innerHTML='<p class="kerr">Type their full email address, like name@gmail.com.</p>';e.focus();return}
-  b.disabled=true;b.textContent='Adding…';const {data,error}=await KSB.rpc('plan_invite',{p_product:KPRODUCT,p_email:email,p_name:name||null});b.disabled=false;b.textContent='Add to this plan';
+  b.disabled=true;b.textContent='Adding…';const {data,error}=await KSB.rpc('plan_invite',{p_product:KPP,p_email:email,p_name:name||null});b.disabled=false;b.textContent='Add to this plan';
   const msg=error?"We couldn't add them. Check your connection and try again.":{self:"That's your own email. Add the other person's email.",exists:'This email is already on your plan.',limit:'A plan can have up to 10 people. Remove someone to add a new person.','bad-email':'Type their full email address, like name@gmail.com.',denied:"Only the person who owns this plan can add people."}[data]||'';
   if(msg){m.innerHTML=`<p class="kerr">${esc(msg)}</p>`;return}KINV={email,name};await kLoadPlans();render();toast((kFirst(name)||email)+' added. Now send them the invite.')}
 async function kRemove(email){const x=KMEM.find(m=>m.email===email);if(!x)return;if(!confirm(`Remove ${x.name||x.email} from this plan? They won't be able to open it any more. Nothing in the plan is deleted.`))return;
-  const {error}=await KSB.from('plan_members').delete().eq('owner',KPLAN).eq('product',KPRODUCT).eq('email',email);if(error){toast("Couldn't remove them. Try again.");return}if(KINV&&KINV.email===email)KINV=null;await kLoadPlans();render();toast((x.name||x.email)+' removed from the plan')}
+  const {error}=await KSB.from('plan_members').delete().eq('owner',KPO).eq('product',KPP).eq('email',email);if(error){toast("Couldn't remove them. Try again.");return}if(KINV&&KINV.email===email)KINV=null;await kLoadPlans();render();toast((x.name||x.email)+' removed from the plan')}
 async function kLeave(){if(!confirm(`Leave ${kNames()}'s plan? You won't see it any more unless they add you again.`))return;await window.__kofviFlush();
-  const {error}=await KSB.from('plan_members').delete().eq('owner',KPLAN).eq('product',KPRODUCT).eq('member',KUSER.id);if(error){toast("Couldn't leave the plan. Try again.");return}
+  const {error}=await KSB.from('plan_members').delete().eq('owner',KPO).eq('product',KPP).eq('member',KUSER.id);if(error){toast("Couldn't leave the plan. Try again.");return}
   try{localStorage.removeItem('kofvi-wed-plan');localStorage.removeItem(K);localStorage.removeItem('kofvi-wed-base')}catch(e){}location.hash='#home';location.reload()}
 const kFirst=n=>String(n||'').split(/[ ,]/)[0];
 const kChip=(t,c)=>`<span class="kchip ${c||''}">${t}</span>`;
@@ -1713,7 +1721,7 @@ function kShareCard(){if(!KCLOUD||!KUSER||!KPLAN)return '';
   const me=KUSER.email||'You';let rows='';
   if(kOwn()){rows=kPerson('You',me,kChip('Owner','own'))+KMEM.map(m=>kPerson(m.name||m.email,m.name?m.email:'',m.member?kChip('Joined','ok'):kChip('Invited','wait'),
       `<span class="kbtns">${m.member?'':`<button class="ghost" data-kact="copyinv" data-e="${esc(m.email)}" data-n="${esc(m.name||'')}">Copy invite</button>`}<button class="ghost" data-kact="rm" data-e="${esc(m.email)}" aria-label="Remove ${esc(m.name||m.email)}">Remove</button></span>`)).join('')}
-  else{const own=(KPLANS.find(p=>p.owner===KPLAN)||{}).by||'';rows=kPerson(own||'Plan owner','',kChip('Owner','own'))+kPerson('You',me,kChip('Can edit','ok'))+KMEM.map(m=>kPerson(m.name||m.email,m.name?m.email:'',m.member?kChip('Can edit','ok'):kChip('Invited','wait'))).join('')}
+  else{const own=(KPLANS.find(p=>p.key===KPLAN)||{}).by||'';rows=kPerson(own||'Plan owner','',kChip('Owner','own'))+kPerson('You',me,kChip('Can edit','ok'))+KMEM.map(m=>kPerson(m.name||m.email,m.name?m.email:'',m.member?kChip('Can edit','ok'):kChip('Invited','wait'))).join('')}
   const inv=KINV&&KMEM.some(m=>m.email===KINV.email&&!m.member)?`<div class="kinv"><b>Now send ${esc(kFirst(KINV.name)||KINV.email)} the invite</b><p class="meta" style="margin:4px 0 10px">They open the link, type <b>${esc(KINV.email)}</b>, and type the code we email them. No access code needed.</p>
     <pre class="kmsg">${esc(kInvMsg(KINV.email,KINV.name))}</pre><div class="kbtns" style="flex-wrap:wrap"><button class="btn" data-kact="copyinv" data-e="${esc(KINV.email)}" data-n="${esc(KINV.name)}">Copy invite</button>
     <a class="ghost" href="mailto:${encodeURIComponent(KINV.email)}?subject=${encodeURIComponent('Our wedding plan in The Wedding Edit')}&body=${encodeURIComponent(kInvMsg(KINV.email,KINV.name))}">Email it</a><button class="ghost" data-kact="invdone">Done</button></div></div>`:'';
@@ -1722,14 +1730,23 @@ function kShareCard(){if(!KCLOUD||!KUSER||!KPLAN)return '';
   return `<div class="card kcard kshare" id="kShare" style="margin-top:16px"><div class="ch"><div><span class="eyebrow">Plan together</span><h3 style="margin:4px 0 0">${kOwn()?'Share this plan':`You're on ${esc(kNames())}'s plan`}</h3></div></div>
   <p class="meta" style="margin:6px 0 4px">${kOwn()?'Add your partner, your wedding planner or family. Each person signs in with their own email, on their own phone, tablet or computer, and you all edit this same plan. Changes show up for everyone within seconds.':'Everyone below can open and edit this plan. Your changes save for all of them within seconds.'}</p>
   ${rows}${inv}${form}</div>`}
-function kPlansCard(){if(!KCLOUD||KPLANS.length<2)return '';return `<div class="card kcard" style="margin-top:16px"><div class="ch"><div><span class="eyebrow">Your plans</span><h3 style="margin:4px 0 0">Switch plan</h3></div></div>
-  ${KPLANS.map(p=>kPerson(p.mine?'My own plan':(p.names||'Shared plan'),p.mine?(p.names||''):'Shared by '+(p.by||''),p.owner===KPLAN?kChip('Open now','ok'):`<button class="ghost" data-kact="switch" data-o="${esc(p.owner)}">Open</button>`)).join('')}</div>`}
+function kPlansCard(){if(!KCLOUD||!KUSER||(!KPROD&&KPLANS.length<2))return '';
+  const row=p=>kPerson(p.names||(p.mine?'New wedding':'Shared plan'),p.mine?(p.product===KPRODUCT?'Your first wedding':'Your wedding'):'Shared by '+(p.by||''),
+    p.key===KPLAN?kChip('Open now','ok'):`<span class="kbtns"><button class="ghost" data-kact="switch" data-o="${esc(p.key)}">Open</button>${p.mine&&p.product!==KPRODUCT?`<button class="ghost" data-kact="delplan" data-o="${esc(p.key)}">Delete</button>`:''}</span>`);
+  return `<div class="card kcard" id="kPlans" style="margin-top:16px"><div class="ch"><div><span class="eyebrow">Your weddings</span><h3 style="margin:4px 0 0">${KPLANS.length>1?'Switch wedding':'Planning more than one wedding?'}</h3></div></div>
+  <p class="meta" style="margin:6px 0 4px">${KPROD?'Wedding planners: give each couple their own plan, then share it with them. Every wedding keeps its own guests, budget, seating and RSVP page.':'Plans other people shared with you.'}</p>
+  ${KPLANS.map(row).join('')}${KPROD?`<div class="krow"><div><b>Start a new wedding</b><small>A fresh, empty plan. Your other weddings stay as they are.</small></div><button class="btn" data-kact="newplan">+ New wedding</button></div>`:''}</div>`}
+async function kNewPlan(){if(!KPROD)return;const id=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');await kSwitch(kKey(KUSER.id,KPRODUCT+'#'+id))}
+async function kDelPlan(key){const p=KPLANS.find(x=>x.key===key);if(!p||!p.mine||p.product===KPRODUCT)return;
+  if(!confirm(`Delete ${p.names?p.names+"'s":'this'} wedding plan? Everything in it is deleted for you and everyone it's shared with. This can't be undone.`))return;
+  await KSB.from('plan_members').delete().eq('owner',KUSER.id).eq('product',p.product);await KSB.from('rsvp_pages').delete().eq('owner',KUSER.id).eq('product',p.product);
+  const {error}=await KSB.from('planners').delete().eq('user_id',KUSER.id).eq('product',p.product);if(error){toast("Couldn't delete it. Try again.");return}await kLoadPlans();render();toast((p.names||'The wedding')+' deleted')}
 /* ---- version + What's new ---- */
 function kNews(force){let seen='';try{seen=localStorage.getItem('kofvi-wed-v')||''}catch(e){}if(!force&&(seen===KAPPV||!S.seen))return;if(!force&&kBusy())return setTimeout(kNews,2000);try{localStorage.setItem('kofvi-wed-v',KAPPV)}catch(e){}
   const joined=!kOwn()&&KJOINED>0;
   $('#layer').innerHTML=`<div class="drawer" data-dclose><aside><div class="ch"><h3>${joined?`Welcome to ${esc(kNames())}'s plan`:`What's new in ${KAPPV}`}</h3><button class="ib" data-dclose aria-label="Close">✕</button></div>
-  ${joined?`<p class="meta" style="margin:0 0 12px">${esc((KPLANS.find(p=>p.owner===KPLAN)||{}).by||'They')} shared this plan with you. Everything you add or change saves for everyone on the plan, on every device.</p><button class="btn" data-dclose>Start planning</button>`:
-  `<p class="meta" style="margin:0 0 12px">Version ${KAPPV} · December 2026</p><ul class="knews"><li><b>Share your plan.</b> Add your partner, your wedding planner or family in Setup › Share this plan.</li><li><b>Everyone has their own sign-in.</b> Each person uses their own email, on any phone, tablet or computer.</li><li><b>Live updates.</b> Changes from others show up within seconds while the plan is open.</li><li><b>No lost changes.</b> If two people edit at once, both changes are kept.</li></ul>
+  ${joined?`<p class="meta" style="margin:0 0 12px">${esc((KPLANS.find(p=>p.key===KPLAN)||{}).by||'They')} shared this plan with you. Everything you add or change saves for everyone on the plan, on every device.</p><button class="btn" data-dclose>Start planning</button>`:
+  `<p class="meta" style="margin:0 0 12px">Version ${KAPPV} · December 2026</p><ul class="knews"><li><b>Share your plan.</b> Add your partner, your wedding planner or family in Setup › Share this plan.</li><li><b>Everyone has their own sign-in.</b> Each person uses their own email, on any phone, tablet or computer.</li><li><b>Live updates.</b> Changes from others show up within seconds while the plan is open.</li><li><b>No lost changes.</b> If two people edit at once, both changes are kept.</li><li><b>Wedding planners: several weddings.</b> Start a new plan for each couple in Setup › Your weddings, then share it with them.</li></ul>
   <div class="kbtns"><a class="btn" href="#setup" data-dclose onclick="setTimeout(()=>{const x=document.getElementById('kShare');x&&x.scrollIntoView({behavior:'smooth',block:'start'})},300)">Share my plan</a><button class="ghost" data-dclose>Got it</button></div>`}</aside></div>`}
 {const st=document.createElement('style');st.textContent=`
 .kchip{flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#F1EFEA;color:var(--mute,#6B6862)}.kchip.ok{background:#E4EBDD;color:#3F5A2B}.kchip.wait{background:#F6EBD5;color:#7A5A1E}.kchip.own{background:var(--ink,#161614);color:#fff}
@@ -1743,7 +1760,7 @@ function kNews(force){let seen='';try{seen=localStorage.getItem('kofvi-wed-v')||
 /* ---- account card in Setup, status line in the menu ---- */
 const kAccountCard=()=>!KCLOUD?'':`<div class="card kcard" style="margin-top:16px"><div class="ch"><div><span class="eyebrow">Your Kofvi account</span><h3 style="margin:4px 0 0">${KUSER&&KUSER.email?esc(KUSER.email):'Signed in'}</h3></div>${kAcctLine()}</div>
   <div class="krow"><div><b>${kStandalone()?'On your Home Screen':'Add to your Home Screen'}</b><small>${kStandalone()?'It opens like an app.':'Opens like an app, full screen, with one tap.'}</small></div>${kStandalone()?'':'<button class="ghost" data-kact="install">Show me how</button>'}</div>
-  <div class="krow"><div><b>Version ${KAPPV}</b><small>Shared plans, live updates and safe saving.</small></div><button class="ghost" data-kact="news">What's new</button></div>
+  <div class="krow"><div><b>Version ${KAPPV}</b><small>Shared plans, several weddings, live updates.</small></div><button class="ghost" data-kact="news">What's new</button></div>
   <div class="krow"><div><b>Sign out</b><small>Your plan stays safe in your account.</small></div><button class="ghost" data-kact="signout">Sign out</button></div></div>`;
 if(KCLOUD){
   {const _s=P.setup;P.setup=function(){const h=_s();const i=h.lastIndexOf('</div>');return h.slice(0,i)+kShareCard()+kPlansCard()+kAccountCard()+h.slice(i)}}
