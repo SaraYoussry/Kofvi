@@ -42,6 +42,11 @@ update public.access_codes set active = false where code = 'KOFVI-SOCIAL-2027';
 - **Source:** `app/wedding/app.html` (the planner), `app/wedding/cloud.js` (account layer), `app/wedding/rsvp.html` (guest RSVP page). Run `python3 app/wedding/build_wedding.py` to rebuild `planner/wedding/`, `rsvp/index.html` and `404.html`.
 - **Product id:** `wedding-planner`. Demo with no sign-in: `/planner/wedding/?demo`.
 - **RSVP links:** `kofvi.com/rsvp/<names>-<code>` (404.html sends them to `/rsvp/`). Guests read the page and send replies through `rsvp_page()` and `rsvp_send()`; replies land in the couple's guest list. Database: `supabase/migrations/20261205190000_wedding_rsvp.sql`.
+- **Shared plans (1.1):** the plan owner adds people in Setup › Share this plan (`plan_invite()`); they sign in at `/planner/wedding/?invite` with that email, no access code (`plan_join()`, `plan_members`). Everyone edits the owner's `planners` row. Saves only land on the version they started from (`updated_at`); otherwise the app fetches the newer copy, merges field by field and list item by item, and saves again. Shared plans check for others' changes every 5 seconds. Database: `supabase/migrations/20261221150000_wedding_shared_plans.sql`.
+- **Several weddings (1.1, for wedding planners):** Setup › Your weddings › New wedding saves another plan as product `wedding-planner#<6 chars>` on the same account; each has its own sharing (`plan_members.product`) and RSVP page (`rsvp_pages.product`). Delete removes the plan, its members and its RSVP page.
+- **Changelog:**
+  - 1.1 (2026-12-21): share a plan with a partner, wedding planner or family, each with their own sign-in; live updates; two people editing at once never lose changes; switch between your own and shared plans; wedding planners can run several weddings from one account; What's new note.
+  - 1.0 (2026-12-05): launch.
 
 ## Support: let a buyer in without email (ADHD Life Planner)
 
