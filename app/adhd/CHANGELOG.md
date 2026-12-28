@@ -4,6 +4,11 @@ Each update gets a version number. Add it here AND to `VERSIONS` in `app/adhd/wh
 (newest first). People already using the planner then see a one-time "What's new" pop-up, and
 Settings shows the current version.
 
+## 1.4 (Dec 28, 2026)
+- Period tracker: clearer card. "Period · day 3" or "Cycle day 12" (never "day 3 of 28"), the date the last period started, the next expected period with its date, and a link to change the usual cycle length.
+- Period end: tap "My period ended", or it is counted as ended after your usual period length (shown on the card, changeable). The bell asks if it really ended.
+- Changing usual cycle or period length now really drives predictions; "Use my average again" switches back.
+
 ## 1.3 (Dec 28, 2026)
 - To-dos can repeat every few days (every 3 days, every 10 days...). Quick add understands "every 3 days" and "every other day".
 - Chores can be planned (every day, picked days or every few days). Planned chores show up in the to-do list, and ticking one ticks the chore chart too. The chart starts fresh every Monday.

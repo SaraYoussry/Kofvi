@@ -5,6 +5,10 @@
    Settings shows the version with a "What's new" button. ?whatsnew forces the pop-up, for testing. ===== */
 (function(){
 const VERSIONS=[
+ {v:"1.4",date:"Dec 28, 2026",title:"Your period tracker, <em>clearer</em>",items:[
+  ["drop","Clearer period card","It now says Period · day 3 or Cycle day 12, the day your last period started and when the next one is expected.","go:well-cycle"],
+  ["check","Mark when it ends","Tap My period ended, or set how long it usually lasts and it ends by itself.","go:well-cycle"],
+  ["plan","Change your cycle length","Tap Change cycle length on the card. Your own number is then used for predictions, and you can switch back to your average any time.","go:well-cycle"]]},
  {v:"1.3",date:"Dec 28, 2026",title:"Repeats, <em>your way</em>",items:[
   ["repeat","Every few days","To-dos can now repeat every 3 days, every 10 days, any number you like. Or type \"every 3 days\" in Quick add.","go:plan-calendar"],
   ["house","Chores in your to-do list","Plan a chore for some days and it shows up in your to-do list. Tick it there or on the chart.","go:house-chores"],
@@ -22,7 +26,7 @@ const VERSIONS=[
  {v:"1.0",date:"Nov 2026",title:"First release",items:[]}];
 const CUR=VERSIONS[0].v,KEY="kofvi-adhd-ver",OLDKEY="kofvi-adhd-new";
 window.KOFVI_ADHD_VERSION=CUR;
-const num=v=>v?v.split(".").reduce((a,b)=>a*1000+(+b||0),0):0;
+const num=v=>{if(!v)return 0;const p=v.split(".");while(p.length<3)p.push("0");return p.slice(0,3).reduce((a,b)=>a*1000+(+b||0),0)};
 function lastSeen(){let v=S.x.seenVer;try{v=v||localStorage.getItem(KEY)}catch(e){}
  if(!v){let o=S.x.seenNew;try{o=o||localStorage.getItem(OLDKEY)}catch(e){}if(o==="2026-12")v="1.1"}return v||""}
 const mark=()=>{S.x.seenVer=CUR;try{localStorage.setItem(KEY,CUR)}catch(e){}save()};
