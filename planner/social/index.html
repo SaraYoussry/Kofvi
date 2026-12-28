@@ -520,6 +520,11 @@ dialog::backdrop{background:rgba(31,47,92,.35);backdrop-filter:blur(2px)}
 .loginalt{margin:14px 0 0;font-size:13px;color:var(--muted)}
 .loginalt a{color:var(--navy);font-weight:600}
 .login .hint{font-weight:400;color:var(--muted)}
+.lseg{display:flex;gap:6px;background:#F6F2EC;border-radius:999px;padding:4px;margin:0 0 12px}
+.lseg button{flex:1;border:0;background:none;border-radius:999px;padding:9px 10px;font:600 13.5px/1.2 var(--body);color:var(--muted);cursor:pointer}
+.lseg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.lotp{font-size:24px!important;letter-spacing:.3em;text-align:center}
+.lhelp{margin:12px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.5}
 .reshint{grid-column:1/-1;font-size:12.5px;color:var(--muted);background:#F6F2EC;border-radius:10px;padding:8px 12px}
 @media (max-width:860px){
   .nav .more-item{display:none}
@@ -786,7 +791,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const PRODUCT="social-media-planner";
 const DEMO=/[?&]demo\b/.test(location.search);
 const KEY=DEMO?"kofvi-social-demo":"miarose-planner-v1";
-const WNVER="2026-12-photos",WNKEY="kofvi-social-new";
+const APPVER="1.1",WNVER="1.1",WNKEY="kofvi-social-new";
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const STATUSES=["Idea","Writing","Creating","Scheduled","Posted"];
@@ -1275,7 +1280,7 @@ function vStudio(){
       </div></section>
     <section class="setcard wide paper"><h2 style="font-size:24px">Suggest a feature</h2><p style="margin:6px 0 10px;color:var(--muted);max-width:70ch">Missing something? I read every idea and add the most-wanted ones to the planner.</p><div class="frq"><label for="frStudio"><span class="sr">Your idea</span></label><textarea class="inp" id="frStudio" maxlength="2000" rows="3" placeholder="Tell me what would make your planning easier..."></textarea><div class="frqbar"><span class="frqmsg" aria-live="polite"></span><button type="button" class="btn sm" data-fr="frStudio">Send my idea</button></div></div></section>
     <section class="setcard wide paper grid-paper torn"><span class="tape cream" style="top:-12px;left:50%"></span>
-      ${window.__cloud&&user?`<div class="acct"><span>Signed in as <b>${esc(user.email||"")}</b>. Your planner syncs to this account on every device.</span><button class="btn ghost sm" data-act="signout">Sign out</button></div>`:""}
+      ${window.__cloud&&user?`<div class="acct"><span>Signed in as <b>${esc(user.email||"")}</b>. Your planner syncs to this account on every device. <span style="opacity:.75">· Version ${APPVER}</span></span><button class="btn ghost sm" data-act="signout">Sign out</button></div>`:""}
       <h2 style="font-size:24px">Keep your plan safe</h2>
       <p style="margin:6px 0 0;color:var(--muted);max-width:70ch">Your planner saves itself in this browser on this device. Download a backup file now and then, and keep it in your files. To move to a new computer, open the planner there and restore the file.</p>
       <div class="backup">
@@ -1456,36 +1461,84 @@ async function cloudPull(){
     await signPhotos();setSync("synced");
   }finally{pulling=false}
 }
-function showLogin(msg){
-  const w=$("#welcome");
-  w.innerHTML=`<div class="wcard login" role="dialog" aria-modal="true" aria-labelledby="lH"><span class="tape"></span>
-    <div class="eyebrow">Kofvi planners</div>
-    <h2 id="lH">Sign in to your <span class="em">content planner</span></h2>
-    <p class="lead">Your plan is saved to your own private account, so it's the same on your phone and your computer. No password needed: we email you a sign-in link.</p>
-    <form class="wbox main" id="loginForm">
-      <label>Email<input class="inp" type="email" id="lEmail" required autocomplete="email" placeholder="you@example.com"></label>
-      <label>Access code <span class="hint">First time only. You'll find it in your Etsy download.</span><input class="inp" id="lCode" autocomplete="off" placeholder="e.g. KOFVI-XXXX-0000"></label>
-      <button class="btn pink" type="submit" id="lBtn">Email me a sign-in link</button>
+/* Sign-in = email + short code typed here (v1.1). A link-only sign-in failed when the email
+   opened in another app (Outlook/Gmail in-app browser, iPhone Home Screen app): those have their
+   own storage, so the buyer was signed in somewhere else and had to sign in again each time. */
+const PENDKEY="kofvi-social-pending",MAILKEY="kofvi-social-email";
+let loginEmail="";
+function getPend(){try{const p=JSON.parse(localStorage.getItem(PENDKEY)||"null");if(p&&Date.now()-p.t<3600e3)return p}catch(e){}return null}
+function setPend(email,code){try{if(email){localStorage.setItem(PENDKEY,JSON.stringify({email,code:code||"",t:Date.now()}));localStorage.setItem(MAILKEY,email)}else localStorage.removeItem(PENDKEY)}catch(e){}}
+function lastEmail(){try{return localStorage.getItem(MAILKEY)||""}catch(e){return ""}}
+function loginCard(id,body){const w=$("#welcome");
+  w.innerHTML=`<div class="wcard login" role="dialog" aria-modal="true" aria-labelledby="${id}"><span class="tape"></span><div class="eyebrow">Kofvi planners</div>${body}</div>`;
+  w.hidden=false;setTimeout(()=>{const f=w.querySelector("input:not([value]),input[value='']")||w.querySelector("input");if(f&&f.focus)f.focus()},50)}
+function showLogin(msg,mode){
+  const pend=getPend();if(!msg&&pend&&mode!=="start"&&mode!=="pw")return showCode(pend.email);
+  if(mode==="pw")return loginCard("lH",`<h2 id="lH">Sign in with a <span class="em">password</span></h2>
+    <p class="lead">Only if Kofvi support sent you a password on Etsy. Everyone else signs in with a code we email.</p>
+    <form class="wbox main" id="pwForm">
+      <label>Email<input class="inp" type="email" id="pwEmail" required autocomplete="email" placeholder="you@example.com" value="${esc(lastEmail())}"></label>
+      <label>Password<input class="inp" type="password" id="pwPass" required autocomplete="current-password"></label>
+      <button class="btn pink" type="submit" id="pwBtn">Open my planner</button>
       <div id="lMsg">${msg?`<div class="msg warn">${esc(msg)}</div>`:""}</div>
     </form>
-    <p class="loginalt">Just looking? <a href="?demo">Try the demo</a>, no sign-in needed. · <a href="/planner/">All Kofvi planners</a></p>
-  </div>`;
-  w.hidden=false;
+    <p class="loginalt"><button type="button" class="lnk" data-act="lmode" data-m="start">Back to sign-in with a code</button></p>`);
+  mode=(mode==="new"||mode==="back")?mode:(lastEmail()?"back":"new");
+  loginCard("lH",`<h2 id="lH">Sign in to your <span class="em">content planner</span></h2>
+    <p class="lead">Your plan is saved to your own private account, so it's the same on your phone and your computer. No password: we email you a short code, you type it here.</p>
+    <div class="lseg" role="group"><button type="button" data-act="lmode" data-m="new" aria-pressed="${mode==="new"}">First time here</button><button type="button" data-act="lmode" data-m="back" aria-pressed="${mode==="back"}">I've signed in before</button></div>
+    <form class="wbox main" id="loginForm">
+      <label>Email<input class="inp" type="email" id="lEmail" required autocomplete="email" placeholder="you@example.com" value="${esc(lastEmail())}"></label>
+      ${mode==="new"?`<label>Access code <span class="hint">First time only. You'll find it in your Etsy download.</span><input class="inp" id="lCode" required autocomplete="off" placeholder="e.g. KOFVI-XXXX-0000"></label>`:`<p class="hint" style="margin:0;font-size:13px">No access code needed. You only type it the very first time.</p>`}
+      <button class="btn pink" type="submit" id="lBtn">Email me my code</button>
+      <div id="lMsg">${msg?`<div class="msg warn">${esc(msg)}</div>`:""}</div>
+    </form>
+    <p class="loginalt">Just looking? <a href="?demo">Try the demo</a>, no sign-in needed · <a href="/planner/">All Kofvi planners</a> · <button type="button" class="lnk" data-act="lmode" data-m="pw">Got a password from Kofvi support?</button></p>`);
+}
+function showCode(email,note){loginEmail=email;
+  loginCard("cH",`<h2 id="cH">Check your <span class="em">email</span></h2>
+    <p class="lead">We sent a sign-in code to <b>${esc(email)}</b>. Open that email, then type the code here.</p>
+    <div class="wbox main">
+      <label>Code from the email<input class="inp lotp" id="lOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••"></label>
+      <button class="btn pink" type="button" data-act="lotp" id="lOtpBtn">Open my planner</button>
+      <div id="lOtpMsg">${note?`<div class="msg">${esc(note)}</div>`:""}</div>
+    </div>
+    <ul class="lhelp"><li>No email after a minute? Check <b>Spam</b> or <b>Junk</b>.</li><li>The code works on any phone, tablet or computer. Type it on the device you want to use.</li><li>Each code works once, for one hour. Use the newest email.</li></ul>
+    <p class="loginalt"><button type="button" class="lnk" data-act="lresend">Send a new code</button> · <button type="button" class="lnk" data-act="lmode" data-m="start">Use a different email</button></p>`);
+}
+async function sendCode(email,code){
+  if(code){const {data:prod,error}=await sb.rpc("code_product",{p_code:code});if(error)return "We couldn't check the code. Check your connection and try again.";if(!prod)return "That access code isn't right. Copy it exactly as it appears in your Etsy download.";if(prod!==PRODUCT)return "This code is for a different Kofvi planner. Open that planner from kofvi.com/planner.";try{localStorage.setItem("kofvi-pending-code",code)}catch(e){}}
+  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:!!code,data:code?{access_code:code}:undefined}});
+  if(error){
+    if(/signups not allowed|not found|otp_disabled/i.test(error.message))return "We don't have an account for this email yet. Tap “First time here” and add the access code from your Etsy download.";
+    if(/rate limit/i.test(error.message))return "Too many emails were sent just now. Please wait a few minutes, then try again.";
+    if(/security purposes|seconds/i.test(error.message))return "Please wait a minute before asking for another code.";
+    return error.message;
+  }
+  setPend(email,code);return "";
 }
 async function doLogin(){
-  const email=$("#lEmail").value.trim(),code=$("#lCode").value.trim();const out=$("#lMsg"),btn=$("#lBtn");
+  const email=$("#lEmail").value.trim(),ce=$("#lCode"),code=ce?ce.value.trim():"";const out=$("#lMsg"),btn=$("#lBtn");
   if(!email)return;btn.disabled=true;btn.textContent="Sending…";
-  const fail=t=>{out.innerHTML=`<div class="msg warn">${esc(t)}</div>`;btn.disabled=false;btn.textContent="Email me a sign-in link"};
-  try{
-    if(code){const {data:prod,error}=await sb.rpc("code_product",{p_code:code});if(error)return fail("We couldn't check the code. Check your connection and try again.");if(!prod)return fail("That access code isn't right. Copy it exactly as it appears in your Etsy download.");if(prod!==PRODUCT)return fail("This code is for a different Kofvi planner. Open that planner from kofvi.com/planner.");try{localStorage.setItem("kofvi-pending-code",code)}catch(e){}}
-    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:!!code,data:code?{access_code:code}:undefined}});
-    if(error){
-      if(/signups not allowed|not found|otp_disabled/i.test(error.message))return fail("We don't have a planner for this email yet. If you're new, add the access code from your Etsy download.");
-      if(/rate|seconds/i.test(error.message))return fail("Please wait a minute before asking for another link.");
-      return fail(error.message);
-    }
-    out.innerHTML=`<div class="msg">Check your inbox. We sent a sign-in link to <b>${esc(email)}</b>. Open it on this device. You can close this tab.</div>`;btn.textContent="Link sent";
-  }catch(e){fail("Something went wrong. Check your connection and try again.")}
+  let err;try{err=await sendCode(email,code)}catch(e){err="Something went wrong. Check your connection and try again."}
+  if(err){out.innerHTML=`<div class="msg warn">${esc(err)}</div>`;btn.disabled=false;btn.textContent="Email me my code";return}
+  showCode(email);
+}
+async function doResend(){const p=getPend()||{email:loginEmail,code:""};if(!p.email)return showLogin("","start");const m=$("#lOtpMsg");m.innerHTML=`<div class="msg">Sending a new code…</div>`;
+  let err;try{err=await sendCode(p.email,p.code)}catch(e){err="Something went wrong. Check your connection and try again."}
+  m.innerHTML=err?`<div class="msg warn">${esc(err)}</div>`:`<div class="msg">New code sent. Use the code from the newest email.</div>`}
+async function doOtp(){const i=$("#lOtp"),b=$("#lOtpBtn"),m=$("#lOtpMsg");const token=(i&&i.value||"").replace(/\D/g,"");if(!loginEmail)return showLogin("","start");
+  if(!token){m.innerHTML=`<div class="msg warn">Type the code from the email first.</div>`;return}
+  b.disabled=true;b.textContent="Checking…";
+  const {error}=await sb.auth.verifyOtp({email:loginEmail,token,type:"email"});
+  if(error){b.disabled=false;b.textContent="Open my planner";m.innerHTML=`<div class="msg warn">${/expired|invalid/i.test(error.message)?"That code didn't work. Use the code from the newest email (each code works once, for one hour), or tap “Send a new code”.":esc(error.message)}</div>`;return}
+  setPend("");b.textContent="Opening…";
+}
+async function doPw(){const email=$("#pwEmail").value.trim(),password=$("#pwPass").value,b=$("#pwBtn"),m=$("#lMsg");if(!email||!password)return;
+  b.disabled=true;b.textContent="Checking…";
+  const {error}=await sb.auth.signInWithPassword({email,password});
+  if(error){b.disabled=false;b.textContent="Open my planner";m.innerHTML=`<div class="msg warn">${/invalid|credentials/i.test(error.message)?"That email and password don't match. Copy the password exactly as it appears in your Etsy message.":esc(error.message)}</div>`;return}
+  try{localStorage.setItem(MAILKEY,email)}catch(e){}b.textContent="Opening…";
 }
 
 async function hasAccess(){
@@ -1517,6 +1570,7 @@ async function doUnlock(){
   await openPlanner();
 }
 async function openPlanner(){
+  setPend("");try{if(user&&user.email)localStorage.setItem(MAILKEY,user.email)}catch(e){}
   const ok=await hasAccess();
   if(ok===null){showLogin("We couldn't reach your account. Check your connection and refresh.");return}
   if(!ok){granted=false;showUnlock();return}
@@ -1527,13 +1581,16 @@ async function cloudBoot(){
   sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}});
   window.__cloud=true;
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){showLogin(/error_description=([^&]+)/.test(location.href)?decodeURIComponent(RegExp.$1.replace(/\+/g," ")):"");}
+  if(!session){showLogin(/error_description=([^&]+)/.test(location.href)?decodeURIComponent(RegExp.$1.replace(/\+/g," ")):/[?&]code=/.test(location.search)&&!getPend()?"That sign-in link opened in a different app than the one you started in. Ask for a code below, then type the code from the email.":"");}
   else{user=session.user;await openPlanner()}
   sb.auth.onAuthStateChange((ev,ses)=>{
     if(ev==="SIGNED_IN"&&ses&&(!user||user.id!==ses.user.id)){user=ses.user;openPlanner()}
     if(ev==="SIGNED_OUT"){user=null;granted=false;showLogin()}
   });
-  window.addEventListener("focus",()=>{if(user&&!pushTimer)cloudPull().then(render)});
+  /* pull the latest copy when the planner comes back to the screen (phones fire visibilitychange, not focus) */
+  const refresh=()=>{if(user&&granted&&!pushTimer&&!pulling&&!$("#dlg").open)cloudPull().then(render)};
+  window.addEventListener("focus",refresh);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
   window.addEventListener("online",()=>{if(user)cloudPush()});
 }
 /* ---------- events ---------- */
@@ -1545,6 +1602,9 @@ document.addEventListener("click",ev=>{
   if(a==="edit"&&post){ev.preventDefault();openEditor(post,false)}
   else if(a==="new"){ev.preventDefault();openEditor(P(b.dataset.date||todayIso(),"12:00",S.settings.platforms[0],S.settings.types[0],S.settings.pillars[0],"Idea","","","","",true),true)}
   else if(a==="posted"&&post){post.status="Posted";save();render();toast("Marked as posted. Add the results later.")}
+  else if(a==="lmode"){const v=($("#lEmail")||{}).value;if(b.dataset.m==="start")setPend("");showLogin("",b.dataset.m);const f=$("#lEmail");if(f&&v)f.value=v}
+  else if(a==="lotp"){doOtp()}
+  else if(a==="lresend"){doResend()}
   else if(a==="signout"){if(sb)sb.auth.signOut();try{localStorage.removeItem(KEY)}catch(e){}S=sample();}
   else if(a==="setlayout"){S.settings.layout=b.dataset.layout;save();render();toast("Layout changed");return}
   else if(a==="setlook"){S.settings.style=b.dataset.look;save();render();toast("Look changed");return}
@@ -1611,6 +1671,7 @@ document.addEventListener("change",ev=>{
 });
 document.addEventListener("submit",ev=>{
   if(ev.target.id==="loginForm"){ev.preventDefault();doLogin();return}
+  if(ev.target.id==="pwForm"){ev.preventDefault();doPw();return}
   if(ev.target.id==="unlockForm"){ev.preventDefault();doUnlock();return}
   if(ev.target.id==="wForm"){ev.preventDefault();const b=$("#wBrand").value.trim();if(!b)return;startOwn(b,$("#wHandle").value.trim());return}
   if(ev.target.id==="ideaForm"){ev.preventDefault();const tt=$("#iTitle").value.trim();if(!tt)return;S.ideas.unshift({id:"i"+Date.now(),title:tt,hook:"",pillar:$("#iPillar").value,platform:$("#iPlat").value});save();render();toast("Idea added to the jar")}
@@ -1638,18 +1699,18 @@ function wnMark(){S.seenNew=WNVER;try{localStorage.setItem(WNKEY,WNVER)}catch(e)
 function wnDraw(){let w=$("#wnWrap");if(!w){w=document.createElement("div");w.id="wnWrap";document.body.appendChild(w)}
   const mine=S.posts.map(photo).filter(Boolean).slice(-3),pics=mine.length===3?mine:[PHOTOS.p05,PHOTOS.p09,PHOTOS.p02];
   w.innerHTML=`<div class="wnbox paper" role="dialog" aria-modal="true" aria-labelledby="wnT"><span class="tape"></span><button type="button" class="wnx" data-wn="close" aria-label="Close">×</button>
-    <span class="wnkick">New update</span>
-    <h2 id="wnT">Your posts can now hold <em>more than one photo</em></h2>
-    <p class="wnlead">Perfect for carousels. Your posts are safe and right where you left them.</p>
-    <div class="wnrow"><div class="wnpics" aria-hidden="true">${pics.map((u,i)=>`<figure><img src="${u}" alt="">${i===2?`<span class="multi">3</span>`:""}</figure>`).join("")}</div>
+    <span class="wnkick">Version 1.1</span>
+    <h2 id="wnT">Signing in is <em>easier now</em></h2>
+    <p class="wnlead">Your posts are safe and right where you left them.</p>
+    <div class="wnrow"><div class="wnpics" aria-hidden="true">${pics.map(u=>`<figure><img src="${u}" alt=""></figure>`).join("")}</div>
     <ul class="wnlist">
-      <li><b>Add up to 10 photos</b> with the + under the photo</li>
-      <li><b>Swipe</b> to see them all</li>
-      <li><b>Tap "Cover"</b> to pick the main one</li>
-      <li><b>Feed preview</b> now shows 3:4 tiles, like Instagram</li>
+      <li><b>We email you a short code</b> to type in, instead of a link</li>
+      <li><b>Works everywhere,</b> including the Home Screen app on your phone</li>
+      <li><b>You stay signed in</b> on each device after the first time</li>
+      <li><b>Your phone and computer</b> pick up each other's changes when you open the planner</li>
     </ul></div>
     <details class="wnidea"><summary>Have a feature idea? <span>Optional</span></summary>${FRBOX("frWn")}</details>
-    <div class="wnfoot"><button type="button" class="btn ghost" data-wn="close">Got it</button><button type="button" class="btn pink" data-wn="try">${ICON.plus} Plan a carousel</button></div></div>`;
+    <div class="wnfoot"><button type="button" class="btn pink" data-wn="close">Got it</button></div></div>`;
   w.hidden=false}
 function wnClose(){const w=$("#wnWrap");if(w){w.hidden=true;w.innerHTML=""}wnMark()}
 document.addEventListener("click",ev=>{const w=$("#wnWrap");if(!w||w.hidden)return;
@@ -1657,6 +1718,7 @@ document.addEventListener("click",ev=>{const w=$("#wnWrap");if(!w||w.hidden)retu
   const b=ev.target.closest("[data-wn]");if(!b)return;
   if(b.dataset.wn==="close")wnClose();
   else if(b.dataset.wn==="try"){wnClose();const types=S.settings.types||[];openEditor(P(todayIso(),"12:00",S.settings.platforms[0],types.includes("Carousel")?"Carousel":types[0],S.settings.pillars[0],"Idea","","","","",true),true)}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.target.id==="lOtp"){ev.preventDefault();doOtp()}},true);
 document.addEventListener("keydown",ev=>{const w=$("#wnWrap");if(ev.key==="Escape"&&w&&!w.hidden)wnClose()});
 {const force=/[?&]whatsnew\b/.test(location.search);let tries=0;
  const t=setInterval(()=>{if(++tries>60){clearInterval(t);return}

@@ -1,0 +1,21 @@
+/* Repeats 1.3 */
+.recevery{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;font-size:13.5px;font-weight:600;color:var(--ink)}
+.recevery[hidden]{display:none}
+.recevery input{width:68px;text-align:center;font:inherit;font-weight:700;font-size:15px;padding:7px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink)}
+.recevery span:last-child{color:var(--soft);font-weight:500}
+.rechint{margin:8px 0 0;font-size:12.5px;color:var(--soft);font-weight:500;line-height:1.4}
+.rtlater-h{margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.rtlater{display:flex;flex-wrap:wrap;gap:6px}
+.rtl{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1px dashed var(--line);background:transparent;border-radius:12px;padding:7px 11px;font:inherit;color:inherit;cursor:pointer}
+.rtl b{font-size:13px;font-weight:700}
+.rtl span{font-size:11.5px;opacity:.7}
+.power .rtl{border-color:rgba(255,255,255,.35);color:#fff}
+.power .rtlater-h{color:#fff}
+.chart b small.chplan{display:block;font-size:11px;font-weight:600;color:var(--soft);margin-top:1px}
+.chart .star.chrest{opacity:.3}
+.chart .star.chdue{color:var(--pri)}
+.chart .dh.chtoday{color:var(--pri);font-weight:800}
+.chart .edbtn{position:static;flex:none;width:28px;height:28px;margin-left:6px}
+.chart .row{align-items:center}
+.chart .chname{cursor:pointer}
+.chart .chname:hover{text-decoration:underline;text-underline-offset:3px}

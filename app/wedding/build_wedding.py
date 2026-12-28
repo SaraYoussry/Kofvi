@@ -6,7 +6,7 @@
 Writes planner/wedding/index.html (+ manifest, service worker), rsvp/index.html and 404.html (routes kofvi.com/rsvp/<names>-<code>).
 Run from the repo root: python3 app/wedding/build_wedding.py"""
 from pathlib import Path
-import re
+import re, json
 root = Path(__file__).resolve().parents[2]
 src = (root / "app/wedding/app.html").read_text(encoding="utf-8")
 cloud = (root / "app/wedding/cloud.js").read_text(encoding="utf-8")
@@ -24,7 +24,33 @@ head = ('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-co
         '<meta name="description" content="The Wedding Edit by Kofvi: your whole wedding in one calm place.">\n'
         '<script src="/planner/config.js"></script>\n'
         '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>\n')
+# languages (1.2): app/wedding/i18n/*.tsv -> window.KI18N_DATA + i18n.js, loaded before the planner and the RSVP page
+def i18n_data():
+    langs = ["uk", "fr", "es"]
+    data = {l: {"x": {}, "t": {}, "h": {}, "s": {}, "r": []} for l in langs}
+    ph = lambda t: sorted(re.findall(r"\{(?:\d|T?\d|[a-z]\w*)\}|\$\d", t))
+    for f in sorted((root / "app/wedding/i18n").glob("*.tsv")):
+        for ln, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip() or line.startswith("#"):
+                continue
+            cols = line.split("\t")
+            assert len(cols) >= 4 and all(c.strip() for c in cols[:4]), f"{f.name}:{ln} needs English + 3 translations: {line!r}"
+            en, flags = cols[0].replace("\\n", "\n"), (cols[4] if len(cols) > 4 else "")
+            for l, v in zip(langs, cols[1:4]):
+                v = v.replace("\\n", "\n")
+                if en.startswith("re:"):
+                    re.compile(en[3:])
+                    data[l]["r"].append([en[3:], v])
+                    continue
+                if "‖" not in v:
+                    assert ph(en) == ph(v), f"{f.name}:{ln} {l}: placeholders differ: {en!r} -> {v!r}"
+                kind = "s" if "s" in flags else "h" if "<" in en else "t" if re.search(r"\{\d\}", en) else "x"
+                data[l][kind][en] = v
+    return "window.KI18N_DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
+I18N = "<script>\n" + i18n_data() + (root / "app/wedding/i18n.js").read_text(encoding="utf-8") + "\n</script>\n"
+
 s = src
+s = sub('<script>\n{\nconst KI=', I18N + '<script>\n{\nconst KI=', s)
 s = sub('<title>The Wedding Edit</title>', '<title>The Wedding Edit · Kofvi</title>\n' + head, s)
 s = sub("const K='kofvi-wedding-edit-v4';", "const K=/[?&]demo\\b/.test(location.search)?'kofvi-wedding-demo':'kofvi-wedding-v1';", s)
 # the untouched starting state, used for a brand-new account
@@ -36,6 +62,7 @@ s = sub("render();if(!S.seen)setTimeout(welcome,400);", cloud + "\nrender();if(!
 # guest RSVP page: copy the planner's CSS in
 css = re.search(r"<style>(.*?)</style>", src, re.S).group(1)
 rsvp = (root / "app/wedding/rsvp.html").read_text(encoding="utf-8").replace("/*APPCSS*/", css)
+rsvp = sub("<script>\n(()=>{", I18N + "<script>\n(()=>{", rsvp)
 (root / "rsvp").mkdir(exist_ok=True)
 (root / "rsvp/index.html").write_text(rsvp, encoding="utf-8")
 

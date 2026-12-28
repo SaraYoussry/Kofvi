@@ -1,0 +1,88 @@
+# ---------- found in QA (crawl of every page) ----------
+{0}% ready	готово на {0}%	{0} % prêt	{0} % listo
+{0}% of guests have answered.	Відповіли {0}% гостей.	{0} % des invités ont répondu.	Ha respondido el {0} % de los invitados.
+{0}% of budget	{0}% бюджету	{0} % du budget	{0} % del presupuesto
+Showing {0} of {1}.	Показано {0} з {1}.	{0} affichés sur {1}.	Mostrando {0} de {1}.
+Answer {0}	Відповідь {0}	Réponse {0}	Respuesta {0}
+Choice {0}	Варіант {0}	Choix {0}	Opción {0}
+2 minutes	2 хвилини	2 minutes	2 minutos
+Choosing one puts its price into the <b>{line}</b> line of your budget.	Обраний варіант додає свою ціну в рядок бюджету <b>{line}</b>.	En choisir un place son prix dans la ligne <b>{line}</b> de votre budget.	Al elegir una, su precio pasa a la línea <b>{line}</b> de tu presupuesto.
+Tap <b>Edit</b> to change anything, the camera to change a photo (or drag one in).	Натисніть <b>Змінити</b>, щоб змінити будь-що, або камеру, щоб змінити фото (чи перетягніть його).	Touchez <b>Modifier</b> pour tout changer, l'appareil photo pour changer une photo (ou glissez-en une).	Toca <b>Editar</b> para cambiar lo que quieras y la cámara para cambiar una foto (o arrastra una).
+Tap <b>Edit</b> to change anything.	Натисніть <b>Змінити</b>, щоб змінити будь-що.	Touchez <b>Modifier</b> pour tout changer.	Toca <b>Editar</b> para cambiar lo que quieras.
+Tap <b>Edit</b> to change any detail, the camera to add or change a photo, or drag a photo straight onto a guest.	Натисніть <b>Змінити</b>, щоб змінити будь-яку деталь, камеру, щоб додати чи змінити фото, або перетягніть фото просто на гостя.	Touchez <b>Modifier</b> pour changer un détail, l'appareil photo pour ajouter ou changer une photo, ou glissez une photo directement sur un invité.	Toca <b>Editar</b> para cambiar cualquier dato, la cámara para añadir o cambiar una foto, o arrastra una foto directamente sobre un invitado.
+<em>say yes</em> in {n} days	<em>скажуть «так»</em> за {n} дн.	<em>se disent oui</em> dans {n} jours	<em>se dan el sí</em> en {n} días
+<em>say yes</em> in {n} day	<em>скажуть «так»</em> за {n} день	<em>se disent oui</em> dans {n} jour	<em>se dan el sí</em> en {n} día
+{a} and {b} are at the same table. You asked to keep them apart.	{a} і {b} за одним столом. Ви просили посадити їх окремо.	{a} et {b} sont à la même table. Vous avez demandé de les séparer.	{a} y {b} están en la misma mesa. Pediste separarlos.
+Over plan: {list}.	Понад план: {list}.	Au-delà du prévu : {list}.	Por encima de lo previsto: {list}.
+{line} by {amt}	{line} на {amt}	{line} de {amt}	{line} en {amt}
+Inspiration	Натхнення	Inspiration	Inspiración
+Wedding photo	Весільне фото	Photo de mariage	Foto de boda
+Bride with veil	Наречена з фатою	Mariée avec voile	Novia con velo
+Ask this question	Ставити це запитання	Poser cette question	Hacer esta pregunta
+Hex code	HEX-код	Code hex	Código hex
+Move up	Вище	Monter	Subir
+Move down	Нижче	Descendre	Bajar
+Pick colour	Обрати колір	Choisir la couleur	Elegir color
+Pick from the colour wheel	Обрати на колірному колі	Choisir sur le cercle chromatique	Elegir en la rueda de color
+Priority name	Назва пріоритету	Nom de la priorité	Nombre de la prioridad
+Question guests see	Запитання, яке бачать гості	Question vue par les invités	Pregunta que ven los invitados
+Your question	Ваше запитання	Votre question	Tu pregunta
+Add something that matters to you, then press Enter	Додайте те, що важливо для вас, і натисніть Enter	Ajoutez ce qui compte pour vous, puis appuyez sur Entrée	Añade algo que te importe y pulsa Intro
+Find a guest	Знайти гостя	Trouver un invité	Buscar un invitado
+Search everything	Шукати всюди	Tout rechercher	Buscar en todo
+Search guests	Шукати гостей	Rechercher un invité	Buscar invitados
+re:^e\.g\. (.+)$	напр. $1	ex. $1	p. ej. $1
+e.g. June 14 to 24	напр. 14–24 червня	ex. du 14 au 24 juin	p. ej. del 14 al 24 de junio
+e.g. Amalfi Coast	напр. Амальфітанське узбережжя	ex. Côte amalfitaine	p. ej. Costa Amalfitana
+Choose this one	Обрати цей	Choisir celui-ci	Elegir esta
+Free seat: drag a guest here	Вільне місце: перетягніть сюди гостя	Place libre : glissez un invité ici	Asiento libre: arrastra aquí un invitado
+Setup always stays on	Налаштування завжди увімкнені	Les réglages restent toujours actifs	Los ajustes siempre están activos
+Activities	Розваги	Activités	Actividades
+Getting ready	Збори	Préparatifs	Preparativos
+Dress, veil & tux	Сукня, фата й смокінг	Robe, voile et smoking	Vestido, velo y esmoquin
+Black tie	Блек-тай	Tenue de soirée	Etiqueta
+Candles, ivory roses, olive	Свічки, айворі троянди, оливкові гілки	Bougies, roses ivoire, olivier	Velas, rosas marfil, olivo
+Sage, ivory, candlelight	Шавлія, айворі, світло свічок	Sauge, ivoire, bougies	Salvia, marfil, luz de velas
+Food, photos, the party	Їжа, фото, вечірка	Le repas, les photos, la fête	La comida, las fotos, la fiesta
+How we met · the proposal	Як ми познайомилися · освідчення	Notre rencontre · la demande	Cómo nos conocimos · la pedida
+Friday to Sunday	З п'ятниці по неділю	Du vendredi au dimanche	De viernes a domingo
+Room block	Блок номерів	Bloc de chambres	Bloque de habitaciones
+total budget	загальний бюджет	budget total	presupuesto total
+Rosewood Hall booked	Rosewood Hall заброньовано	Rosewood Hall réservé	Rosewood Hall reservado
+Ready to send	Готово до надсилання	Prêt à envoyer	Listo para enviar
+Find their seat	Знайти місце	Trouver sa place	Ver su asiento
+What your guests see · try it	Що бачать гості · спробуйте	Ce que voient vos invités · essayez	Lo que ven tus invitados · pruébalo
+a deadline or payment	дедлайн або платіж	une échéance ou un paiement	un plazo o un pago
+another quote to compare	ще одна пропозиція для порівняння	un autre devis à comparer	otro presupuesto para comparar
+hair and makeup	зачіска та макіяж	coiffure et maquillage	peluquería y maquillaje
+tap to open Payments	натисніть, щоб відкрити Платежі	touchez pour ouvrir Paiements	toca para abrir Pagos
+tap to open the checklist	натисніть, щоб відкрити список справ	touchez pour ouvrir la checklist	toca para abrir la lista de tareas
+re:^Choices are your events: (.+)$	Варіанти: ваші події: $1	Les choix sont vos événements : $1	Las opciones son tus eventos: $1
+Every couple gets their own link with a private code at the end, so no two weddings ever share one. In this preview the link isn't live yet: try the guest form on the right instead.	Кожна пара отримує власне посилання з приватним кодом у кінці, тож жодні два весілля не мають однакового. У цьому перегляді посилання ще не працює: спробуйте форму гостя праворуч.	Chaque couple reçoit son propre lien avec un code privé à la fin : deux mariages n'en partagent jamais un. Dans cet aperçu, le lien n'est pas encore actif : essayez plutôt le formulaire à droite.	Cada pareja tiene su propio enlace con un código privado al final, así que dos bodas nunca comparten uno. En esta vista previa el enlace aún no funciona: prueba el formulario de la derecha.
+Every page fills itself: countdown, checklist dates, calendar, budget.	Кожна сторінка заповнюється сама: зворотний відлік, дати справ, календар, бюджет.	Chaque page se remplit toute seule : compte à rebours, dates de la checklist, calendrier, budget.	Cada página se rellena sola: cuenta atrás, fechas de tareas, calendario y presupuesto.
+Name and yes or no are always asked. Tick a question to ask it, tap its text to reword it, and edit its choices. The preview updates as you go.	Ім'я та «так чи ні» запитуються завжди. Позначте запитання, щоб його ставити, натисніть на текст, щоб переформулювати, і змініть варіанти. Перегляд оновлюється одразу.	Le nom et le oui ou non sont toujours demandés. Cochez une question pour la poser, touchez son texte pour la reformuler et modifiez ses choix. L'aperçu se met à jour au fur et à mesure.	El nombre y el sí o no siempre se preguntan. Marca una pregunta para hacerla, toca su texto para cambiarlo y edita sus opciones. La vista previa se actualiza al momento.
+Names, RSVPs, meals, dietary needs, tables and events, one guest per row.	Імена, відповіді, страви, харчові потреби, столи й події, один гість на рядок.	Noms, réponses, repas, régimes, tables et événements, un invité par ligne.	Nombres, respuestas, menús, necesidades alimentarias, mesas y eventos, un invitado por fila.
+Switch off any page you don't need. It leaves the menu, search and alerts. Nothing you typed is lost, switch it back on any time.	Вимкніть сторінки, які вам не потрібні. Вони зникнуть з меню, пошуку й сповіщень. Нічого з введеного не втратиться, увімкніть їх знову будь-коли.	Désactivez les pages dont vous n'avez pas besoin. Elles quittent le menu, la recherche et les alertes. Rien de ce que vous avez saisi n'est perdu : réactivez-les quand vous voulez.	Desactiva las páginas que no necesites. Salen del menú, la búsqueda y los avisos. No se pierde nada de lo que escribiste: vuelve a activarlas cuando quieras.
+▶ Listen	▶ Слухати	▶ Écouter	▶ Escuchar
+$ US dollar	$ Долар США	$ Dollar US	$ Dólar estadounidense
+€ Euro	€ Євро	€ Euro	€ Euro
+£ Pound	£ Фунт стерлінгів	£ Livre sterling	£ Libra esterlina
+₴ Ukrainian hryvnia	₴ Українська гривня	₴ Hryvnia ukrainienne	₴ Grivna ucraniana
+C$ Canadian dollar	C$ Канадський долар	C$ Dollar canadien	C$ Dólar canadiense
+A$ Australian dollar	A$ Австралійський долар	A$ Dollar australien	A$ Dólar australiano
+# starter table names (a new plan starts with them in your language)
+Head table	Головний стіл	Table d'honneur	Mesa presidencial	s
+Family	Родина	Famille	Familia	s
+Table 1	Стіл 1	Table 1	Mesa 1	s
+Table 2	Стіл 2	Table 2	Mesa 2	s
+Table 3	Стіл 3	Table 3	Mesa 3	s
+Table 4	Стіл 4	Table 4	Mesa 4	s
+Table 5	Стіл 5	Table 5	Mesa 5	s
+Table 6	Стіл 6	Table 6	Mesa 6	s
+Table 7	Стіл 7	Table 7	Mesa 7	s
+Table 8	Стіл 8	Table 8	Mesa 8	s
+Table 9	Стіл 9	Table 9	Mesa 9	s
+Table 10	Стіл 10	Table 10	Mesa 10	s
+Table 11	Стіл 11	Table 11	Mesa 11	s
+Table 12	Стіл 12	Table 12	Mesa 12	s
+<b>{a}</b> of <b>{n}</b> coming	<b>{a}</b> з <b>{n}</b> прийдуть	<b>{a}</b> sur <b>{n}</b> viennent	<b>{a}</b> de <b>{n}</b> vienen

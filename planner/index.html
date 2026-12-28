@@ -106,6 +106,21 @@ footer a:hover{color:var(--honey)}
     <button class="btn" type="submit" id="sendBtn">Send link</button>
    </div>
    <div class="msg" id="signinMsg" role="status" aria-live="polite"></div>
+   <p style="margin:14px 0 0;font-size:15px"><button type="button" class="link" id="pwToggle">Got a password from Kofvi support?</button></p>
+  </div>
+ </form>
+
+ <form class="card signin hide" id="pwForm" novalidate>
+  <div>
+   <h2>Sign in with a password</h2>
+   <p class="intro" style="font-size:15px">Use this only if Kofvi support sent you a password. Everyone else signs in with a link from their email.</p>
+   <div class="fields">
+    <div><label for="pwEmail">Email</label><input id="pwEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+    <div><label for="pwPass">Password</label><input id="pwPass" type="password" autocomplete="current-password" placeholder="From your Etsy message" required></div>
+    <button class="btn" type="submit" id="pwBtn">Sign in</button>
+   </div>
+   <div class="msg" id="pwMsg" role="status" aria-live="polite"></div>
+   <p style="margin:14px 0 0;font-size:15px"><button type="button" class="link" id="pwBack">Back to sign-in by email</button></p>
   </div>
  </form>
 
@@ -156,14 +171,15 @@ const PLANNERS = [
 
 const $ = id => document.getElementById(id);
 const CFG = window.KOFVI_CONFIG || {};
-let sb = null, user = null, owned = null; // owned: Set of product ids, or null when unknown
+let PW = false, sb = null, user = null, owned = null; // owned: Set of product ids, or null when unknown
 
 try { if (window.supabase && CFG.supabaseUrl) sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey); } catch (e) { console.error(e); }
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 function render(){
-  $('signinForm').classList.toggle('hide', !!user);
+  $('signinForm').classList.toggle('hide', !!user || PW);
+  $('pwForm').classList.toggle('hide', !!user || !PW);
   $('unlockForm').classList.toggle('hide', !user);
   $('signOut').classList.toggle('hide', !user);
   $('whoEmail').textContent = user ? user.email : '';
@@ -234,6 +250,21 @@ $('signinForm').addEventListener('submit', async e => {
     return;
   }
   msg.className = 'msg ok'; msg.textContent = 'Check your inbox. We sent a sign-in link to ' + email + '.';
+});
+
+$('pwToggle').addEventListener('click', () => { PW = true; $('pwEmail').value = $('email').value.trim(); render(); $('pwEmail').focus(); });
+$('pwBack').addEventListener('click', () => { PW = false; render(); });
+$('pwForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('pwEmail').value.trim(), password = $('pwPass').value, msg = $('pwMsg');
+  if (!email || !password) { msg.className = 'msg err'; msg.textContent = 'Type your email and the password from your Etsy message.'; return; }
+  if (!sb) { msg.className = 'msg err'; msg.textContent = 'Sign-in is not available right now. Please try again later.'; return; }
+  $('pwBtn').disabled = true; msg.className = 'msg'; msg.textContent = 'Checking…';
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  $('pwBtn').disabled = false;
+  if (error) { msg.className = 'msg err'; msg.textContent = /invalid|credentials/i.test(error.message) ? "That email and password don't match. Copy the password exactly as it appears in your Etsy message." : error.message; return; }
+  PW = false; msg.textContent = ''; $('pwPass').value = '';
+  user = data.user; await loadOwned(); render();
 });
 
 $('unlockForm').addEventListener('submit', async e => {

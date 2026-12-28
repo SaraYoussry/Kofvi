@@ -1,0 +1,181 @@
+# ---------- account: sign-in, unlock, sharing, weddings, What's new (cloud.js) ----------
+Opening your planner…	Відкриваємо ваш планер…	Ouverture de votre planner…	Abriendo tu planner…
+Kofvi account	Акаунт Kofvi	Compte Kofvi	Cuenta Kofvi
+by Kofvi	від Kofvi	par Kofvi	por Kofvi
+1 Your email	1 Ваш email	1 Votre e-mail	1 Tu email
+2 Your code	2 Ваш код	2 Votre code	2 Tu código
+1 Your details	1 Ваші дані	1 Vos infos	1 Tus datos
+Join a shared plan	Приєднатися до спільного плану	Rejoindre un plan partagé	Unirte a un plan compartido
+Someone added you to their wedding plan. Type the email they invited, and we'll send you a short code. No access code needed.	Вас додали до весільного плану. Введіть email, на який вас запросили, і ми надішлемо короткий код. Код доступу не потрібен.	Quelqu'un vous a ajouté à son plan de mariage. Saisissez l'e-mail invité et nous vous enverrons un code court. Aucun code d'accès nécessaire.	Alguien te ha añadido a su plan de boda. Escribe el email al que te invitaron y te enviaremos un código corto. No necesitas código de acceso.
+The email you were invited with	Email, на який вас запросили	L'e-mail avec lequel vous avez été invité	El email con el que te invitaron
+Email me my code	Надіслати код на email	M'envoyer mon code	Envíame mi código
+Bought the planner on Etsy?	Купили планер на Etsy?	Vous avez acheté le planner sur Etsy ?	¿Compraste el planner en Etsy?
+Sign in here	Увійдіть тут	Connectez-vous ici	Inicia sesión aquí
+Sign in to your planner	Увійдіть у свій планер	Connectez-vous à votre planner	Inicia sesión en tu planner
+No password needed. We email you a short code, you type it here, and you're in.	Пароль не потрібен. Ми надішлемо короткий код на email, ви введете його тут, і все готово.	Pas de mot de passe. Nous vous envoyons un code court par e-mail, vous le saisissez ici, et c'est parti.	Sin contraseña. Te enviamos un código corto por email, lo escribes aquí y listo.
+First time here	Я тут уперше	Première fois	Primera vez
+I've signed in before	Я вже входив(-ла)	Je me suis déjà connecté	Ya he entrado antes
+Your email	Ваш email	Votre e-mail	Tu email
+Access code	Код доступу	Code d'accès	Código de acceso
+from the PDF you downloaded on Etsy	з PDF, який ви завантажили на Etsy	dans le PDF téléchargé sur Etsy	del PDF que descargaste en Etsy
+e.g. KOFVI-WED-XXXX	напр. KOFVI-WED-XXXX	ex. KOFVI-WED-XXXX	p. ej. KOFVI-WED-XXXX
+Invited to someone's plan?	Вас запросили до чужого плану?	Invité sur le plan de quelqu'un ?	¿Te invitaron a un plan?
+Join it here	Приєднайтеся тут	Rejoignez-le ici	Únete aquí
+Just looking?	Просто дивитесь?	Vous jetez un œil ?	¿Solo miras?
+Try the demo	Спробуйте демо	Essayez la démo	Prueba la demo
+, no sign-in needed ·	, без входу ·	, sans connexion ·	, sin iniciar sesión ·
+All Kofvi planners	Усі планери Kofvi	Tous les planners Kofvi	Todos los planners Kofvi
+Check your email	Перевірте пошту	Vérifiez vos e-mails	Revisa tu email
+We sent a sign-in code to <b>{email}</b>. Open that email, then type the code here.	Ми надіслали код входу на <b>{email}</b>. Відкрийте лист і введіть код тут.	Nous avons envoyé un code de connexion à <b>{email}</b>. Ouvrez cet e-mail, puis saisissez le code ici.	Hemos enviado un código de acceso a <b>{email}</b>. Abre ese email y escribe el código aquí.
+Code from the email	Код із листа	Code reçu par e-mail	Código del email
+Open my planner	Відкрити мій планер	Ouvrir mon planner	Abrir mi planner
+No email after a minute? Check <b>Spam</b> or <b>Promotions</b>.	Листа немає вже хвилину? Перевірте <b>Спам</b> або <b>Промоакції</b>.	Pas d'e-mail après une minute ? Vérifiez les <b>Spams</b> ou <b>Promotions</b>.	¿No llega el email en un minuto? Revisa <b>Spam</b> o <b>Promociones</b>.
+The code works on any phone, tablet or computer. Just type it here.	Код працює на будь-якому телефоні, планшеті чи комп'ютері. Просто введіть його тут.	Le code fonctionne sur n'importe quel téléphone, tablette ou ordinateur. Saisissez-le simplement ici.	El código funciona en cualquier móvil, tablet u ordenador. Solo escríbelo aquí.
+Each code works once, for one hour. Use the newest email.	Кожен код діє один раз, протягом години. Використовуйте найновіший лист.	Chaque code ne sert qu'une fois, pendant une heure. Utilisez l'e-mail le plus récent.	Cada código sirve una vez, durante una hora. Usa el email más reciente.
+Send a new code	Надіслати новий код	Envoyer un nouveau code	Enviar un código nuevo
+Use a different email	Інший email	Utiliser un autre e-mail	Usar otro email
+Unlock your planner	Розблокуйте планер	Débloquez votre planner	Desbloquea tu planner
+You're signed in as <b>{email}</b>, but The Wedding Edit isn't on your account yet. Enter the access code from your Etsy download.	Ви увійшли як <b>{email}</b>, але The Wedding Edit ще не додано до вашого акаунта. Введіть код доступу з файлу, завантаженого на Etsy.	Vous êtes connecté en tant que <b>{email}</b>, mais The Wedding Edit n'est pas encore sur votre compte. Saisissez le code d'accès de votre téléchargement Etsy.	Has iniciado sesión como <b>{email}</b>, pero The Wedding Edit aún no está en tu cuenta. Escribe el código de acceso de tu descarga de Etsy.
+Were you invited to someone's plan? Ask them to add <b>{email}</b> in Setup › Share this plan, then tap {check}.	Вас запросили до чужого плану? Попросіть додати <b>{email}</b> у Налаштування › Поділитися планом, потім натисніть {check}.	Vous avez été invité sur un plan ? Demandez d'ajouter <b>{email}</b> dans Réglages › Partager ce plan, puis touchez {check}.	¿Te invitaron a un plan? Pide que añadan <b>{email}</b> en Ajustes › Compartir este plan y luego toca {check}.
+Check again	Перевірити ще раз	Vérifier à nouveau	Comprobar de nuevo
+this email	цей email	cet e-mail	este email
+Unlock	Розблокувати	Débloquer	Desbloquear
+Sending…	Надсилаємо…	Envoi…	Enviando…
+Checking…	Перевіряємо…	Vérification…	Comprobando…
+Opening…	Відкриваємо…	Ouverture…	Abriendo…
+Adding…	Додаємо…	Ajout…	Añadiendo…
+Saving…	Зберігаємо…	Enregistrement…	Guardando…
+Sending a new code…	Надсилаємо новий код…	Envoi d'un nouveau code…	Enviando un código nuevo…
+New code sent. Use the code from the newest email.	Новий код надіслано. Використовуйте код із найновішого листа.	Nouveau code envoyé. Utilisez le code du dernier e-mail.	Código nuevo enviado. Usa el código del email más reciente.
+Type the code from the email first.	Спершу введіть код із листа.	Saisissez d'abord le code reçu par e-mail.	Primero escribe el código del email.
+That code didn't work. Use the code from the newest email (each code works once, for one hour), or tap “Send a new code”.	Цей код не спрацював. Використайте код із найновішого листа (кожен код діє один раз, протягом години) або натисніть «Надіслати новий код».	Ce code n'a pas fonctionné. Utilisez le code du dernier e-mail (chaque code ne sert qu'une fois, pendant une heure) ou touchez « Envoyer un nouveau code ».	Ese código no ha funcionado. Usa el del email más reciente (cada código sirve una vez, durante una hora) o toca «Enviar un código nuevo».
+We couldn't check the code. Check your connection and try again.	Не вдалося перевірити код. Перевірте з'єднання і спробуйте ще раз.	Impossible de vérifier le code. Vérifiez votre connexion et réessayez.	No pudimos comprobar el código. Revisa tu conexión e inténtalo de nuevo.
+That access code isn't right. Copy it exactly as it appears in your Etsy PDF.	Код доступу неправильний. Скопіюйте його точно так, як у вашому PDF з Etsy.	Ce code d'accès n'est pas correct. Copiez-le exactement comme dans votre PDF Etsy.	Ese código de acceso no es correcto. Cópialo tal cual aparece en tu PDF de Etsy.
+That access code isn't right. Copy it exactly as it appears in your Etsy download.	Код доступу неправильний. Скопіюйте його точно так, як у файлі з Etsy.	Ce code d'accès n'est pas correct. Copiez-le exactement comme dans votre téléchargement Etsy.	Ese código de acceso no es correcto. Cópialo tal cual aparece en tu descarga de Etsy.
+This code is for a different Kofvi planner. Open that planner from kofvi.com/planner.	Цей код для іншого планера Kofvi. Відкрийте той планер на kofvi.com/planner.	Ce code correspond à un autre planner Kofvi. Ouvrez ce planner depuis kofvi.com/planner.	Este código es de otro planner de Kofvi. Ábrelo desde kofvi.com/planner.
+This email hasn't been invited yet. Ask the person who shared the plan to add this exact email, then try again.	Цей email ще не запросили. Попросіть людину, яка поділилася планом, додати саме цей email, і спробуйте ще раз.	Cet e-mail n'a pas encore été invité. Demandez à la personne qui a partagé le plan d'ajouter exactement cet e-mail, puis réessayez.	Este email aún no ha sido invitado. Pide a quien compartió el plan que añada exactamente este email e inténtalo de nuevo.
+We don't have an account for this email yet. Tap “First time here” and add the access code from your Etsy PDF.	Для цього email ще немає акаунта. Натисніть «Я тут уперше» і додайте код доступу з PDF з Etsy.	Aucun compte n'existe encore pour cet e-mail. Touchez « Première fois » et ajoutez le code d'accès de votre PDF Etsy.	Aún no hay una cuenta para este email. Toca «Primera vez» y añade el código de acceso de tu PDF de Etsy.
+Too many emails were sent just now. Please wait a few minutes, then try again.	Щойно надіслано забагато листів. Зачекайте кілька хвилин і спробуйте ще раз.	Trop d'e-mails viennent d'être envoyés. Patientez quelques minutes, puis réessayez.	Se han enviado demasiados emails. Espera unos minutos e inténtalo de nuevo.
+Please wait a minute before asking for another code.	Зачекайте хвилину, перш ніж просити новий код.	Patientez une minute avant de demander un autre code.	Espera un minuto antes de pedir otro código.
+We couldn't reach the sign-in service. Check your connection and try again.	Не вдалося з'єднатися зі службою входу. Перевірте з'єднання і спробуйте ще раз.	Impossible de joindre le service de connexion. Vérifiez votre connexion et réessayez.	No pudimos conectar con el servicio de acceso. Revisa tu conexión e inténtalo de nuevo.
+We couldn't reach your account. Check your connection and refresh.	Не вдалося з'єднатися з вашим акаунтом. Перевірте з'єднання й оновіть сторінку.	Impossible d'accéder à votre compte. Vérifiez votre connexion et actualisez.	No pudimos acceder a tu cuenta. Revisa tu conexión y recarga.
+That button opened in a different app than the one you signed in from. Ask for a new code below, then type the code from the email.	Кнопка відкрилася в іншому застосунку, ніж той, де ви входили. Попросіть новий код нижче й введіть код із листа.	Ce bouton s'est ouvert dans une autre appli que celle où vous vous êtes connecté. Demandez un nouveau code ci-dessous, puis saisissez le code reçu.	Ese botón se abrió en otra app distinta a la que usaste para entrar. Pide un código nuevo abajo y escribe el código del email.
+Sign out	Вийти	Se déconnecter	Cerrar sesión
+Sign out on this device? Your plan stays safe in your account.	Вийти на цьому пристрої? Ваш план залишиться у вашому акаунті.	Se déconnecter sur cet appareil ? Votre plan reste en sécurité dans votre compte.	¿Cerrar sesión en este dispositivo? Tu plan sigue a salvo en tu cuenta.
+Saved for everyone on this plan	Збережено для всіх у цьому плані	Enregistré pour tous sur ce plan	Guardado para todos en este plan
+Saved to your account	Збережено у вашому акаунті	Enregistré dans votre compte	Guardado en tu cuenta
+Offline. Saved on this device	Офлайн. Збережено на цьому пристрої	Hors ligne. Enregistré sur cet appareil	Sin conexión. Guardado en este dispositivo
+Couldn't save. Trying again soon	Не вдалося зберегти. Скоро спробуємо знову	Échec de l'enregistrement. Nouvel essai bientôt	No se pudo guardar. Lo intentaremos pronto
+{name} updated the plan	{name} оновлює план	{name} a mis à jour le plan	{name} ha actualizado el plan
+You've been added to {names}'s plan	Вас додали до плану {names}	Vous avez été ajouté au plan de {names}	Te han añadido al plan de {names}
+You've been added to a shared plan	Вас додали до спільного плану	Vous avez été ajouté à un plan partagé	Te han añadido a un plan compartido
+{who} shared their wedding plan with you. You can switch between them any time in Setup › Your weddings.	{who} ділиться з вами весільним планом. Перемикатися між планами можна будь-коли в Налаштування › Ваші весілля.	{who} a partagé son plan de mariage avec vous. Vous pouvez passer de l'un à l'autre à tout moment dans Réglages › Vos mariages.	{who} ha compartido su plan de boda contigo. Puedes cambiar entre ellos cuando quieras en Ajustes › Tus bodas.
+Someone	Хтось	Quelqu'un	Alguien
+They	Ця людина	Cette personne	Esa persona
+Open it now	Відкрити зараз	L'ouvrir maintenant	Abrirlo ahora
+Later	Пізніше	Plus tard	Más tarde
+You're no longer on this plan	Ви більше не в цьому плані	Vous ne faites plus partie de ce plan	Ya no estás en este plan
+The person who shared it removed you, or you left it. Nothing in the plan was deleted, and they can add you again any time.	Людина, яка поділилася планом, вилучила вас, або ви вийшли самі. У плані нічого не видалено, і вас можуть додати знову будь-коли.	La personne qui l'a partagé vous a retiré, ou vous l'avez quitté. Rien n'a été supprimé et elle peut vous rajouter à tout moment.	Quien lo compartió te quitó, o saliste tú. No se borró nada del plan y pueden volver a añadirte cuando quieran.
+Continue	Продовжити	Continuer	Continuar
+This plan isn't ready yet	Цей план ще не готовий	Ce plan n'est pas encore prêt	Este plan aún no está listo
+{who} hasn't opened their planner yet. Ask them to open it once, then come back here.	{who} ще не відкривав(-ла) свій планер. Попросіть відкрити його один раз, а потім поверніться сюди.	{who} n'a pas encore ouvert son planner. Demandez-lui de l'ouvrir une fois, puis revenez ici.	{who} aún no ha abierto su planner. Pídele que lo abra una vez y vuelve aquí.
+The person who invited you	Людина, яка вас запросила	La personne qui vous a invité	La persona que te invitó
+Try again	Спробувати ще раз	Réessayer	Reintentar
+{name} just RSVPed	{name} щойно відповів(-ла)	{name} vient de répondre	{name} acaba de responder
+{0} new RSVPs in your guest list	{0} нова відповідь у списку гостей ‖ {0} нові відповіді у списку гостей ‖ {0} нових відповідей у списку гостей	{0} nouvelle réponse dans votre liste ‖ {0} nouvelles réponses dans votre liste	{0} respuesta nueva en tu lista ‖ {0} respuestas nuevas en tu lista
+Add it to your Home Screen	Додайте на головний екран	Ajoutez-le à l'écran d'accueil	Añádelo a tu pantalla de inicio
+Then it opens like an app, full screen, with one tap.	Тоді він відкриватиметься як застосунок, на весь екран, одним дотиком.	Il s'ouvrira alors comme une appli, en plein écran, d'un seul geste.	Así se abrirá como una app, a pantalla completa, con un toque.
+Open <b>kofvi.com/planner/wedding</b> in <b>Safari</b>.	Відкрийте <b>kofvi.com/planner/wedding</b> у <b>Safari</b>.	Ouvrez <b>kofvi.com/planner/wedding</b> dans <b>Safari</b>.	Abre <b>kofvi.com/planner/wedding</b> en <b>Safari</b>.
+Tap the <b>Share</b> button (the square with an arrow).	Натисніть кнопку <b>Поділитися</b> (квадрат зі стрілкою).	Touchez le bouton <b>Partager</b> (le carré avec une flèche).	Toca el botón <b>Compartir</b> (el cuadrado con una flecha).
+Tap <b>Add to Home Screen</b>, then <b>Add</b>.	Натисніть <b>На початковий екран</b>, потім <b>Додати</b>.	Touchez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.	Toca <b>Añadir a pantalla de inicio</b> y luego <b>Añadir</b>.
+Open <b>kofvi.com/planner/wedding</b> in <b>Chrome</b> or <b>Edge</b>.	Відкрийте <b>kofvi.com/planner/wedding</b> у <b>Chrome</b> або <b>Edge</b>.	Ouvrez <b>kofvi.com/planner/wedding</b> dans <b>Chrome</b> ou <b>Edge</b>.	Abre <b>kofvi.com/planner/wedding</b> en <b>Chrome</b> o <b>Edge</b>.
+Open the browser menu (⋮).	Відкрийте меню браузера (⋮).	Ouvrez le menu du navigateur (⋮).	Abre el menú del navegador (⋮).
+Tap <b>Install app</b> or <b>Add to Home screen</b>.	Натисніть <b>Установити застосунок</b> або <b>Додати на головний екран</b>.	Touchez <b>Installer l'appli</b> ou <b>Ajouter à l'écran d'accueil</b>.	Toca <b>Instalar app</b> o <b>Añadir a pantalla de inicio</b>.
+Got it	Зрозуміло	Compris	Entendido
+Plan together	Плануйте разом	Planifier ensemble	Planificad juntos
+Share this plan	Поділитися планом	Partager ce plan	Compartir este plan
+Sharing is being switched on for your account. Please check again in a little while.	Спільний доступ вмикається для вашого акаунта. Перевірте трохи згодом.	Le partage est en cours d'activation pour votre compte. Revenez dans un petit moment.	Estamos activando el uso compartido en tu cuenta. Vuelve a mirar en un rato.
+You	Ви	Vous	Tú
+Owner	Власник	Propriétaire	Propietario
+Joined	Приєднався	A rejoint	Se unió
+Can edit	Може редагувати	Peut modifier	Puede editar
+Plan owner	Власник плану	Propriétaire du plan	Propietario del plan
+Copy invite	Копіювати запрошення	Copier l'invitation	Copiar invitación
+Remove {name}	Вилучити {name}	Retirer {name}	Quitar a {name}
+Now send {name} the invite	Тепер надішліть запрошення: {name}	Envoyez maintenant l'invitation à {name}	Ahora envía la invitación a {name}
+They open the link, type <b>{email}</b>, and type the code we email them. No access code needed.	Людина відкриває посилання, вводить <b>{email}</b> і код, який ми надішлемо на пошту. Код доступу не потрібен.	La personne ouvre le lien, saisit <b>{email}</b>, puis le code que nous lui envoyons. Aucun code d'accès nécessaire.	Abre el enlace, escribe <b>{email}</b> y el código que le enviamos por email. No necesita código de acceso.
+Our wedding plan in The Wedding Edit	Наш весільний план у The Wedding Edit	Notre plan de mariage dans The Wedding Edit	Nuestro plan de boda en The Wedding Edit
+Their email	Їхній email	Son e-mail	Su email
+Name or role	Ім'я або роль	Nom ou rôle	Nombre o rol
+(optional)	(необов'язково)	(facultatif)	(opcional)
+name@example.com	name@example.com	nom@exemple.com	nombre@ejemplo.com
+e.g. Mason, groom	напр. Марко, наречений	ex. Mason, marié	p. ej. Mason, novio
+Add to this plan	Додати до плану	Ajouter à ce plan	Añadir a este plan
+Leave this plan	Вийти з плану	Quitter ce plan	Salir de este plan
+You can be added again any time.	Вас можуть додати знову будь-коли.	Vous pourrez être ajouté à nouveau à tout moment.	Pueden volver a añadirte cuando quieran.
+Leave	Вийти	Quitter	Salir
+You're on {names}'s plan	Ви в плані {names}	Vous êtes sur le plan de {names}	Estás en el plan de {names}
+Add your partner, your wedding planner or family. Each person signs in with their own email, on their own phone, tablet or computer, and you all edit this same plan. Changes show up for everyone within seconds.	Додайте партнера, весільного організатора чи рідних. Кожен входить зі своїм email на своєму телефоні, планшеті чи комп'ютері, і ви всі редагуєте один план. Зміни бачать усі за лічені секунди.	Ajoutez votre partenaire, votre wedding planner ou votre famille. Chacun se connecte avec son propre e-mail, sur son téléphone, sa tablette ou son ordinateur, et vous modifiez tous le même plan. Les changements apparaissent pour tous en quelques secondes.	Añade a tu pareja, a tu wedding planner o a tu familia. Cada persona entra con su propio email, en su móvil, tablet u ordenador, y todos editáis el mismo plan. Los cambios se ven en segundos.
+Everyone below can open and edit this plan. Your changes save for all of them within seconds.	Усі нижче можуть відкривати й редагувати цей план. Ваші зміни зберігаються для всіх за лічені секунди.	Toutes les personnes ci-dessous peuvent ouvrir et modifier ce plan. Vos changements sont enregistrés pour tous en quelques secondes.	Todos los de abajo pueden abrir y editar este plan. Tus cambios se guardan para todos en segundos.
+Type their full email address, like name@gmail.com.	Введіть повну адресу email, наприклад name@gmail.com.	Saisissez l'adresse e-mail complète, par exemple nom@gmail.com.	Escribe su email completo, por ejemplo nombre@gmail.com.
+We couldn't add them. Check your connection and try again.	Не вдалося додати. Перевірте з'єднання і спробуйте ще раз.	Impossible de l'ajouter. Vérifiez votre connexion et réessayez.	No pudimos añadirle. Revisa tu conexión e inténtalo de nuevo.
+That's your own email. Add the other person's email.	Це ваш власний email. Додайте email іншої людини.	C'est votre propre e-mail. Ajoutez celui de l'autre personne.	Ese es tu propio email. Añade el de la otra persona.
+This email is already on your plan.	Цей email уже є у вашому плані.	Cet e-mail est déjà sur votre plan.	Este email ya está en tu plan.
+A plan can have up to 10 people. Remove someone to add a new person.	У плані може бути до 10 людей. Вилучіть когось, щоб додати нову людину.	Un plan peut compter jusqu'à 10 personnes. Retirez quelqu'un pour en ajouter une nouvelle.	Un plan puede tener hasta 10 personas. Quita a alguien para añadir a otra.
+Only the person who owns this plan can add people.	Додавати людей може лише власник плану.	Seul le propriétaire du plan peut ajouter des personnes.	Solo el propietario del plan puede añadir personas.
+{name} added. Now send them the invite.	{name}: додано. Тепер надішліть запрошення.	{name} ajouté. Envoyez-lui maintenant l'invitation.	{name} añadido. Ahora envíale la invitación.
+Invite copied. Paste it in a text or email.	Запрошення скопійовано. Вставте його в повідомлення чи email.	Invitation copiée. Collez-la dans un SMS ou un e-mail.	Invitación copiada. Pégala en un mensaje o email.
+Remove {name} from this plan? They won't be able to open it any more. Nothing in the plan is deleted.	Вилучити {name} з плану? Ця людина більше не зможе його відкрити. У плані нічого не видаляється.	Retirer {name} de ce plan ? Cette personne ne pourra plus l'ouvrir. Rien n'est supprimé du plan.	¿Quitar a {name} de este plan? Ya no podrá abrirlo. No se borra nada del plan.
+{name} removed from the plan	{name}: вилучено з плану	{name} retiré du plan	{name} quitado del plan
+Couldn't remove them. Try again.	Не вдалося вилучити. Спробуйте ще раз.	Impossible de la retirer. Réessayez.	No se pudo quitar. Inténtalo de nuevo.
+Leave {names}'s plan? You won't see it any more unless they add you again.	Вийти з плану {names}? Ви більше не бачитимете його, доки вас не додадуть знову.	Quitter le plan de {names} ? Vous ne le verrez plus à moins d'être rajouté.	¿Salir del plan de {names}? Ya no lo verás a menos que te vuelvan a añadir.
+Couldn't leave the plan. Try again.	Не вдалося вийти з плану. Спробуйте ще раз.	Impossible de quitter le plan. Réessayez.	No se pudo salir del plan. Inténtalo de nuevo.
+Hi {name}!	Привіт, {name}!	Bonjour {name} !	¡Hola, {name}!
+Hi!	Привіт!	Bonjour !	¡Hola!
+I've added you to {names}'s wedding plan in The Wedding Edit, so we can plan it together.\n\n1. Open {url}\n2. Type this email: {email}\n3. Type the short code we email you.\n\nIt works on any phone, tablet or computer, and everything we change saves for both of us.	Я додав(-ла) тебе до весільного плану {names} у The Wedding Edit, щоб ми планували разом.\n\n1. Відкрий {url}\n2. Введи цей email: {email}\n3. Введи короткий код, який ми надішлемо на пошту.\n\nПрацює на будь-якому телефоні, планшеті чи комп'ютері, і все, що ми змінюємо, зберігається для нас обох.	Je t'ai ajouté au plan de mariage de {names} dans The Wedding Edit, pour qu'on le prépare ensemble.\n\n1. Ouvre {url}\n2. Saisis cet e-mail : {email}\n3. Saisis le code court que nous t'envoyons.\n\nÇa marche sur n'importe quel téléphone, tablette ou ordinateur, et tout ce qu'on change est enregistré pour nous deux.	Te he añadido al plan de boda de {names} en The Wedding Edit para que lo planifiquemos juntos.\n\n1. Abre {url}\n2. Escribe este email: {email}\n3. Escribe el código corto que te enviaremos.\n\nFunciona en cualquier móvil, tablet u ordenador, y todo lo que cambiemos se guarda para los dos.
+this wedding	це весілля	ce mariage	esta boda
+Your weddings	Ваші весілля	Vos mariages	Tus bodas
+Switch wedding	Змінити весілля	Changer de mariage	Cambiar de boda
+Planning more than one wedding?	Плануєте кілька весіль?	Vous organisez plusieurs mariages ?	¿Planificas más de una boda?
+Wedding planners: give each couple their own plan, then share it with them. Every wedding keeps its own guests, budget, seating and RSVP page.	Весільним організаторам: створіть окремий план для кожної пари й поділіться ним. Кожне весілля має власних гостей, бюджет, розсадку і сторінку RSVP.	Wedding planners : donnez à chaque couple son propre plan, puis partagez-le avec lui. Chaque mariage garde ses invités, son budget, son plan de table et sa page RSVP.	Wedding planners: da a cada pareja su propio plan y compártelo con ella. Cada boda tiene sus invitados, presupuesto, mesas y página RSVP.
+Plans other people shared with you.	Плани, якими з вами поділилися.	Les plans que d'autres ont partagés avec vous.	Planes que otras personas compartieron contigo.
+New wedding	Нове весілля	Nouveau mariage	Nueva boda
+Shared plan	Спільний план	Plan partagé	Plan compartido
+Your first wedding	Ваше перше весілля	Votre premier mariage	Tu primera boda
+Shared by {who}	Поділився(-лася): {who}	Partagé par {who}	Compartido por {who}
+Open now	Відкрито	Ouvert	Abierto
+Open	Відкрити	Ouvrir	Abrir
+Start a new wedding	Почати нове весілля	Commencer un nouveau mariage	Empezar una boda nueva
+A fresh, empty plan. Your other weddings stay as they are.	Новий порожній план. Інші весілля залишаться як є.	Un plan neuf et vide. Vos autres mariages restent tels quels.	Un plan nuevo y vacío. Tus otras bodas se quedan como están.
++ New wedding	+ Нове весілля	+ Nouveau mariage	+ Nueva boda
+Delete {names}'s wedding plan? Everything in it is deleted for you and everyone it's shared with. This can't be undone.	Видалити весільний план {names}? Усе в ньому буде видалено для вас і для всіх, з ким ним поділилися. Це не можна скасувати.	Supprimer le plan de mariage de {names} ? Tout son contenu est supprimé pour vous et pour toutes les personnes avec qui il est partagé. C'est irréversible.	¿Eliminar el plan de boda de {names}? Todo se borra para ti y para todos con quienes está compartido. No se puede deshacer.
+Delete this wedding plan? Everything in it is deleted for you and everyone it's shared with. This can't be undone.	Видалити цей весільний план? Усе в ньому буде видалено для вас і для всіх, з ким ним поділилися. Це не можна скасувати.	Supprimer ce plan de mariage ? Tout son contenu est supprimé pour vous et pour toutes les personnes avec qui il est partagé. C'est irréversible.	¿Eliminar este plan de boda? Todo se borra para ti y para todos con quienes está compartido. No se puede deshacer.
+Couldn't delete it. Try again.	Не вдалося видалити. Спробуйте ще раз.	Impossible de le supprimer. Réessayez.	No se pudo eliminar. Inténtalo de nuevo.
+{name} deleted	{name}: видалено	{name} supprimé	{name} eliminado
+The wedding	Весілля	Le mariage	La boda
+You're offline. Your changes are saved on this device; switch weddings once you're back online.	Ви офлайн. Зміни збережено на цьому пристрої; перемкніть весілля, коли з'явиться інтернет.	Vous êtes hors ligne. Vos changements sont enregistrés sur cet appareil ; changez de mariage une fois de retour en ligne.	Estás sin conexión. Tus cambios se guardan en este dispositivo; cambia de boda cuando vuelvas a tener conexión.
+Welcome to {names}'s plan	Вітаємо в плані {names}	Bienvenue sur le plan de {names}	Bienvenido al plan de {names}
+What's new in {v}	Що нового у версії {v}	Nouveautés de la version {v}	Novedades de la versión {v}
+{who} shared this plan with you. Everything you add or change saves for everyone on the plan, on every device.	{who} ділиться з вами цим планом. Усе, що ви додаєте чи змінюєте, зберігається для всіх у плані, на кожному пристрої.	{who} a partagé ce plan avec vous. Tout ce que vous ajoutez ou modifiez est enregistré pour tous, sur chaque appareil.	{who} ha compartido este plan contigo. Todo lo que añadas o cambies se guarda para todos, en cada dispositivo.
+Start planning	Почати планування	Commencer à planifier	Empezar a planificar
+Version {0}	Версія {0}	Version {0}	Versión {0}
+<b>Your language.</b> The Wedding Edit now speaks English, Ukrainian, French and Spanish. Change it in Setup › Language.	<b>Ваша мова.</b> The Wedding Edit тепер говорить англійською, українською, французькою та іспанською. Змінити можна в Налаштування › Мова.	<b>Votre langue.</b> The Wedding Edit parle désormais anglais, ukrainien, français et espagnol. Changez-la dans Réglages › Langue.	<b>Tu idioma.</b> The Wedding Edit ahora habla inglés, ucraniano, francés y español. Cámbialo en Ajustes › Idioma.
+<b>RSVP page in your guests' language.</b> Pick it on the RSVP page. Dates and times show the local way.	<b>Сторінка RSVP мовою ваших гостей.</b> Оберіть її на сторінці RSVP. Дати й час показуються за місцевими правилами.	<b>Page RSVP dans la langue de vos invités.</b> Choisissez-la sur la page RSVP. Dates et heures s'affichent à la manière locale.	<b>Página RSVP en el idioma de tus invitados.</b> Elígelo en la página RSVP. Fechas y horas se muestran al estilo local.
+<b>Your currency everywhere.</b> The currency you choose in Setup now shows on every amount, including the Ukrainian hryvnia.	<b>Ваша валюта всюди.</b> Валюта, обрана в Налаштуваннях, тепер показується в усіх сумах, зокрема українська гривня.	<b>Votre devise partout.</b> La devise choisie dans Réglages s'affiche désormais sur chaque montant, hryvnia ukrainienne comprise.	<b>Tu moneda en todas partes.</b> La moneda que elijas en Ajustes aparece ahora en cada importe, incluida la grivna ucraniana.
+<b>Share your plan.</b> Add your partner, your wedding planner or family in Setup › Share this plan.	<b>Поділіться планом.</b> Додайте партнера, організатора чи рідних у Налаштування › Поділитися планом.	<b>Partagez votre plan.</b> Ajoutez votre partenaire, votre wedding planner ou votre famille dans Réglages › Partager ce plan.	<b>Comparte tu plan.</b> Añade a tu pareja, a tu wedding planner o a tu familia en Ajustes › Compartir este plan.
+<b>Live updates.</b> Changes from others show up within seconds while the plan is open.	<b>Оновлення наживо.</b> Зміни інших з'являються за лічені секунди, поки план відкритий.	<b>Mises à jour en direct.</b> Les changements des autres apparaissent en quelques secondes quand le plan est ouvert.	<b>Cambios en directo.</b> Los cambios de los demás aparecen en segundos mientras el plan está abierto.
+<b>Wedding planners: several weddings.</b> Start a new plan for each couple in Setup › Your weddings, then share it with them.	<b>Організаторам: кілька весіль.</b> Створіть новий план для кожної пари в Налаштування › Ваші весілля і поділіться ним.	<b>Wedding planners : plusieurs mariages.</b> Créez un plan pour chaque couple dans Réglages › Vos mariages, puis partagez-le.	<b>Wedding planners: varias bodas.</b> Crea un plan para cada pareja en Ajustes › Tus bodas y compártelo.
+Open Setup	Відкрити налаштування	Ouvrir les réglages	Abrir ajustes
+Your Kofvi account	Ваш акаунт Kofvi	Votre compte Kofvi	Tu cuenta Kofvi
+Signed in	Ви ввійшли	Connecté	Sesión iniciada
+On your Home Screen	На головному екрані	Sur l'écran d'accueil	En tu pantalla de inicio
+Add to your Home Screen	Додати на головний екран	Ajouter à l'écran d'accueil	Añadir a la pantalla de inicio
+It opens like an app.	Відкривається як застосунок.	Il s'ouvre comme une appli.	Se abre como una app.
+Opens like an app, full screen, with one tap.	Відкривається як застосунок, на весь екран, одним дотиком.	S'ouvre comme une appli, en plein écran, d'un geste.	Se abre como una app, a pantalla completa, con un toque.
+Show me how	Покажіть як	Montrez-moi	Enséñame cómo
+What's new	Що нового	Nouveautés	Novedades
+Languages, shared plans, several weddings.	Мови, спільні плани, кілька весіль.	Langues, plans partagés, plusieurs mariages.	Idiomas, planes compartidos, varias bodas.
+Your plan stays safe in your account.	Ваш план залишається у вашому акаунті.	Votre plan reste en sécurité dans votre compte.	Tu plan sigue a salvo en tu cuenta.
+# ---------- welcome card, RSVP preview hint ----------
+Total budget ({cur})	Загальний бюджет ({cur})	Budget total ({cur})	Presupuesto total ({cur})
+Try it with a guest from your list, e.g. <b>{name}</b>	Спробуйте з гостем зі списку, напр. <b>{name}</b>	Essayez avec un invité de votre liste, ex. <b>{name}</b>	Pruébalo con un invitado de tu lista, p. ej. <b>{name}</b>
