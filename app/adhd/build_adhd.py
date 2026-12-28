@@ -23,6 +23,13 @@ src+='\n<style id="cycle">'+(cyd/"cycle.css").read_text(encoding="utf-8")+'</sty
 exd=root/"app/adhd/extras"
 src=src.replace('\nreadHash();\n','\n'+(exd/"extras.js").read_text(encoding="utf-8")+'\nreadHash();\n')
 src+='\n<style id="extras">'+(exd/"extras.css").read_text(encoding="utf-8")+'</style>'
+# Repeats 1.3 (Sara 2026-12-28): every few days, routine step schedules, planned chores in the to-do list (app/adhd/recur/).
+rcd=root/"app/adhd/recur"
+src=src.replace('\nreadHash();\n','\n'+(rcd/"recur.js").read_text(encoding="utf-8")+'\nreadHash();\n')
+src+='\n<style id="recur">'+(rcd/"recur.css").read_text(encoding="utf-8")+'</style>'
+_rr='if(RR[t.rec])L.push("RRULE:"+RR[t.rec])'
+assert src.count(_rr)==1
+src=src.replace(_rr,'{const rr=t.rec==="every"?"FREQ=DAILY;INTERVAL="+Math.max(2,Math.round(+t.n)||3):t.rec==="days"&&t.days?"FREQ=WEEKLY;BYDAY="+String(t.days).split(",").filter(x=>/^[0-6]$/.test(x)).map(x=>["SU","MO","TU","WE","TH","FR","SA"][x]).join(","):RR[t.rec];if(rr)L.push("RRULE:"+rr)}')
 # What's new pop-up for people already using the planner (Sara 2026-12-08): app/adhd/whatsnew/
 wnd=root/"app/adhd/whatsnew"
 src=src.replace('\nreadHash();\n','\n'+(wnd/"whatsnew.js").read_text(encoding="utf-8")+'\nreadHash();\n')

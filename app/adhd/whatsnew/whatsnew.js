@@ -5,6 +5,10 @@
    Settings shows the version with a "What's new" button. ?whatsnew forces the pop-up, for testing. ===== */
 (function(){
 const VERSIONS=[
+ {v:"1.3",date:"Dec 28, 2026",title:"Repeats, <em>your way</em>",items:[
+  ["repeat","Every few days","To-dos can now repeat every 3 days, every 10 days, any number you like. Or type \"every 3 days\" in Quick add.","go:plan-calendar"],
+  ["house","Chores in your to-do list","Plan a chore for some days and it shows up in your to-do list. Tick it there or on the chart.","go:house-chores"],
+  ["sun","Routines with their own days","A routine step can happen every day, on days you pick, or every few days. Ticks start fresh each morning.","go:well-routines"]]},
  {v:"1.2",date:"Dec 9, 2026",title:"Your calendars, <em>all in one place</em>",items:[
   ["plan","Calendar sync","See your Google, Outlook or Apple Calendar events right inside your planner. They refresh by themselves.","sync:in"],
   ["csout","Your planner in your phone calendar","Tasks, events, birthdays and bills can show up in Google, Apple or Outlook Calendar.","sync:out"],
