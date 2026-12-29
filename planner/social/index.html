@@ -791,7 +791,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const PRODUCT="social-media-planner";
 const DEMO=/[?&]demo\b/.test(location.search);
 const KEY=DEMO?"kofvi-social-demo":"miarose-planner-v1";
-const APPVER="1.1",WNVER="1.1",WNKEY="kofvi-social-new";
+const APPVER="1.2",WNVER="1.2",WNKEY="kofvi-social-new";
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const STATUSES=["Idea","Writing","Creating","Scheduled","Posted"];
@@ -871,12 +871,43 @@ function load(){
   try{const raw=localStorage.getItem(KEY); if(raw){const d=JSON.parse(raw); if(d&&d.posts){S=d;return;}}}catch(e){storageOK=false}
   S=sample();
 }
+/* v1.2 safe sync: every post, idea and hashtag set carries its own change time (_m), deletions leave a
+   tombstone (_del), and a fresh start (Start my own planner, blank planner, sample, restore) sets _epoch.
+   Two devices' copies are merged item by item instead of the newer copy replacing the older one. */
+const COLLS=["posts","ideas","hashtags"];let SNAP=null,saveSeq=0;
+const strip=o=>{const c=Object.assign({},o);delete c._m;return JSON.stringify(c)};
+function snapOf(d){const m={};COLLS.forEach(k=>(d[k]||[]).forEach(it=>{if(it&&it.id)m[k+":"+it.id]=strip(it)}));m["#set"]=JSON.stringify(d.settings||{});return m}
+function stamp(){
+  if(!SNAP){SNAP=snapOf(S);return}
+  const now=Date.now(),cur=snapOf(S),del=S._del=S._del||{};
+  COLLS.forEach(k=>(S[k]||[]).forEach(it=>{if(it&&it.id&&cur[k+":"+it.id]!==SNAP[k+":"+it.id])it._m=now}));
+  for(const key in SNAP)if(key!=="#set"&&!(key in cur))del[key]=now;
+  if(cur["#set"]!==SNAP["#set"])S._sm=now;
+  for(const key in del)if(now-del[key]>90*864e5)delete del[key];
+  SNAP=cur;
+}
+function freshStart(){S._epoch=Date.now();S._del={};SNAP=snapOf(S)}
+function mergeDocs(L,R){
+  const le=L._epoch||0,re=R._epoch||0;
+  if(le!==re)return le>re?L:R;
+  if(!!L.isSample!==!!R.isSample)return L.isSample?R:L;
+  const del=Object.assign({},R._del||{});for(const k in (L._del||{}))del[k]=Math.max(del[k]||0,L._del[k]);
+  const gone=(c,x)=>{const d=del[c+":"+x.id];return !!d&&d>=(x._m||0)};
+  const out=Object.assign({},R,L);
+  COLLS.forEach(c=>{const la=L[c]||[],ra=R[c]||[],lm=new Map(la.map(x=>[x.id,x])),rm=new Map(ra.map(x=>[x.id,x]));const res=[];
+    la.forEach(x=>{const r=rm.get(x.id);const v=r&&(r._m||0)>(x._m||0)?r:x;if(!gone(c,v))res.push(v)});
+    ra.forEach(x=>{if(!lm.has(x.id)&&!gone(c,x))res.push(x)});
+    out[c]=res});
+  out.settings=(R._sm||0)>(L._sm||0)?R.settings:L.settings;out._sm=Math.max(L._sm||0,R._sm||0);out._del=del;
+  return out;
+}
 function save(){
+  stamp();S._dirty=true;saveSeq++;
   if(typeof cloudPush==="function")cloudPush();
   try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true;if(!window.__cloud)$("#savedNote").innerHTML="<b>Saved</b> in this browser. Download a backup from Studio setup now and then.";}
   catch(e){storageOK=false;$("#savedNote").innerHTML="<b>Not saved.</b> This browser blocks storage. Download a backup in Studio setup.";}
 }
-load();
+load();SNAP=snapOf(S);
 
 /* ---------- helpers ---------- */
 const pad=n=>String(n).padStart(2,"0");
@@ -1399,7 +1430,7 @@ function startOwn(brand,handle){
   const keep=S.settings;
   const tags=sample().hashtags.filter(h=>["Branding","Behind the scenes","Tips"].includes(h.name));
   S={v:1,isSample:false,welcomed:true,seenNew:WNVER,settings:{brand,handle:handle?(handle.startsWith("@")?handle:"@"+handle):"",bio:"",today:"",weekStart:keep.weekStart??1,avatar:"",platforms:keep.platforms,types:keep.types,pillars:keep.pillars},posts:[],ideas:[],hashtags:tags};
-  save();calMonth=resMonth=null;postFilter={month:null,status:"All",platform:"All"};$("#welcome").hidden=true;
+  freshStart();save();calMonth=resMonth=null;postFilter={month:null,status:"All",platform:"All"};$("#welcome").hidden=true;
   if(location.hash!=="#today")location.hash="today";else render();
   toast("Your planner is ready. Plan your first post!");
 }
@@ -1430,36 +1461,58 @@ async function signPhotos(){
   if(!paths.length)return;
   for(let i=0;i<paths.length;i+=100){const {data}=await sb.storage.from("photos").createSignedUrls(paths.slice(i,i+100),60*60*24*7);(data||[]).forEach(d=>{if(d.signedUrl)SIGNED[d.path]=d.signedUrl})}
 }
+function payload(){const d=Object.assign({},S);delete d._dirty;delete d._baseIso;return d}
+function softRender(){const ae=document.activeElement;if($("#dlg").open||(ae&&ae.matches&&ae.matches("input,textarea,select")&&ae.closest("#view")))return;render()}
+async function pushOnce(){
+  const t=new Date().toISOString();S._t=Date.parse(t);S._uid=user.id;
+  if(S._baseIso){
+    const {data,error}=await sb.from("planners").update({data:payload(),updated_at:t}).eq("user_id",user.id).eq("product",PRODUCT).eq("updated_at",S._baseIso).select("updated_at");
+    if(error)throw error;if(data&&data.length){S._baseIso=data[0].updated_at;return true}
+  }else{
+    const {data,error}=await sb.from("planners").insert({user_id:user.id,product:PRODUCT,data:payload(),updated_at:t}).select("updated_at");
+    if(!error&&data&&data.length){S._baseIso=data[0].updated_at;return true}
+    if(error&&!/duplicate|23505|conflict/i.test((error.code||"")+" "+(error.message||"")))throw error;
+  }
+  /* someone else saved since this copy was loaded: fetch it, merge item by item, try again */
+  const {data:r,error:e2}=await sb.from("planners").select("data,updated_at").eq("user_id",user.id).eq("product",PRODUCT).maybeSingle();
+  if(e2)throw e2;
+  if(r&&r.data&&r.data.posts){const d=S._dirty;S=mergeDocs(S,r.data);S._baseIso=r.updated_at;S._uid=user.id;S._dirty=d;SNAP=snapOf(S);await signPhotos();softRender()}
+  else S._baseIso=null;
+  return false;
+}
 function cloudPush(){
   if(!sb||!user||pulling||!granted)return;
   setSync("saving");clearTimeout(pushTimer);
   pushTimer=setTimeout(async()=>{
+    const seq=saveSeq;
     try{
-      if(await uploadPending()){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-      const t=new Date().toISOString();S._t=Date.parse(t);S._uid=user.id;
+      if(await uploadPending())SNAP=snapOf(S);
+      let ok=false;for(let i=0;i<4&&!ok;i++)ok=await pushOnce();
+      if(ok&&seq===saveSeq)S._dirty=false;
       try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-      const {error}=await sb.from("planners").upsert({user_id:user.id,product:PRODUCT,data:S,updated_at:t},{onConflict:"user_id,product"});
-      setSync(error?(navigator.onLine?"error":"offline"):"synced");
-    }catch(e){setSync(navigator.onLine?"error":"offline")}
+      setSync(ok?"synced":"error");
+    }catch(e){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}setSync(navigator.onLine?"error":"offline")}
     pushTimer=null;
   },1200);
 }
 async function cloudPull(){
-  if(!sb||!user||!granted)return;pulling=true;
+  if(!sb||!user||!granted)return;pulling=true;let push=false;
   try{
     const {data,error}=await sb.from("planners").select("data,updated_at").eq("user_id",user.id).eq("product",PRODUCT).maybeSingle();
     if(error){setSync(navigator.onLine?"error":"offline");return}
     if(data&&data.data&&data.data.posts){
-      const rt=Date.parse(data.updated_at);
-      if(S._uid!==user.id||!(S._t>rt)){S=data.data;S._t=rt;S._uid=user.id}
-      else{pulling=false;cloudPush()}
+      const mine=S._uid===user.id,rt=Date.parse(data.updated_at);
+      if(mine&&S._baseIso===data.updated_at){push=!!S._dirty}
+      else if(mine&&(S._dirty||(!S._baseIso&&S._t>rt))){S=mergeDocs(S,data.data);S._baseIso=data.updated_at;S._uid=user.id;S._dirty=true;push=true}
+      else{S=data.data;S._baseIso=data.updated_at;S._uid=user.id;S._dirty=false}
     }else{
       if(S._uid&&S._uid!==user.id)S=sample();
-      S._uid=user.id;pulling=false;cloudPush();
+      S._uid=user.id;S._baseIso=null;S._dirty=true;push=true;
     }
+    SNAP=snapOf(S);
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-    await signPhotos();setSync("synced");
-  }finally{pulling=false}
+    await signPhotos();if(!push)setSync("synced");
+  }finally{pulling=false;if(push||S._dirty)cloudPush()}
 }
 /* Sign-in = email + short code typed here (v1.1). A link-only sign-in failed when the email
    opened in another app (Outlook/Gmail in-app browser, iPhone Home Screen app): those have their
@@ -1588,9 +1641,10 @@ async function cloudBoot(){
     if(ev==="SIGNED_OUT"){user=null;granted=false;showLogin()}
   });
   /* pull the latest copy when the planner comes back to the screen (phones fire visibilitychange, not focus) */
-  const refresh=()=>{if(user&&granted&&!pushTimer&&!pulling&&!$("#dlg").open)cloudPull().then(render)};
+  const refresh=()=>{if(user&&granted&&!pushTimer&&!pulling&&!$("#dlg").open)cloudPull().then(softRender)};
   window.addEventListener("focus",refresh);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+  setInterval(()=>{if(!document.hidden)refresh()},30000);
   window.addEventListener("online",()=>{if(user)cloudPush()});
 }
 /* ---------- events ---------- */
@@ -1605,7 +1659,7 @@ document.addEventListener("click",ev=>{
   else if(a==="lmode"){const v=($("#lEmail")||{}).value;if(b.dataset.m==="start")setPend("");showLogin("",b.dataset.m);const f=$("#lEmail");if(f&&v)f.value=v}
   else if(a==="lotp"){doOtp()}
   else if(a==="lresend"){doResend()}
-  else if(a==="signout"){if(sb)sb.auth.signOut();try{localStorage.removeItem(KEY)}catch(e){}S=sample();}
+  else if(a==="signout"){if(sb)sb.auth.signOut();try{localStorage.removeItem(KEY)}catch(e){}S=sample();SNAP=snapOf(S);}
   else if(a==="setlayout"){S.settings.layout=b.dataset.layout;save();render();toast("Layout changed");return}
   else if(a==="setlook"){S.settings.style=b.dataset.look;save();render();toast("Look changed");return}
   else if(a==="navmore"){const m=$("#moreSheet");m.hidden=!m.hidden;renderNav()}
@@ -1642,8 +1696,8 @@ document.addEventListener("click",ev=>{
     try{const bl=new Blob([data],{type:"application/json"});const u=URL.createObjectURL(bl);const l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);studioMsg="Backup file started: "+name+". If nothing downloads, use Copy backup text and paste it into a note.";}catch(e){studioMsg="!This page can't download files here. Use Copy backup text instead."}render()}
   else if(a==="copybackup"){copyText(JSON.stringify(S),"Backup copied. Paste it somewhere safe.")}
   else if(a==="askreset"){$("#resetBox").innerHTML=`<div class="msg warn" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">This clears every post, idea and photo in this browser and keeps your lists. Download a backup first. <button class="btn danger sm" data-act="reset">Clear the planner</button><button class="btn ghost sm" data-act="sample">Load the sample again</button></div>`}
-  else if(a==="reset"){const keep=S.settings;S={v:1,isSample:false,welcomed:true,settings:{...keep,today:"",brand:keep.brand},posts:[],ideas:[],hashtags:S.hashtags};save();calMonth=resMonth=null;postFilter.month=null;studioMsg="Your planner is blank and ready.";render()}
-  else if(a==="sample"){S=sample();S.welcomed=true;save();calMonth=resMonth=null;postFilter.month=null;studioMsg="Sample plan loaded.";render()}
+  else if(a==="reset"){const keep=S.settings;S={v:1,isSample:false,welcomed:true,settings:{...keep,today:"",brand:keep.brand},posts:[],ideas:[],hashtags:S.hashtags};freshStart();save();calMonth=resMonth=null;postFilter.month=null;studioMsg="Your planner is blank and ready.";render()}
+  else if(a==="sample"){S=sample();S.welcomed=true;freshStart();save();calMonth=resMonth=null;postFilter.month=null;studioMsg="Sample plan loaded.";render()}
 });
 function setPhoto(id,file){const p=S.posts.find(x=>x.id===id);if(!p||!file||!/^image\//.test(file.type))return;resizeImage(file,520,u=>{p.photo=u;save();render();toast("Photo added to "+p.title)})}
 let hot=null;
@@ -1667,7 +1721,7 @@ document.addEventListener("change",ev=>{
     save();renderNav();toast("Saved")}
   else if(t.dataset.photoFor&&t.files[0]){setPhoto(t.dataset.photoFor,t.files[0])}
   else if(t.id==="sAvatar"&&t.files[0]){resizeImage(t.files[0],320,u=>{S.settings.avatar=u;save();render();toast("Photo updated")})}
-  else if(t.id==="restoreFile"&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d.posts||!d.settings)throw 0;S=d;S.welcomed=true;save();calMonth=resMonth=null;postFilter.month=null;studioMsg="Backup restored: "+d.posts.length+" posts.";}catch(e){studioMsg="!That file isn't a planner backup. Pick the .json file you downloaded."}render()};fr.readAsText(t.files[0])}
+  else if(t.id==="restoreFile"&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d.posts||!d.settings)throw 0;S=d;S.welcomed=true;freshStart();save();calMonth=resMonth=null;postFilter.month=null;studioMsg="Backup restored: "+d.posts.length+" posts.";}catch(e){studioMsg="!That file isn't a planner backup. Pick the .json file you downloaded."}render()};fr.readAsText(t.files[0])}
 });
 document.addEventListener("submit",ev=>{
   if(ev.target.id==="loginForm"){ev.preventDefault();doLogin();return}
@@ -1699,15 +1753,15 @@ function wnMark(){S.seenNew=WNVER;try{localStorage.setItem(WNKEY,WNVER)}catch(e)
 function wnDraw(){let w=$("#wnWrap");if(!w){w=document.createElement("div");w.id="wnWrap";document.body.appendChild(w)}
   const mine=S.posts.map(photo).filter(Boolean).slice(-3),pics=mine.length===3?mine:[PHOTOS.p05,PHOTOS.p09,PHOTOS.p02];
   w.innerHTML=`<div class="wnbox paper" role="dialog" aria-modal="true" aria-labelledby="wnT"><span class="tape"></span><button type="button" class="wnx" data-wn="close" aria-label="Close">×</button>
-    <span class="wnkick">Version 1.1</span>
-    <h2 id="wnT">Signing in is <em>easier now</em></h2>
+    <span class="wnkick">Version 1.2</span>
+    <h2 id="wnT">Your phone and computer <em>now work together</em></h2>
     <p class="wnlead">Your posts are safe and right where you left them.</p>
     <div class="wnrow"><div class="wnpics" aria-hidden="true">${pics.map(u=>`<figure><img src="${u}" alt=""></figure>`).join("")}</div>
     <ul class="wnlist">
-      <li><b>We email you a short code</b> to type in, instead of a link</li>
-      <li><b>Works everywhere,</b> including the Home Screen app on your phone</li>
-      <li><b>You stay signed in</b> on each device after the first time</li>
-      <li><b>Your phone and computer</b> pick up each other's changes when you open the planner</li>
+      <li><b>Changes from every device are combined,</b> never replaced</li>
+      <li><b>Open it on your phone and laptop</b> at the same time, safely</li>
+      <li><b>Updates appear by themselves</b> within half a minute</li>
+      <li><b>Sign in with a short code</b> we email you</li>
     </ul></div>
     <details class="wnidea"><summary>Have a feature idea? <span>Optional</span></summary>${FRBOX("frWn")}</details>
     <div class="wnfoot"><button type="button" class="btn pink" data-wn="close">Got it</button></div></div>`;
