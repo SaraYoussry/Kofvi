@@ -808,7 +808,7 @@ function editWish(){modal(`<form class="form" id="wf"><h2>Add to wishlist</h2><d
   $("#wf").addEventListener("submit",e=>{e.preventDefault();const v=id=>$("#"+id).value.trim();if(!v("w-title")){toast("Give the book a title first.");return}
     S.wish.push({id:"w"+Date.now(),title:v("w-title"),author:v("w-author"),genre:v("w-genre"),format:v("w-format"),price:+v("w-price")||0,release:v("w-release"),priority:v("w-priority"),cover:"",color:SWATCH[S.wish.length%SWATCH.length],bought:false});save();closeModal();toast("Added to your wishlist");refresh()})}
 function editSettings(){const st=S.settings;modal(`<form class="form" id="sf"><h2>My details</h2><p style="margin:0;color:var(--muted)">Everything in one place. Your name and goal show across the app.</p><div class="grid2">${fld("s-name","Your name",st.name)}${fld("s-year","Year",st.year,"number")}${fld("s-goal","Reading goal (books)",st.goal,"number")}${fld("s-cur","Currency symbol",st.currency)}${sel("s-look","Look",Object.values(LOOKS).map(x=>x[0]),LOOKS[LOOK()][0])}</div>
-  <div class="actions"><button class="btn" type="submit">Save</button><button class="btn soft" type="button" data-act="mclose">Cancel</button></div></form>`);
+  <div class="actions"><button class="btn" type="submit">Save</button><button class="btn soft" type="button" data-act="mclose">Cancel</button></div><p style="margin:0;font-size:13px;color:var(--muted)">Book Tracker ${APPVER} · updated Dec 29, 2026</p></form>`);
   if($("#s-theme"))$("#s-theme").addEventListener("change",e=>document.documentElement.style.setProperty("--theme",THEMES[e.target.value]));
   $("#sf").addEventListener("submit",e=>{e.preventDefault();const v=id=>$("#"+id).value.trim();Object.assign(st,{name:v("s-name"),year:+v("s-year")||TODAY.getFullYear(),goal:+v("s-goal")||12,currency:v("s-cur")||"$",theme:v("s-theme"),look:Object.keys(LOOKS).find(k=>LOOKS[k][0]===v("s-look"))||"sticker"});save();applyTheme();closeModal();toast("Saved");refresh()})}
 function closeModal(){$("#layer").innerHTML="";applyTheme()}
@@ -848,16 +848,30 @@ let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(drawCase,12
 /* ---------- cloud: Supabase sign-in, access code, sync (same pattern as the Content Planner) ---------- */
 let sb=null,user=null,granted=false,pulling=false,pushTimer=null;
 function setSync(st){const a=$("#acct");if(!a||!user)return;const t={saving:"Saving…",synced:"Saved to your account",offline:"Offline. Saved on this device",error:"Couldn't save. Retrying soon"}[st]||"";a.hidden=false;a.innerHTML=`<span class="dot ${st}"></span><span>${t}</span><small>${esc(user.email||"")}</small><button type="button" class="lnk" data-act="signout">Sign out</button>`}
+/* 1.1 safe sync (app/shared/ksafe.js, added by build_books.py): save only on top of the account copy this device last saw;
+   if another device saved in between, fetch it and merge book by book, so an older copy never overwrites newer work. */
+const APPVER="1.1";let KENG=null,isNewAcct=false;
+const kEng=()=>KENG||(KENG=KSAFE.sync({sb:()=>sb,uid:()=>user.id,product:PRODUCT,key:KEY,get:()=>S,local:["view"],
+  set:d=>{d.view=d.view||{arrange:"status",q:""};S=d;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},
+  ok:d=>!!(d&&d.books),busy:()=>!!(openState||$("#layer .modal")),after:()=>{try{applyTheme();refresh()}catch(e){}}}));
 function cloudPush(){if(!sb||!user||pulling||!granted)return;setSync("saving");clearTimeout(pushTimer);
-  pushTimer=setTimeout(async()=>{try{const t=new Date().toISOString();S._t=Date.parse(t);S._uid=user.id;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-    const {error}=await sb.from("planners").upsert({user_id:user.id,product:PRODUCT,data:S,updated_at:t},{onConflict:"user_id,product"});
-    setSync(error?(navigator.onLine?"error":"offline"):"synced");if(error&&navigator.onLine)setTimeout(cloudPush,15000)}catch(e){setSync(navigator.onLine?"error":"offline")}pushTimer=null},1200)}
-async function cloudPull(){if(!sb||!user||!granted)return;pulling=true;
-  try{const {data,error}=await sb.from("planners").select("data,updated_at").eq("user_id",user.id).eq("product",PRODUCT).maybeSingle();
-    if(error){setSync(navigator.onLine?"error":"offline");return}
-    if(data&&data.data&&data.data.books){const rt=Date.parse(data.updated_at);if(S._uid!==user.id||!(S._t>rt)){S=data.data;S._t=rt;S._uid=user.id}else{pulling=false;cloudPush()}}
-    else{if(S._uid&&S._uid!==user.id)S=blank();S._uid=user.id;pulling=false;cloudPush()}
-    S.view=S.view||{arrange:"status",q:""};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}setSync("synced")}finally{pulling=false}}
+  pushTimer=setTimeout(async()=>{pushTimer=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    const r=await kEng().push();
+    if(r==="ok")setSync("synced");else if(r==="busy")pushTimer=setTimeout(cloudPush,2500);
+    else{setSync(navigator.onLine?"error":"offline");if(navigator.onLine)pushTimer=setTimeout(cloudPush,15000)}},1200)}
+async function cloudPull(){if(!sb||!user||!granted)return;pulling=true;let push=false;
+  try{const r=await kEng().pull();
+    if(r==="error"){setSync(navigator.onLine?"error":"offline");return}
+    if(r==="none"){if(S._uid&&S._uid!==user.id)S=blank();if(S._uid!==user.id)isNewAcct=true;S._uid=user.id;kEng().dropBase();push=true}
+    else push=r==="dirty";
+    S.view=S.view||{arrange:"status",q:""};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}setSync("synced")}finally{pulling=false;if(push)cloudPush()}}
+/* pick up other devices' changes: when the tracker comes back to the screen (phones fire visibilitychange, not focus) and every 30 seconds */
+function cloudCheck(){if(user&&granted&&sb&&!pushTimer&&!pulling&&navigator.onLine)kEng().check().then(r=>{if(r==="dirty")cloudPush()}).catch(()=>{})}
+/* What's new (Sara's versioning rule): existing users see a one-time note per version; new accounts start on the current version */
+function whatsNew(){if(DEMO||(S.seenVer||"")===APPVER)return;if(isNewAcct||!S.books.length){S.seenVer=APPVER;save();return}
+  modal(`<div class="form" style="max-width:460px"><span class="k">Version ${APPVER}</span><h2>Your phone and computer, in step</h2>
+  <ul style="margin:0;padding-left:20px;line-height:1.6;color:var(--muted)"><li><b>Changes are combined, never replaced.</b> Add books on your phone and your laptop, even at the same time. Every change is kept.</li><li><b>Safe to reopen an old tab.</b> A tab or Home Screen app left open for days catches up first, so it can't undo newer work.</li><li><b>Updates appear by themselves</b> within half a minute, and as soon as you come back.</li></ul>
+  <div class="actions"><button class="btn" type="button" data-act="mclose">Got it</button></div></div>`);S.seenVer=APPVER;save()}
 function gate(html){const g=$("#gate");g.innerHTML=`<div class="modal"><div class="veil"></div><div class="form" style="max-width:520px">${html}</div></div>`;g.hidden=false}
 function showLogin(msg){gate(`<span class="k">Kofvi planners</span><h2>Sign in to your Book Tracker</h2>
   <p style="margin:0;color:var(--muted)">Your library is saved to your own private account, so it's the same on your phone and your computer. No password: we email you a sign-in link.</p>
@@ -881,12 +895,12 @@ async function doUnlock(){const code=$("#uCode").value.trim(),btn=$("#uBtn");if(
   const {data,error}=await sb.rpc("redeem_access_code",{p_code:code});if(error||data!==PRODUCT)return showUnlock(error?"We couldn't check the code. Check your connection and try again.":"That access code isn't right. Copy it exactly as it appears in your Etsy download.");await openPlanner()}
 async function openPlanner(){const ok=await hasAccess();if(ok===null){showLogin("We couldn't reach your account. Check your connection and refresh.");return}
   if(!ok){granted=false;showUnlock();return}granted=true;await cloudPull();if(/[?&]code=/.test(location.search))history.replaceState(null,"",location.pathname+location.hash);
-  $("#gate").hidden=true;$("#gate").innerHTML="";applyTheme();route();setSync("synced")}
+  $("#gate").hidden=true;$("#gate").innerHTML="";applyTheme();route();setSync("synced");setTimeout(whatsNew,600)}
 async function cloudBoot(){sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}});
   const {data:{session}}=await sb.auth.getSession();
   if(!session)showLogin(/error_description=([^&]+)/.test(location.href)?decodeURIComponent(RegExp.$1.replace(/\+/g," ")):"");else{user=session.user;await openPlanner()}
   sb.auth.onAuthStateChange((ev,ses)=>{if(ev==="SIGNED_IN"&&ses&&(!user||user.id!==ses.user.id)){user=ses.user;openPlanner()}if(ev==="SIGNED_OUT"){user=null;granted=false;$("#acct").hidden=true;showLogin()}});
-  addEventListener("focus",()=>{if(user&&granted&&!pushTimer&&!openState&&!$("#layer .modal"))cloudPull().then(refresh)});addEventListener("online",()=>{if(user)cloudPush()})}
+  addEventListener("focus",cloudCheck);document.addEventListener("visibilitychange",()=>{if(!document.hidden)cloudCheck()});setInterval(cloudCheck,30000);addEventListener("online",()=>{if(user)cloudPush()})}
 document.addEventListener("submit",e=>{if(e.target.id==="loginForm"){e.preventDefault();doLogin()}else if(e.target.id==="unlockForm"){e.preventDefault();doUnlock()}});
 
 applyTheme();route();

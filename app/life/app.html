@@ -3043,6 +3043,10 @@ document.addEventListener('change',e=>{if(e.target.id!=='mufile')return;const f=
  const k='mu'+Date.now().toString(36);mPut(k,f).then(()=>{const m=MU();change(()=>{m.list.push({t:($('#mut')&&$('#mut').value.trim())||f.name.replace(/\.\w+$/,''),k:'mp3',f:k});m.i=m.list.length-1},'Song added');closeM()}).catch(()=>toast('Could not save that song on this device'))},true);
 /* ===== versions + What's new (every update gets a version; Sara 2026-12-09) ===== */
 const LVER=[
+ {v:'1.13',date:'Dec 29, 2026',title:'Your devices, <span class="it">in step</span>',items:[
+  ['home','Changes are combined, never replaced','Use Life Atlas on your phone and your laptop, even at the same time. Every change is kept, item by item.','home'],
+  ['planning','Safe to reopen an old tab','A tab or Home Screen app left open for days catches up first, so it can\'t undo newer work.','home'],
+  ['gear','Updates appear by themselves','Changes from your other devices show up within half a minute, and as soon as you come back to the planner.','settings']]},
  {v:'1.12.4',date:'Dec 15, 2026',title:'Small fixes',items:[]},
  {v:'1.12.3',date:'Dec 14, 2026',title:'Small fixes',items:[]},
  {v:'1.12.2',date:'Dec 14, 2026',title:'Files you can see',items:['Work › Files & links: photos show a small preview, tap any file to open it inside the drawer','New download button on every uploaded file','Drawers and pop-ups stay still while you work, no more flashing on each action']},
@@ -3099,7 +3103,7 @@ const LVER=[
   ['household','Plants & pets','Watering and pet care next to your chores.','household']]},
  {v:'1.0',date:'Dec 7, 2026',title:'First release',items:[]}];
 function whatsNew(){const seen=S.seenVer||'';const vn=v=>v.split('.').reduce((a,b)=>a*1000+(+b||0),0);let list=LVER.filter(x=>x.items.length&&vn(x.v)>vn(seen||'0'));if(!list.length)list=[LVER.find(x=>x.items.length)];
- modal(`<div class="in wn"><div class="wnk">Update ${list[0].v} · ${list[0].date}</div><h2>${list[0].title}</h2><p>Everything you added is safe. Here's what's new:</p>${list.map((x,j)=>`${j?`<div class="wnk" style="margin-top:14px">Also new · ${x.v}</div>`:''}<div class="wnl">${x.items.map(([i,t,d,a])=>`<button class="wni" data-wng="${a}"><span class="wic">${svg(i,18,1.8)}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`).join('')}<button class="btn" data-act="closem2">Got it</button></div>`);
+ modal(`<div class="in wn"><div class="wnk">Update ${list[0].v} · ${list[0].date}</div><h2>${list[0].title}</h2><p>Everything you added is safe. Here's what's new:</p>${list.map((x,j)=>`${j?`<div class="wnk" style="margin-top:14px">Also new · ${x.v}</div>`:''}<div class="wnl">${x.items.map(it=>Array.isArray(it)?it:['pen',it,'','home']).map(([i,t,d,a])=>`<button class="wni" data-wng="${a}"><span class="wic">${svg(i,18,1.8)}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`).join('')}<button class="btn" data-act="closem2">Got it</button></div>`);
  S.seenVer=LVER[0].v;save()}
 /* modal */
 function modal(html){const was=$('#scrim').classList.contains('on');$('#mbox').classList.toggle('nomo',was);$('#mbox').classList.remove('wide','wrbox2','drawer');$('#scrim').classList.remove('drw');$('#mbox').innerHTML=html;$('#scrim').classList.add('on');setTimeout(()=>$('#mbox input')?.focus(),50)}

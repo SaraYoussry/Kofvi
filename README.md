@@ -14,6 +14,13 @@ A scrapbook-style social media planner that runs in the browser. Buyers sign in 
 - **Source:** `app/src.html` and `app/assets.js`. After editing, run `python3 build.py` to rebuild `planner/social/index.html`.
 - **Database:** `supabase/migrations/` (run the files in date order). Product id: `social-media-planner`.
 
+## Safe sync between devices
+
+Every planner saves to one `planners` row per account and product. A device only saves on top of the copy it last saw (`updated_at`); if another device saved in between, it fetches that copy, merges it with its own and saves again, so an older copy (an open laptop tab, a phone Home Screen app reopened later) can never overwrite newer work. Planners also check for other devices' changes when they come back on screen and every 30 seconds.
+
+- ADHD (1.5), Life Atlas (1.13) and Book Tracker (1.1): shared engine `app/shared/ksafe.js` (three-way merge: lists merge item by item, a deletion never wipes an edit made elsewhere), added to each planner by its build script.
+- Content Planner (1.2): per-item change stamps in `app/src.html`. The Wedding Edit (1.1): its own merge in `app/wedding/cloud.js`.
+
 ## One-time setup
 
 1. **Database.** In Supabase, open **SQL Editor**, paste the whole migration file and press **Run** (skip this if the Supabase GitHub integration already applied it).

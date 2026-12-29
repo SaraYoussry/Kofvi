@@ -30,6 +30,10 @@ src+='\n<style id="recur">'+(rcd/"recur.css").read_text(encoding="utf-8")+'</sty
 _rr='if(RR[t.rec])L.push("RRULE:"+RR[t.rec])'
 assert src.count(_rr)==1
 src=src.replace(_rr,'{const rr=t.rec==="every"?"FREQ=DAILY;INTERVAL="+Math.max(2,Math.round(+t.n)||3):t.rec==="days"&&t.days?"FREQ=WEEKLY;BYDAY="+String(t.days).split(",").filter(x=>/^[0-6]$/.test(x)).map(x=>["SU","MO","TU","WE","TH","FR","SA"][x]).join(","):RR[t.rec];if(rr)L.push("RRULE:"+rr)}')
+# Safe sync (ADHD 1.5, 2026-12-29): app/shared/ksafe.js, shared with Life Atlas and Book Tracker.
+_ks='const KPRODUCT="adhd-planner"'
+assert src.count(_ks)==1
+src=src.replace(_ks,(root/"app/shared/ksafe.js").read_text(encoding="utf-8")+'\n'+_ks)
 # What's new pop-up for people already using the planner (Sara 2026-12-08): app/adhd/whatsnew/
 wnd=root/"app/adhd/whatsnew"
 src=src.replace('\nreadHash();\n','\n'+(wnd/"whatsnew.js").read_text(encoding="utf-8")+'\nreadHash();\n')

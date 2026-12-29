@@ -9,6 +9,8 @@ import base64, json, re
 root = Path(__file__).resolve().parents[2]
 src = (root / "app/life/app.html").read_text(encoding="utf-8")
 cloud = (root / "app/life/cloud.js").read_text(encoding="utf-8")
+# Safe sync (Life 1.13, 2026-12-29): shared engine with ADHD and Book Tracker
+cloud = (root / "app/shared/ksafe.js").read_text(encoding="utf-8") + "\n" + cloud
 out = root / "planner/life"
 (out / "img").mkdir(parents=True, exist_ok=True)
 
