@@ -2,6 +2,11 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.13 (Dec 29, 2026)
+- Safe sync between devices (app/shared/ksafe.js, prepended to cloud.js by build_life.py; same engine as ADHD 1.5 and Book Tracker 1.1). Before, every save replaced the whole planner in the account, so a device holding an older copy (a laptop tab left open, a phone Home Screen app reopened from the background) could overwrite newer work from another device. Now a device only saves on top of the account copy it last saw (`updated_at`); if another device saved in between, it fetches that copy and merges three ways: changes from both sides are kept, lists merge item by item, a deletion never wipes an edit made on the other device.
+- Checks for other devices' changes when the planner comes back to the screen, on focus and every 30 seconds while open (waits while you type or a pop-up is open).
+- What's new: one-line notes (like 1.12.2's) now show as rows; they showed as single letters.
+
 ## 1.12.4 (Dec 15, 2026)
 - Savings jars: an open jar now takes the full row (jar left, name and amounts right, quick amounts, amount box, Add / Take out underneath) instead of squeezing into a narrow column.
 - Focus and rest timers: the big time is sized to the ring, so 25:00 no longer touches the circle on any screen.

@@ -5,6 +5,10 @@
    Settings shows the version with a "What's new" button. ?whatsnew forces the pop-up, for testing. ===== */
 (function(){
 const VERSIONS=[
+ {v:"1.5",date:"Dec 29, 2026",title:"Your phone and computer, <em>in step</em>",items:[
+  ["shield","Changes are combined, never replaced","Edit on your phone and your laptop, even at the same time. Every change is kept, item by item.","go:today"],
+  ["phone","Safe to reopen an old tab","A tab or Home Screen app left open for days catches up first, so it can't undo newer work.","go:today"],
+  ["clock","Updates appear by themselves","Changes from your other devices show up within half a minute, and as soon as you come back to the planner.","go:today"]]},
  {v:"1.4",date:"Dec 28, 2026",title:"Your period tracker, <em>clearer</em>",items:[
   ["drop","Clearer period card","It now says Period · day 3 or Cycle day 12, the day your last period started and when the next one is expected.","go:well-cycle"],
   ["check","Mark when it ends","Tap My period ended, or set how long it usually lasts and it ends by itself.","go:well-cycle"],

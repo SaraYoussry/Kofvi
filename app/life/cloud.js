@@ -1,3 +1,4 @@
+/* Safe sync engine: app/shared/ksafe.js, prepended by build_life.py */
 /* ===== Kofvi account layer for Life Atlas 2027 (kofvi.com/planner/life/ only).
    Sign in by email with a 6-digit code (one path only), Etsy access code unlock, sync to the planners table,
    your own photos in the private planner-files bucket.
@@ -30,18 +31,27 @@ const KURL={},KURLP={};
 const kAcctLine=()=>{if(!KCLOUD||!KUSER)return '';const t={saving:'Saving…',synced:'Saved to your account',offline:'Offline. Saved on this device',error:"Couldn't save. Trying again soon"}[KSYNC]||'Saved to your account';return `<a id="kAcct" class="kacct ${KSYNC}" href="#settings"><i></i><span>${t}</span></a>`};
 const kSet=st=>{KSYNC=st;const el=document.getElementById('kAcct');if(el)el.outerHTML=kAcctLine()};
 window.__kAcct=()=>kAcctLine();
+/* 1.13 safe sync (app/shared/ksafe.js): save only on top of the account copy this device last saw; if another
+   device saved in between, fetch it and merge item by item, so an older copy never overwrites newer work. */
+let KENG=null;
+const kEng=()=>KENG||(KENG=KSAFE.sync({sb:()=>KSB,uid:()=>KUSER.id,product:KPRODUCT,key:K,get:()=>S,
+  set:d=>kApply(d,d._t),ok:d=>!!(d&&d.cats),busy:()=>!!document.querySelector('#scrim.on'),after:()=>{try{render()}catch(e){}}}));
 window.__kofviPush=()=>{if(!KCLOUD||!KSB||!KUSER||KPULL||!KGRANT)return;kSet('saving');clearTimeout(KPT);
-  KPT=setTimeout(async()=>{try{const t=new Date().toISOString();S._t=Date.parse(t);S._uid=KUSER.id;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
-    const {error}=await KSB.from('planners').upsert({user_id:KUSER.id,product:KPRODUCT,data:S,updated_at:t},{onConflict:'user_id,product'});
-    kSet(error?(navigator.onLine?'error':'offline'):'synced');if(error&&navigator.onLine)setTimeout(window.__kofviPush,15000)}catch(e){kSet(navigator.onLine?'error':'offline')}KPT=null},1200)};
+  KPT=setTimeout(async()=>{KPT=null;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+    const r=await kEng().push();
+    if(r==='ok')kSet('synced');else if(r==='busy')KPT=setTimeout(window.__kofviPush,2500);
+    else{kSet(navigator.onLine?'error':'offline');if(navigator.onLine)KPT=setTimeout(window.__kofviPush,15000)}},1200)};
 function kApply(d,rt){const base=d.sample?sample():blank(d.name);for(const k in base)if(d[k]===undefined)d[k]=base[k];if(!d.vault.items)d.vault.items=[];d._t=rt;d._uid=KUSER.id;S=d;HIST=[];dayRoll();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-async function kPull(){if(!KSB||!KUSER||!KGRANT)return;KPULL=true;
-  try{const {data,error}=await KSB.from('planners').select('data,updated_at').eq('user_id',KUSER.id).eq('product',KPRODUCT).maybeSingle();
-    if(error){kSet(navigator.onLine?'error':'offline');return}
-    if(data&&data.data&&data.data.cats){const rt=Date.parse(data.updated_at);if(S._uid!==KUSER.id||!(S._t>=rt))kApply(data.data,rt);else if(S._t>rt){KPULL=false;window.__kofviPush()}}
-    else if(S._uid!==KUSER.id){/* a brand-new account: start from the welcome, not whatever this device had */
-      const pal=S.pal;S=sample();S.pal=pal||'latte';S.seen=false;S._uid=KUSER.id;HIST=[];try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}KPULL=false;window.__kofviPush()}
-    kSet('synced')}finally{KPULL=false}}
+async function kPull(){if(!KSB||!KUSER||!KGRANT)return;KPULL=true;let push=false;
+  try{const r=await kEng().pull();
+    if(r==='error'){kSet(navigator.onLine?'error':'offline');return}
+    if(r==='none'){kEng().dropBase();push=true;
+      if(S._uid!==KUSER.id){/* a brand-new account: start from the welcome, not whatever this device had */
+        const pal=S.pal;S=sample();S.pal=pal||'latte';S.seen=false;S._uid=KUSER.id;HIST=[];try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}}
+    else push=r==='dirty';
+    kSet('synced')}finally{KPULL=false;if(push)window.__kofviPush()}}
+/* pick up other devices' changes: when the planner comes back to the screen (phones fire visibilitychange, not focus) and every 30 seconds */
+function kCheck(){if(KUSER&&KGRANT&&KSB&&!KPT&&!KPULL&&navigator.onLine)kEng().check().then(r=>{if(r==='dirty')window.__kofviPush()}).catch(()=>{})}
 
 /* ---- your photos: private bucket, shown with signed links ---- */
 window.__kPhoto=async(slot,dataUrl)=>{if(!KSB||!KUSER||!KGRANT)return null;try{const blob=await (await fetch(dataUrl)).blob();const path=`${KUSER.id}/life/${slot}-${Date.now()}.jpg`;
@@ -109,7 +119,7 @@ async function kBoot(){KSB=window.supabase.createClient(KCFG.supabaseUrl,KCFG.su
   if(!ses){if(!navigator.onLine&&S._uid){KUSER={id:S._uid,email:''};KGRANT=true;kUngate();kSet('offline');return}kLogin('')}
   else{KUSER=ses.user;await kOpen()}
   KSB.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_IN'&&s&&(!KUSER||KUSER.id!==s.user.id)){KUSER=s.user;kOpen()}if(ev==='SIGNED_OUT'){KUSER=null;KGRANT=false;kLogin()}});
-  addEventListener('focus',()=>{if(KUSER&&KGRANT&&!KPT&&!document.querySelector('#scrim.on'))kPull().then(()=>render())});
+  addEventListener('focus',kCheck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kCheck()});setInterval(kCheck,30000);
   addEventListener('online',()=>{if(KUSER)window.__kofviPush()})}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='kOtp'){e.preventDefault();kDoOtp()}},true);
 document.addEventListener('submit',e=>{if(e.target.id==='kLoginF'){e.preventDefault();e.stopImmediatePropagation();kDoLogin()}else if(e.target.id==='kUnlockF'){e.preventDefault();e.stopImmediatePropagation();kDoUnlock()}},true);

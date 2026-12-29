@@ -4,6 +4,10 @@ Each update gets a version number. Add it here AND to `VERSIONS` in `app/adhd/wh
 (newest first). People already using the planner then see a one-time "What's new" pop-up, and
 Settings shows the current version.
 
+## 1.5 (Dec 29, 2026)
+- Safe sync between devices (app/shared/ksafe.js, same idea as social 1.2 and the wedding app's shared plans). Before, every save replaced the whole planner in the account, so a device holding an older copy (a laptop tab left open, a phone Home Screen app reopened from the background) could overwrite newer work from another device. Now a device only saves on top of the account copy it last saw (`updated_at`); if another device saved in between, it fetches that copy and merges three ways (the copy it last saw, its own, the other device's): changes from both sides are kept, lists merge item by item, a deletion never wipes an edit made on the other device.
+- The planner checks for other devices' changes when it comes back to the screen (phones), when the window gets focus, and every 30 seconds while open. It waits while you are typing or have a pop-up open.
+
 ## 1.4 (Dec 28, 2026)
 - Period tracker: clearer card. "Period · day 3" or "Cycle day 12" (never "day 3 of 28"), the date the last period started, the next expected period with its date, and a link to change the usual cycle length.
 - Period end: tap "My period ended", or it is counted as ended after your usual period length (shown on the card, changeable). The bell asks if it really ended.
