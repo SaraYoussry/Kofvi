@@ -5,6 +5,9 @@
    Settings shows the version with a "What's new" button. ?whatsnew forces the pop-up, for testing. ===== */
 (function(){
 const VERSIONS=[
+ {v:"1.5.1",date:"Dec 29, 2026",title:"Ticks that <em>stay ticked</em>",items:[
+  ["check","Routine ticks stay put on every device","Tick a morning step on your phone and it stays ticked when your laptop opens, even if the laptop was last used yesterday.","go:well-routines"],
+  ["home","One copy of each planned chore","A planned chore makes the same to-do on all your devices, so it never shows up twice.","go:house-chores"]]},
  {v:"1.5",date:"Dec 29, 2026",title:"Your phone and computer, <em>in step</em>",items:[
   ["shield","Changes are combined, never replaced","Edit on your phone and your laptop, even at the same time. Every change is kept, item by item.","go:today"],
   ["phone","Safe to reopen an old tab","A tab or Home Screen app left open for days catches up first, so it can't undo newer work.","go:today"],

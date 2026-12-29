@@ -4,6 +4,11 @@ Each update gets a version number. Add it here AND to `VERSIONS` in `app/adhd/wh
 (newest first). People already using the planner then see a one-time "What's new" pop-up, and
 Settings shows the current version.
 
+## 1.5.1 (Dec 29, 2026)
+- Routine steps: a tick now carries the day it was made (`dd`), and "done today" is worked out from it on every screen. Before, each device cleared all ticks on its first open of a new day, and when its copy merged with another device's, that clear could undo a tick made on the other device that morning (found in the live two-device test).
+- Chore chart: stars carry the week they belong to (`wk`) instead of a Monday-morning wipe, for the same reason.
+- Planned chores: the linked to-do's id now comes from the chore's name (`ch-<name>-<hash>`), so two devices create the same to-do instead of one each. Older 1.3 links are replaced once (this week's stars are kept) and any doubles are removed.
+
 ## 1.5 (Dec 29, 2026)
 - Safe sync between devices (app/shared/ksafe.js, same idea as social 1.2 and the wedding app's shared plans). Before, every save replaced the whole planner in the account, so a device holding an older copy (a laptop tab left open, a phone Home Screen app reopened from the background) could overwrite newer work from another device. Now a device only saves on top of the account copy it last saw (`updated_at`); if another device saved in between, it fetches that copy and merges three ways (the copy it last saw, its own, the other device's): changes from both sides are kept, lists merge item by item, a deletion never wipes an edit made on the other device.
 - The planner checks for other devices' changes when it comes back to the screen (phones), when the window gets focus, and every 30 seconds while open. It waits while you are typing or have a pop-up open.

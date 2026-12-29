@@ -45,47 +45,63 @@ ROUT.forEach(k=>{const C=COLL[k];if(!C.fields.some(f=>f[0]==="rec"))C.fields.pus
   if(r==="days"&&!String(o.days||"").trim())o.rec="daily";
   if(o.rec==="every"){const nn=readN();if(o.n!==nn||!o.date)o.date=iso(TODAY);o.n=nn}else{delete o.n;delete o.date}
   if(o.rec!=="days")delete o.days;if(!o.rec||o.rec==="daily"){delete o.rec}
-  if(!dueOn(o,TODAY)){o.d=1;o.hid=1}else{if(o.hid)o.d=0;delete o.hid}return o}});
+  delete o.hid;o.d=stepD(o);return o}});
 /* Chores: plan fields */
 {const C=COLL.chores;if(!C.fields.some(f=>f[0]==="rec"))C.fields.push(["rec","Plan it","repeat"],["days","","hidden"]);
  const p=C.post;C.post=o=>{o=p?p(o):o;if(o.rec==="days"&&!String(o.days||"").trim())o.rec="none";
   if(o.rec==="every"){const nn=readN();if(o.n!==nn||!o.date)o.date=iso(TODAY);o.n=nn}else{delete o.n;delete o.date}
-  if(o.rec!=="days")delete o.days;if(!o.rec)o.rec="none";if(!Array.isArray(o.w))o.w=[0,0,0,0,0,0,0];return o}}
+  if(o.rec!=="days")delete o.days;if(!o.rec)o.rec="none";if(!Array.isArray(o.w))o.w=[0,0,0,0,0,0,0];if(!o.wk)o.wk=iso(monOf(TODAY));return o}}
 /* Sample data (only when not signed in): one planned chore, one every-few-days evening step */
 {const CLOUD=!!(window.KOFVI_CONFIG&&!/[?&]demo\b/.test(location.search)),X=S.x;
  if(!CLOUD&&X&&!X._rcSeeded){X._rcSeeded=1;const b=((X.chores||{}).list||[]).find(c=>c.t==="Bins out");if(b&&!b.rec){b.rec="days";b.days="1,4"}
-  const E=(X.routines||{}).evening;if(E&&!E.some(z=>z.t==="Water the plants"))E.splice(2,0,{t:"Water the plants",m:5,d:0,rec:"every",n:3,date:DS(-1)});X.rtDay=""}}
-/* 3. New day / new week: routine ticks clear daily (steps not due today stay out of the way), chore chart clears weekly */
-function rollover(){const X=S.x;if(!X)return false;let ch=false;const td=iso(TODAY),wk=iso(monOf(TODAY));
- const R=X.routines||{};
- if(X.rtDay!==td){ROUT.forEach(k=>(R[k]||[]).forEach(z=>{if(dueOn(z,TODAY)){z.d=0;delete z.hid}else{z.d=1;z.hid=1}}));X.rtDay=td;ch=true}
- if(X.chores&&Array.isArray(X.chores.list)){
-  if(X.chWeek&&X.chWeek!==wk){X.chores.list.forEach(c=>c.w=[0,0,0,0,0,0,0])}
-  if(X.chWeek!==wk){X.chWeek=wk;ch=true}}
+  const E=(X.routines||{}).evening;if(E&&!E.some(z=>z.t==="Water the plants"))E.splice(2,0,{t:"Water the plants",m:5,d:0,rec:"every",n:3,date:DS(-1)})}}
+/* 3. Ticks are stamped with their day/week, so a second device opening with yesterday's copy can't clear today's ticks
+   (1.5.1: the old "reset everything on a new day" lost a tick made on the other device when the two copies merged).
+   Routine step: done today = dd is today. Chore chart: stars belong to the week in wk. */
+const TD=()=>iso(TODAY),WKI=()=>iso(monOf(TODAY)),Z7=()=>[0,0,0,0,0,0,0];
+const stepD=z=>dueOn(z,TODAY)?(z.dd===TD()?1:0):1; // steps not due today count as done, so "all done" still works
+const cw=c=>c.wk===WKI()&&Array.isArray(c.w)?c.w:Z7();
+function freshWeek(c){if(c.wk!==WKI()){c.w=Z7();c.wk=WKI()}if(!Array.isArray(c.w))c.w=Z7()}
+function rollover(){const X=S.x;if(!X)return false;let ch=false;const td=TD(),R=X.routines||{};
+ ROUT.forEach(k=>(R[k]||[]).forEach(z=>{
+  if(!("dd" in z)&&z.d&&X.rtDay===td&&!z.hid){z.dd=td;ch=true} // ticked today under 1.3/1.5
+  if("hid" in z){delete z.hid;ch=true}
+  const d=stepD(z);if(z.d!==d){z.d=d;ch=true}}));
+ if(X.chores&&Array.isArray(X.chores.list))X.chores.list.forEach(c=>{if(!c.wk){c.wk=X.chWeek||WKI();ch=true}});
  return ch}
-/* 4. Planned chores <-> to-dos */
+if(HACT.xt){const _xt=HACT.xt;HACT.xt=function(a){const r=_xt.apply(this,arguments);if(ROUT.includes(a[0])&&a[2]==="d"){const z=COLL[a[0]].arr()[+a[1]];if(z){z.dd=z.d?TD():""}}return r}}
+/* 4. Planned chores <-> to-dos. The linked to-do's id comes from the chore's name, so two devices make the same one. */
+function hsh(s){let h=5381;for(const ch of String(s))h=((h<<5)+h+ch.codePointAt(0))>>>0;return h.toString(36)}
+function choreKeys(){const seen={};return S.x.chores.list.map(c=>{const nm=String(c.t||"").trim().toLowerCase(),sl=nm.replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,24);
+ const b="ch-"+(sl?sl+"-":"")+hsh(nm),n=(seen[b]=(seen[b]||0)+1);return n>1?b+"-"+n:b})}
+const choreOf=t=>{if(!t||!t.chore)return null;const K=choreKeys(),i=K.indexOf(t.chore);return i<0?null:S.x.chores.list[i]};
 const choreName=c=>{const P=S.x.chores.people||[];return c.t+(P.length>1&&P[c.who]?" · "+P[c.who]:"")};
 function syncChores(){const X=S.x;if(!X||!X.chores||!Array.isArray(X.chores.list)||!Array.isArray(S.tasks))return false;let ch=false;
- X.chores.list.forEach((c,i)=>{if(!c.id){c.id="ch"+Date.now().toString(36)+i;ch=true}
+ const K=choreKeys(),keep=new Set();
+ X.chores.list.forEach((c,i)=>{const key=K[i];
   const planned=c.rec&&c.rec!=="none"&&(c.rec!=="days"||String(c.days||"").trim());
-  let t=S.tasks.find(z=>z.chore===c.id);
-  if(planned&&!t&&c.tid){c.rec="none";delete c.tid;ch=true;return} // the to-do was deleted: stop planning it
+  let t=S.tasks.find(z=>z.chore===key);
+  if(planned&&!t&&c.tid===key){c.rec="none";delete c.tid;ch=true;return} // its to-do was deleted: stop planning it
   if(!planned){if(c.tid){delete c.tid;ch=true}return}
-  const want={t:choreName(c),rec:c.rec,days:c.rec==="days"?c.days:undefined,n:c.rec==="every"?nOf(c):undefined,date:c.rec==="every"?(c.date||iso(TODAY)):iso(monOf(TODAY))};
-  if(!t){t={id:Date.now()+i,t:want.t,cat:"home",date:want.date,at:null,rec:want.rec,en:1,min:10,done:false,chore:c.id};if(want.days)t.days=want.days;if(want.n)t.n=want.n;S.tasks.push(t);c.tid=t.id;ch=true;
-   const d0=monOf(TODAY);(c.w||[]).forEach((v,k)=>{if(v)S.doneOcc[occKey(t,addD(d0,k))]=1})}
-  else{if(c.tid!==t.id){c.tid=t.id;ch=true}
-   ["t","rec","days","n"].forEach(k=>{if(want[k]===undefined){if(k in t&&k!=="t"&&k!=="rec"){delete t[k];ch=true}}else if(t[k]!==want[k]){t[k]=want[k];ch=true}});
+  keep.add(key);
+  const want={t:choreName(c),rec:c.rec,days:c.rec==="days"?c.days:undefined,n:c.rec==="every"?nOf(c):undefined,date:c.rec==="every"?(c.date||iso(TODAY)):WKI()};
+  if(!t){t={id:key,t:want.t,cat:"home",date:want.date,at:null,rec:want.rec,en:1,min:10,done:false,chore:key};if(want.days)t.days=want.days;if(want.n)t.n=want.n;S.tasks.push(t);ch=true;
+   const d0=monOf(TODAY);cw(c).forEach((v,k)=>{if(v)S.doneOcc[occKey(t,addD(d0,k))]=1})}
+  else{["t","rec","days","n"].forEach(k=>{if(want[k]===undefined){if(k in t&&k!=="t"&&k!=="rec"){delete t[k];ch=true}}else if(t[k]!==want[k]){t[k]=want[k];ch=true}});
    if(t.rec==="every"&&t.date!==want.date){t.date=want.date;ch=true}
-   if(t.rec!=="every"&&parse(t.date)>monOf(TODAY)){t.date=want.date;ch=true}}});
- for(let j=S.tasks.length-1;j>=0;j--){const t=S.tasks[j];if(!t.chore)continue;const c=X.chores.list.find(z=>z.id===t.chore);
-  if(!c||!c.rec||c.rec==="none"){S.tasks.splice(j,1);ch=true}}
+   if(t.rec!=="every"&&parse(t.date)>monOf(TODAY)){t.date=want.date;ch=true}}
+  if(c.tid!==key){c.tid=key;ch=true}});
+ /* drop to-dos of chores that are gone or unplanned, older 1.3 links, and any doubles */
+ const seen=new Set();
+ for(let j=0;j<S.tasks.length;j++){const t=S.tasks[j];if(!t.chore)continue;
+  if(!keep.has(t.chore)||seen.has(t.chore)||t.id!==t.chore){S.tasks.splice(j,1);j--;ch=true;continue}seen.add(t.chore)}
  return ch}
 /* Tick a chore to-do = star on the chart (this week), and the other way round */
 const _sd=setDone;
-setDone=function(t,d,v){_sd(t,d,v);if(t&&t.chore){const c=S.x.chores.list.find(z=>z.id===t.chore),m=monOf(TODAY);
- if(c&&d>=m&&d<addD(m,7)){if(!Array.isArray(c.w))c.w=[0,0,0,0,0,0,0];c.w[WK(d)]=v?1:0}}};
-if(HACT.chore){const _ch=HACT.chore;HACT.chore=function(a){const r=_ch.apply(this,arguments);const c=S.x.chores.list[+a[0]],k=+a[1];
+setDone=function(t,d,v){_sd(t,d,v);const c=choreOf(t),m=monOf(TODAY);
+ if(c&&d>=m&&d<addD(m,7)){freshWeek(c);c.w[WK(d)]=v?1:0}};
+if(HACT.chore){const _ch=HACT.chore;HACT.chore=function(a){const c=S.x.chores.list[+a[0]],k=+a[1];if(c)freshWeek(c);
+ const r=_ch.apply(this,arguments);
  if(c&&c.tid){const t=S.tasks.find(z=>z.id===c.tid);if(t){const d=addD(monOf(TODAY),k);if(occursOn(t,d)){if(c.w[k])S.doneOcc[occKey(t,d)]=1;else delete S.doneOcc[occKey(t,d)]}}}return r}}
 /* run before every render */
 const _render=render;
@@ -101,9 +117,9 @@ const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 PAGES["house:chores"]=()=>{const C=S.x.chores,m=monOf(TODAY),tk=WK(TODAY);
  return `<div class="grid"><div class="card c12">${hd("Who does what this week. Planned chores show up in your to-do list.","Family chore chart",addBtn("chores","Add chore"))}
  <div class="chart"><span></span>${DN.map((d,k)=>`<span class="dh ${k===tk?"chtoday":""}">${d}</span>`).join("")}<span class="dh">Who</span>${C.list.map((c,i)=>{const pl=c.rec&&c.rec!=="none";
-  return `<b class="chname" data-ce="chores:${i}" role="button" tabindex="0" title="Edit or plan this chore">${esc(c.t)}${pl?`<small class="chplan">↻ ${esc(schedTxt(c))}</small>`:""}</b>${(c.w||[0,0,0,0,0,0,0]).map((v,k)=>{const due=pl&&dueOn(c,addD(m,k));
+  return `<b class="chname" data-ce="chores:${i}" role="button" tabindex="0" title="Edit or plan this chore">${esc(c.t)}${pl?`<small class="chplan">↻ ${esc(schedTxt(c))}</small>`:""}</b>${cw(c).map((v,k)=>{const due=pl&&dueOn(c,addD(m,k));
    return `<button class="star ${v?"on":""} ${pl&&!due&&!v?"chrest":""} ${due&&!v?"chdue":""}" data-act="chore:${i}:${k}" data-tip="${esc(c.t)} · ${DN[k]}: ${v?"done":due?"planned":pl?"not planned":"not yet"}" aria-label="${esc(c.t)} ${DN[k]} ${v?"done":due?"planned":""}">${v?"★":"☆"}</button>`}).join("")}<span class="row">${esc(C.people[c.who]||"")}${edBtn("chores",i)}</span>`}).join("")}</div>
- <div class="row" style="margin-top:16px;gap:10px;flex-wrap:wrap">${C.people.map((p,k)=>`<span class="pill">${esc(p)} · ${C.list.filter(c=>c.who===k).reduce((s,c)=>s+(c.w||[]).filter(Boolean).length,0)} ★</span>`).join("")}</div>
+ <div class="row" style="margin-top:16px;gap:10px;flex-wrap:wrap">${C.people.map((p,k)=>`<span class="pill">${esc(p)} · ${C.list.filter(c=>c.who===k).reduce((s,c)=>s+cw(c).filter(Boolean).length,0)} ★</span>`).join("")}</div>
  <p class="rechint" style="margin-top:12px">Tap a chore and choose <b>Plan it</b> to put it in your to-do list. The chart starts fresh every Monday.</p></div></div>`};
 /* 6. Quick add: "every 3 days", "every other day", and the "Your own…" box */
 const NW={two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fourteen:14,fifteen:15,twenty:20,thirty:30};
