@@ -791,7 +791,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const PRODUCT="social-media-planner";
 const DEMO=/[?&]demo\b/.test(location.search);
 const KEY=DEMO?"kofvi-social-demo":"miarose-planner-v1";
-const APPVER="1.2",WNVER="1.2",WNKEY="kofvi-social-new";
+const APPVER="1.2.1",WNVER="1.2",WNKEY="kofvi-social-new";
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const STATUSES=["Idea","Writing","Creating","Scheduled","Posted"];
@@ -887,7 +887,7 @@ function stamp(){
   SNAP=cur;
 }
 function freshStart(){S._epoch=Date.now();S._del={};SNAP=snapOf(S)}
-function mergeDocs(L,R){
+function mergeDocs(L,R,tieR){
   const le=L._epoch||0,re=R._epoch||0;
   if(le!==re)return le>re?L:R;
   if(!!L.isSample!==!!R.isSample)return L.isSample?R:L;
@@ -895,10 +895,10 @@ function mergeDocs(L,R){
   const gone=(c,x)=>{const d=del[c+":"+x.id];return !!d&&d>=(x._m||0)};
   const out=Object.assign({},R,L);
   COLLS.forEach(c=>{const la=L[c]||[],ra=R[c]||[],lm=new Map(la.map(x=>[x.id,x])),rm=new Map(ra.map(x=>[x.id,x]));const res=[];
-    la.forEach(x=>{const r=rm.get(x.id);const v=r&&(r._m||0)>(x._m||0)?r:x;if(!gone(c,v))res.push(v)});
+    la.forEach(x=>{const r=rm.get(x.id);const v=r&&((r._m||0)>(x._m||0)||(tieR&&(r._m||0)===(x._m||0)))?r:x;if(!gone(c,v))res.push(v)});
     ra.forEach(x=>{if(!lm.has(x.id)&&!gone(c,x))res.push(x)});
     out[c]=res});
-  out.settings=(R._sm||0)>(L._sm||0)?R.settings:L.settings;out._sm=Math.max(L._sm||0,R._sm||0);out._del=del;
+  out.settings=(R._sm||0)>(L._sm||0)||(tieR&&(R._sm||0)===(L._sm||0))?R.settings:L.settings;out._sm=Math.max(L._sm||0,R._sm||0);out._del=del;
   return out;
 }
 function save(){
@@ -1504,6 +1504,10 @@ async function cloudPull(){
       const mine=S._uid===user.id,rt=Date.parse(data.updated_at);
       if(mine&&S._baseIso===data.updated_at){push=!!S._dirty}
       else if(mine&&(S._dirty||(!S._baseIso&&S._t>rt))){S=mergeDocs(S,data.data);S._baseIso=data.updated_at;S._uid=user.id;S._dirty=true;push=true}
+      /* a copy saved by an older version (before 1.2) may hold posts another device overwrote: merge it back in,
+         keeping the account's version of anything both have */
+      else if(mine&&!S._baseIso&&!S.isSample){const before=(data.data.posts||[]).length+(data.data.ideas||[]).length;S=mergeDocs(S,data.data,true);S._baseIso=data.updated_at;S._uid=user.id;
+        if(S.posts.length+S.ideas.length>before){S._dirty=true;push=true;setTimeout(()=>toast("We found posts saved on this device and added them back to your planner"),800)}else S._dirty=false}
       else{S=data.data;S._baseIso=data.updated_at;S._uid=user.id;S._dirty=false}
     }else{
       if(S._uid&&S._uid!==user.id)S=sample();
