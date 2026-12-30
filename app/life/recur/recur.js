@@ -21,8 +21,10 @@ function recTxt(r){if(!r||!r.rep||r.rep==='none')return 'Just once';const s=r.st
  return ({daily:'Every day',weekdays:'Weekdays',weekly:'Every '+DOW[s.getDay()],biweekly:'Every other '+DOW[s.getDay()],monthly:'Every month on the '+ordN(s.getDate()),
   days:'Every '+RORD.filter(d=>(r.days||[]).map(Number).includes(d)).map(d=>DOW[d]).join(', ').replace(/, ([^,]*)$/,' & $1'),every:'Every '+Math.max(2,+r.nn||2)+' days'})[r.rep]||''}
 const REPS=[['none','Just once'],['daily','Every day'],['weekdays','Weekdays'],['weekly','Every week'],['biweekly','Every 2 weeks'],['monthly','Every month'],['days','Pick days'],['every','Every few days']];
-function rPick(r,o={}){r=r||{};const cur=r.rep||'none',list=o.list||REPS,nm=o.none||'Just once';
- return `<div class="rpk" data-rpk><span class="rpkl">${o.label||'Repeats'}</span><div class="rchips">${list.map(([v,l])=>`<label class="rchip"><input type="radio" name="rrep" value="${v}" ${v===cur?'checked':''}><span>${v==='none'?nm:l}</span></label>`).join('')}</div>
+/* 1.15 calm: the 4 most used choices show, the rest wait under "More" (shown straight away if one of them is picked) */
+const RMAIN=['none','daily','weekly','monthly'];
+function rPick(r,o={}){r=r||{};const cur=r.rep||'none',list=o.list||REPS,nm=o.none||'Just once';const main=list.filter(([v])=>RMAIN.includes(v)).length>=3?RMAIN:list.slice(0,4).map(([v])=>v);const extra=list.some(([v])=>!main.includes(v));const open=!main.includes(cur);
+ return `<div class="rpk${open?' rmore-on':''}" data-rpk><span class="rpkl">${o.label||'Repeats'}</span><div class="rchips">${list.map(([v,l])=>`<label class="rchip${main.includes(v)?'':' rx'}"><input type="radio" name="rrep" value="${v}" ${v===cur?'checked':''}><span>${v==='none'?nm:l}</span></label>`).join('')}${extra?`<button type="button" class="rchip rmore" data-rmore><span>More</span></button>`:''}</div>
  <div class="rdays" ${cur==='days'?'':'hidden'}>${RORD.map(d=>`<label class="rday"><input type="checkbox" name="rday" value="${d}" ${(r.days||[]).map(Number).includes(d)?'checked':''}><span>${DOW[d]}</span></label>`).join('')}</div>
  <label class="rnn" ${cur==='every'?'':'hidden'}>Every <input name="rnn" type="number" min="2" max="90" inputmode="numeric" value="${Math.max(2,+r.nn||3)}"> days</label>
  ${o.todo?`<label class="rtodo" ${cur==='none'?'hidden':''}><input type="checkbox" name="rtodo" ${r.todo?'checked':''}> Also show it in my to-do list on those days</label>`:''}</div>`}
@@ -30,6 +32,7 @@ function rRead(f){const c=f&&f.querySelector('[name=rrep]:checked');if(!c)return
  const days=[...f.querySelectorAll('[name=rday]:checked')].map(x=>+x.value);const nn=Math.max(2,Math.min(90,+(f.querySelector('[name=rnn]')||{}).value||3));
  const todo=!!(f.querySelector('[name=rtodo]')||{}).checked;
  if(rep==='days'&&!days.length)return {rep:'none',todo};return {rep,days:rep==='days'?days:undefined,nn:rep==='every'?nn:undefined,todo}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rmore]');if(!b)return;e.preventDefault();e.stopPropagation();const p=b.closest('[data-rpk]');p.classList.add('rmore-on');const f=p.querySelector('.rx input');f&&f.focus()},true);
 document.addEventListener('change',e=>{const p=e.target.closest&&e.target.closest('[data-rpk]');if(!p||e.target.name!=='rrep')return;const v=e.target.value;
  const dd=p.querySelector('.rdays');if(dd){dd.hidden=v!=='days';if(v==='days'&&!p.querySelector('[name=rday]:checked')){const f=p.closest('form'),di=f&&f.querySelector('[name=d],[name=jd]');const w=di&&di.value?pd(di.value).getDay():TODAY.getDay();const b=p.querySelector(`[name=rday][value="${w}"]`);if(b)b.checked=true}}
  const nn=p.querySelector('.rnn');if(nn)nn.hidden=v!=='every';const td=p.querySelector('.rtodo');if(td)td.hidden=v==='none'});
@@ -128,8 +131,10 @@ parseQuick=function(s){const p=rParse(s);if(!p)return _parseQuick(s);
 const LKEYS=()=>Object.keys(S.L||{}).filter(k=>/^r_|^(plants|pets|reset|am|pm)$/.test(k));
 function taskSync(){let ch=false;const t=ymd(TODAY);
  (S.tasks||[]).forEach(x=>{if(!x.rep||x.rep==='none')return;if(!x.start){x.start=t;ch=true}
-  if(occ(x,t)){if(x.last!==t){x.last=t;x.when='today';x.done=false;delete x.on;delete x.doneOn;ch=true}}
-  else if(x.when!=='later'||!x.on||x.on<=t){const nx=nextOcc(x,kAdd(t,1));x.when='later';x.on=nx||undefined;x.done=false;ch=true}});
+  let noMiss=false;if(x.ext){if(x.ext===t)return;delete x.ext;noMiss=true;ch=true}/* 1.15: "Do today" on a missed repeat keeps it on today's list for that day */
+  if(occ(x,t)){if(x.last!==t){x.last=t;x.when='today';x.done=false;delete x.on;delete x.doneOn;delete x.miss;ch=true}return}
+  if(!noMiss&&!x.done){const m=x.when==='today'&&x.last&&x.last<t?x.last:x.when==='later'&&x.on&&x.on<t?x.on:'';if(m&&x.miss!==m){x.miss=m;ch=true}}/* 1.15: its day went by undone */
+  if(x.when!=='later'||!x.on||x.on<=t){const nx=nextOcc(x,kAdd(t,1));x.when='later';x.on=nx||undefined;x.done=false;ch=true}});
  return ch}
 function listSync(){let ch=false;const t=ymd(TODAY);if(!S.L)return false;const want={};
  LKEYS().forEach(k=>(S.L[k]||[]).forEach(x=>{if(!x||!x.rep||x.rep==='none')return;if(!x.start){x.start=t;ch=true}
