@@ -5,6 +5,11 @@
    Settings shows the version with a "What's new" button. ?whatsnew forces the pop-up, for testing. ===== */
 (function(){
 const VERSIONS=[
+ {v:"1.6",date:"Dec 30, 2026",title:"Real days, <em>your own numbers</em>",items:[
+  ["check","Each day starts fresh","Water, meds, mood and energy now start empty each morning, and habit ticks clear each Monday. Yesterday's numbers are kept for your history.","go:home"],
+  ["plan","History from what you really did","Plan › Year and Goals › Look back now fill in from your own ticks, habits, savings, books and workouts, day by day.","go:goals-review"],
+  ["run","Log your body, food, steps and sleep","Wellness has a Check in button for weight and smart-scale numbers, and Log today for steps, calories and protein, carbs and fat.","go:well"],
+  ["money","More than one income","Money › Where it went: add each income, like pay, a side job or a bonus. Set it for every month or just one month.","go:money"]]},
  {v:"1.5.3",date:"Dec 30, 2026",title:"Your <em>monthly income</em>",items:[
   ["money","Type your monthly income","Money › Where it went now has a Monthly income box. Type your take-home pay and \"free\" this month updates. You can also change it in Settings › Money.","go:money"]]},
  {v:"1.5.2",date:"Dec 30, 2026",title:"Repeats that <em>fit real weeks</em>",items:[
