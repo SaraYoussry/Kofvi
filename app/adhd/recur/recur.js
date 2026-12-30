@@ -133,6 +133,13 @@ qParse=function(s){let n=null;const m=EV.exec(s||"");if(m){n=evN(m);s=s.replace(
  if(n&&n>=2){p.rec="every";p.n=Math.min(365,n);delete p.days;if(!p.date)p.date=iso(TODAY)}else if(n===1){p.rec="daily"}
  return p};
 {const b=QT[0][5];QT[0][5]=(t,p)=>{const o=b(t,p);if(p&&p.rec==="every"){o.rec="every";o.n=p.n;o.date=o.date||iso(TODAY);delete o.days}return o}}
+/* 1.5.2: a repeating meeting ("Team meeting every Monday at 10am") was guessed as a one-time Event and saved once,
+   although the preview said "Every Mon". Anything that repeats is saved as a timed repeating to-do instead
+   (it still shows in Plan > Calendar at its time, every time). Meetings get an hour unless a length is given. */
+const MTG=/\b(meeting|lunch|dinner|class|appointment|doctor|dentist|gym|call with|session|interview|date with|standup|stand-up|sync)\b/i;
+{const g=qGuess;qGuess=function(s,p){const r=g(s,p);return r==="event"&&p&&p.rec?"task":r}}
+{const sv=qaSave;qaSave=function(){try{const i=document.getElementById("qaIn");if(QA.type==="event"&&i&&qParse(i.value.trim()).rec)QA.type="task"}catch(e){}return sv.apply(this,arguments)}}
+{const b=QT[0][5];QT[0][5]=(t,p)=>{const o=b(t,p);if(p&&p.rec&&p.at!=null&&!p.min&&MTG.test(t))o.min=60;return o}}
 const _qo=quickOpen;quickOpen=function(){const r=_qo.apply(this,arguments);const o=document.getElementById("qaRecOwn");if(o)o.placeholder="e.g. Tue and Thu, every 3 days";return r};
 /* 7. Plan > Tasks form: "Pick days" / "Every few days" open the sheet so you can choose */
 document.addEventListener("submit",e=>{const f=e.target.closest&&e.target.closest('[data-form="task"]');if(!f)return;

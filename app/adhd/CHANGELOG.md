@@ -4,6 +4,9 @@ Each update gets a version number. Add it here AND to `VERSIONS` in `app/adhd/wh
 (newest first). People already using the planner then see a one-time "What's new" pop-up, and
 Settings shows the current version.
 
+## 1.5.2 (Dec 30, 2026)
+- Quick add: a repeating meeting ("Team meeting every Monday at 10am") was guessed as a one-time Event (calendar block) and saved for the first Monday only, though the preview said "Every Mon" (buyer Kathrine couldn't get a weekly work meeting). Anything with a repeat is now saved as a timed repeating to-do, which shows at its time in Plan › Calendar every week. Meetings get 60 minutes unless a length is typed.
+
 ## 1.5.1 (Dec 29, 2026)
 - Routine steps: a tick now carries the day it was made (`dd`), and "done today" is worked out from it on every screen. Before, each device cleared all ticks on its first open of a new day, and when its copy merged with another device's, that clear could undo a tick made on the other device that morning (found in the live two-device test).
 - Chore chart: stars carry the week they belong to (`wk`) instead of a Monday-morning wipe, for the same reason.

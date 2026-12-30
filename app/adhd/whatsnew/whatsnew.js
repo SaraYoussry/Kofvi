@@ -5,6 +5,8 @@
    Settings shows the version with a "What's new" button. ?whatsnew forces the pop-up, for testing. ===== */
 (function(){
 const VERSIONS=[
+ {v:"1.5.2",date:"Dec 30, 2026",title:"Weekly meetings, <em>every week</em>",items:[
+  ["plan","Repeating meetings with a time","Type \"Team meeting every Monday at 10am\" in Quick add. It shows at 10 AM every Monday, in your to-do list and in Plan › Calendar.","go:plan"]]},
  {v:"1.5.1",date:"Dec 29, 2026",title:"Ticks that <em>stay ticked</em>",items:[
   ["check","Routine ticks stay put on every device","Tick a morning step on your phone and it stays ticked when your laptop opens, even if the laptop was last used yesterday.","go:well-routines"],
   ["home","One copy of each planned chore","A planned chore makes the same to-do on all your devices, so it never shows up twice.","go:house-chores"]]},
