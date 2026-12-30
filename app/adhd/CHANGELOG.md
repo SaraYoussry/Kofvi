@@ -6,6 +6,11 @@ Settings shows the current version.
 
 ## 1.5.2 (Dec 30, 2026)
 - Quick add: a repeating meeting ("Team meeting every Monday at 10am") was guessed as a one-time Event (calendar block) and saved for the first Monday only, though the preview said "Every Mon" (buyer Kathrine couldn't get a weekly work meeting). Anything with a repeat is now saved as a timed repeating to-do, which shows at its time in Plan › Calendar every week. Meetings get 60 minutes unless a length is typed.
+- Quick add phrases: "every other / second week" now means every 2 weeks; "at 9:30" with no date no longer goes to Important info; "every Monday on Jan 15" starts on Jan 15 and drops the date from the title; "weekdays on Jan 15" starts then; "every Monday" typed on a Monday starts today. Checked with 98 phrase combinations (preview = saved repeat, date and time).
+- Picked-days and weekday repeats now start on their first real day (also fixed for existing items and planned chores), so calendar apps don't show an extra event on the start date.
+- One day vs all: a repeating item's edit sheet shows "Change <day> only" (makes a one-time copy for that day and skips it in the series) and "Skip <day>", with a list of skipped days to undo. Delete is labelled "Delete all repeats". Skips are stored as `skip` dates and sent to the calendar link as EXDATE (needs SQL 20261230040000) and in the downloaded .ics.
+- Dragging a repeating item in the calendar asks "Just <day>" or "All repeats" (before, it moved the whole series silently, and picked-days repeats didn't move at all).
+- Week view: daily and weekday repeats that have a time now show on the grid; only untimed ones stay in the strip.
 
 ## 1.5.1 (Dec 29, 2026)
 - Routine steps: a tick now carries the day it was made (`dd`), and "done today" is worked out from it on every screen. Before, each device cleared all ticks on its first open of a new day, and when its copy merged with another device's, that clear could undo a tick made on the other device that morning (found in the live two-device test).
