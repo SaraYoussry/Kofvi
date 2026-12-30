@@ -19,3 +19,11 @@
 .chart .row{align-items:center}
 .chart .chname{cursor:pointer}
 .chart .chname:hover{text-decoration:underline;text-underline-offset:3px}
+
+.oneall{background:var(--card2,#f3f6fa);border-radius:14px;padding:10px 12px;margin:4px 0 12px}
+.oneall p{margin:0;font-size:14px;color:var(--soft,#667)}
+.oneall-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.oneall-b .btn{padding:8px 12px;font-size:14px}
+.oneall-s{margin-top:8px!important}.oneall-s button{border:0;background:var(--card,#fff);border-radius:999px;padding:4px 10px;font:600 13px var(--font);color:var(--ink);cursor:pointer;margin:2px}
+#mvWrap .sheet{max-width:420px}.mvopts{display:flex;flex-direction:column;gap:8px;margin-top:12px}.mvopts .btn{width:100%;justify-content:center}
+#mvWrap{position:fixed;inset:0;z-index:75;display:grid;place-items:center;padding:16px}#mvWrap[hidden]{display:none}

@@ -29,7 +29,7 @@ src=src.replace('\nreadHash();\n','\n'+(rcd/"recur.js").read_text(encoding="utf-
 src+='\n<style id="recur">'+(rcd/"recur.css").read_text(encoding="utf-8")+'</style>'
 _rr='if(RR[t.rec])L.push("RRULE:"+RR[t.rec])'
 assert src.count(_rr)==1
-src=src.replace(_rr,'{const rr=t.rec==="every"?"FREQ=DAILY;INTERVAL="+Math.max(2,Math.round(+t.n)||3):t.rec==="days"&&t.days?"FREQ=WEEKLY;BYDAY="+String(t.days).split(",").filter(x=>/^[0-6]$/.test(x)).map(x=>["SU","MO","TU","WE","TH","FR","SA"][x]).join(","):RR[t.rec];if(rr)L.push("RRULE:"+rr)}')
+src=src.replace(_rr,'{const rr=t.rec==="every"?"FREQ=DAILY;INTERVAL="+Math.max(2,Math.round(+t.n)||3):t.rec==="days"&&t.days?"FREQ=WEEKLY;BYDAY="+String(t.days).split(",").filter(x=>/^[0-6]$/.test(x)).map(x=>["SU","MO","TU","WE","TH","FR","SA"][x]).join(","):RR[t.rec];if(rr){L.push("RRULE:"+rr);(t.skip||[]).forEach(x=>{if(/^\\d{4}-\\d{2}-\\d{2}$/.test(x))L.push(hasAt(t)?"EXDATE:"+dt(parse(x),+t.at):"EXDATE;VALUE=DATE:"+x.replace(/-/g,""))})}}')
 # Safe sync (ADHD 1.5, 2026-12-29): app/shared/ksafe.js, shared with Life Atlas and Book Tracker.
 _ks='const KPRODUCT="adhd-planner"'
 assert src.count(_ks)==1
