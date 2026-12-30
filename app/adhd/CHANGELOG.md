@@ -4,6 +4,16 @@ Each update gets a version number. Add it here AND to `VERSIONS` in `app/adhd/wh
 (newest first). People already using the planner then see a one-time "What's new" pop-up, and
 Settings shows the current version.
 
+## 1.6 (Dec 30, 2026)
+Found in a deep test as a brand-new buyer (after Caroline's income question).
+- A new day now starts fresh: water, meds taken, mood, energy and focus minutes reset each morning, and habit ticks reset each Monday. Before, nothing reset, so Monday's 8 glasses still showed on Tuesday. Each day's numbers are kept in `S.x.days` (things done, habit ticks, mood, energy, water). The planner also refreshes itself if it is left open past midnight.
+- No more made-up numbers for buyers. Plan › Year showed 168 random green "done" days; Goals › Look back showed invented stats (38 things done, 46 habit ticks, $560 saved, 21 workout days, fake wins and past months) and saved them into the account. Both now use only the buyer's own history: things ticked, habit ticks, jar deposits, books and courses finished, workout and movement days, mood. Months before the buyer started say "Before you started". The demo keeps its sample data.
+- Mind: the mood chart uses real daily moods (the 14-day history never moved before), the average skips days with no mood, the "best days follow a morning walk" line is replaced by a pattern worked out from the buyer's own moods, the Treats cards show the Dopamine menu (editable) instead of a fixed list, and the "2 weeks" dropdown that did nothing is gone.
+- Wellness: weight, body fat, muscle, body water, visceral fat, measurements, steps, calories and macros could not be typed anywhere. New "Check in" (body) and "Log today" (food and steps) forms, with empty states until the first entry. Removed made-up numbers for buyers: sleep 7h 12m 11:40 PM to 6:52 AM (now the last logged night), meal calories 420/610/530, workout dots, the 4.6 km today, "Last scan Dec 27", measurement and body-water deltas, last week's water glasses. Activity now comes from the Workout log, Movement log and "I moved". The + on Today's activity opens the movement log. Upcoming workouts have a date (they used "days from today", which never moved), can be added and edited.
+- Today: new buyers no longer see the sample "Sunset by the Seine" memory photo; the card asks for photos instead.
+- Money: income can have several lines (pay, side job, bonus), each every month or one month only (`S.incomes`; `S.income` is kept as this month's total). Settings shows the total with a link. The "December" dropdown that did nothing is now a plain label. With no debts the debt card says "No debts added" (it said "Debt-free in Dec 2026 · 0 months"), and debts can be added and renamed from the card.
+- Start fresh also clears the new history and income lines.
+
 ## 1.5.3 (Dec 30, 2026)
 - Monthly income can now be typed in (buyer Caroline couldn't find how). Before, the Money page showed "Income $X − bills − spending − debt" but nothing let you change the income, and "Start fresh" set it to 0 for good. Now there's a "Monthly income (take-home pay)" box on Money, under Where it went, and the same field in Settings › Money.
 - "Free" this month no longer takes off the extra debt payment when there are no debts (after "Start fresh" the sample $50 stayed and was subtracted). Start fresh now sets it to 0.

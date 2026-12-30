@@ -1,0 +1,19 @@
+/* ADHD 1.6: income lines, empty states for new buyers, small text buttons */
+.lnkbtn{background:none;border:0;padding:0;font:inherit;font-size:13px;font-weight:700;color:var(--pri);cursor:pointer;text-transform:none;letter-spacing:0}
+.lnkbtn:hover{text-decoration:underline}
+.incbox{margin-bottom:12px}
+.incbox>.between{gap:10px;margin-bottom:8px}
+.inclist{display:flex;flex-direction:column;gap:6px}
+.incrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.incrow span{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.incrow em{font-style:normal;font-size:12px;color:var(--soft)}
+.incrow:hover{border-color:var(--pri)}
+.incempty,.incoff{font-size:13px;margin:4px 0 0}
+.incoff .lnkbtn{font-size:13px}
+.wempty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;width:100%;min-height:180px;padding:20px;border-radius:20px;border:1.5px dashed var(--line);background:var(--card2);color:var(--soft);font:inherit;cursor:pointer}
+button.wempty:hover{border-color:var(--pri);color:var(--ink)}
+.wempty.big{min-height:260px;cursor:default}
+.wempty b{color:var(--ink);font-size:18px}
+.wempty span{max-width:340px;line-height:1.4}
+.pf.pfempty{display:grid;place-items:center;background:var(--card2);color:var(--soft);border:1.5px dashed var(--line);text-decoration:none}
+@media (max-width:600px){.incrow{grid-template-columns:minmax(0,1fr) auto}.incrow em{grid-column:1;grid-row:2}}

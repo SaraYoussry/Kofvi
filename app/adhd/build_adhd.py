@@ -60,6 +60,10 @@ chd=root/"app/adhd/chambray"
 R='\nreadHash();\n'
 assert src.count(R)==1
 src=src.replace(R,'\n'+(chd/"chambray.js").read_text(encoding="utf-8")+R)
+# 1.6 (2026-12-30): fresh days, real history (no made-up stats for buyers), body check-ins, flexible income (app/adhd/real/).
+rld=root/"app/adhd/real"
+src=src.replace(R,'\n'+(rld/"real.js").read_text(encoding="utf-8")+R)
+src+='\n<style id="real">'+(rld/"real.css").read_text(encoding="utf-8")+'</style>'
 import sys; sys.dont_write_bytecode = True; sys.path.insert(0, str(chd)); import recolor
 src+='\n<style id="chambray-auto">'+recolor.build(src)+'</style>'
 src+='\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap">\n<style id="chambray">'+(chd/"chambray.css").read_text(encoding="utf-8")+'</style>\n'
