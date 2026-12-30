@@ -45,7 +45,10 @@ s = sub("$('#pv [data-reset]').onclick=", "if(0)$('#pv [data-reset]').onclick=",
 csd = root / "app/life/calsync"
 gshot = "data:image/webp;base64," + base64.b64encode((csd / "google-secret.webp").read_bytes()).decode()
 calsync = (csd / "calsync.js").read_text(encoding="utf-8").replace("__GSHOT__", gshot)
-s = sub("render();if(!S.seen)setTimeout(welcome,400);", cloud + "\n" + calsync + "\nrender();if(!S.seen&&!KCLOUD)setTimeout(welcome,400);", s)
+# Repeats (Life 1.14, 2026-12-30): app/life/recur/, before the cloud layer so the first render already has them
+recur = (root / "app/life/recur/recur.js").read_text(encoding="utf-8")
+s = sub("render();if(!S.seen)setTimeout(welcome,400);", recur + "\n" + cloud + "\n" + calsync + "\nrender();if(!S.seen&&!KCLOUD)setTimeout(welcome,400);", s)
+s = s.replace("</head>", '<style id="recur">' + (root / "app/life/recur/recur.css").read_text(encoding="utf-8") + "</style>\n</head>", 1)
 s = s.replace("</head>", '<style id="calsync">' + (csd / "calsync.css").read_text(encoding="utf-8") + "</style>\n</head>", 1)
 (out / "index.html").write_text(s, encoding="utf-8")
 

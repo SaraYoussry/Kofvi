@@ -2,6 +2,17 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.14 (Dec 30, 2026)
+- Repeats (app/life/recur/recur.js + recur.css, injected by build_life.py before cloud.js), asked by buyer Kathrine. One rule shape everywhere: `rep` (daily, weekdays, weekly, biweekly, monthly, days, every), `days` (0-6), `nn` (every N days), `start`, `skip`.
+- Events: Repeats chips in + Add › Event and in the event sheet. The series lives in `S.evr`; real events are made in `S.events` for the next 180 days (id `<series>~<date>`, `ser`), so every view, the calendar link (no SQL change) and the safe sync treat them as normal events. Instances older than 60 days are dropped; past ones are frozen (`x:1`) when the series changes.
+- One day vs all: the sheet of a repeating event shows "Change <day> only" (that day becomes its own event, `x:1`, its date goes in `skip`), "Skip <day>", the skipped days (tap to bring back) and "Delete all repeats". Saving changes every repeat; a changed date moves the series (picked days: only that weekday moves). Picking "Just once" stops the repeat and keeps that day.
+- Dragging or resizing a repeating event asks "Just <day>" / "All repeats" / "Cancel".
+- To-dos: Repeats in the task sheet and + Add › Task. A repeating to-do comes back to Today on its days (ticks reset), waits in Later with its next date between them, never turns overdue or gets cleared at week end. New "Repeats" tab in All tasks.
+- Chores (rooms, plants, pets, Sunday reset): "How often" in the item sheet + "Also show it in my to-do list". The linked to-do (`ck-<hash>`, `ck` = list key) ticks with the chore both ways; deleting the to-do switches the link off.
+- Routine steps: "Which days" in the step sheet; a step only shows (and counts) on its days, in Productivity and My day.
+- Jot (+ Add) lines like "Team meeting every Monday at 10am" or "Water plants every 3 days", sent to Today or a day, become a repeating event (with a time) or to-do. Understands every day/weekday/other week/2 weeks/N days/month, weekday names and lists ("Mon and Thu"), am/pm or "at 10".
+- Fix: the hidden message pill (toast) still caught taps, so the + button on phones could not be tapped for a moment after a message. It now lets taps through while hidden.
+
 ## 1.13 (Dec 29, 2026)
 - Safe sync between devices (app/shared/ksafe.js, prepended to cloud.js by build_life.py; same engine as ADHD 1.5 and Book Tracker 1.1). Before, every save replaced the whole planner in the account, so a device holding an older copy (a laptop tab left open, a phone Home Screen app reopened from the background) could overwrite newer work from another device. Now a device only saves on top of the account copy it last saw (`updated_at`); if another device saved in between, it fetches that copy and merges three ways: changes from both sides are kept, lists merge item by item, a deletion never wipes an edit made on the other device.
 - Checks for other devices' changes when the planner comes back to the screen, on focus and every 30 seconds while open (waits while you type or a pop-up is open).
