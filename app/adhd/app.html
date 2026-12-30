@@ -3306,7 +3306,7 @@ function viewPlan(){
 function viewMoney(){
   const spent=S.spent.reduce((s,c)=>s+c.act,0),planned=S.spent.reduce((s,c)=>s+c.plan,0);
   const bills=S.bills.reduce((s,b)=>s+b.amt,0);
-  const left=S.income-bills-spent-S.debts.reduce((s,d)=>s+(+d.min||0),0)-(+S.extra||0);
+  const left=S.income-bills-spent-S.debts.reduce((s,d)=>s+(+d.min||0),0)-(S.debts.length?(+S.extra||0):0);
   const cells=10,on=Math.round((1-spent/planned)*cells);
   const po=payoff();
   const maxH=Math.max(...po.hist,1);
@@ -3325,7 +3325,7 @@ function viewMoney(){
     <div class="head"><div><p class="kick">Plan against real spending</p><h2>Where it went</h2></div><span class="sel">${MONTHS[TODAY.getMonth()]} ${I("down",14)}</span></div>
     <div class="list">${S.spent.map((c,i)=>{const over=c.act>c.plan;return `<div style="display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:14px"><b style="font-weight:600">${c.c}</b><div class="track thin" data-tip="${c.c}: spent ${money(c.act)} of ${money(c.plan)}${over?" · over by "+money(c.act-c.plan):" · "+money(c.plan-c.act)+" left"}"><i class="${over?"solid":"stripe"}" style="width:${Math.min(100,c.act/c.plan*100)}%;${over?"--c:var(--coral)":""}"></i></div><span class="tnum" style="text-align:right;${over?"color:var(--coral);font-weight:700":""}">${money(c.act)} / ${money(c.plan)}</span></div>`}).join("")}</div>
     <hr class="dash">
-    <div class="between"><span class="muted">Income ${money(S.income)} − bills ${money(bills)} − spending − debt</span><b class="tnum" style="font-size:20px;color:${left<0?"var(--coral)":"var(--green)"}">${money(left)} free</b></div>
+    <label class="field incfield" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">Monthly income (take-home pay)<input data-income="1" value="${S.income||""}" placeholder="0" inputmode="decimal" style="width:120px;text-align:right" aria-label="Monthly income"></label><div class="between"><span class="muted">Income ${money(S.income)} − bills ${money(bills)} − spending − debt</span><b class="tnum" style="font-size:20px;color:${left<0?"var(--coral)":"var(--green)"}">${money(left)} free</b></div>
    </div>
    <div class="card c4">
     <div class="head"><div><p class="kick">Tick when paid</p><h2>Bills & subscriptions</h2></div>${addBtn("bills","Bill")}</div>
@@ -3571,6 +3571,7 @@ document.addEventListener("change",e=>{
   const m=e.target.dataset.meal;if(m){const [d,i]=m.split(":");S.meals.plan[d][i]=e.target.value;save();render();return}
   const dbt=e.target.dataset.debt;if(dbt){const [i,k]=dbt.split(":");S.debts[i][k]=parseFloat(e.target.value)||0;save();render();return}
   if(e.target.id==="tmin"){stopTimer();const m=Math.max(1,Math.min(180,parseInt(e.target.value)||25));timer.len=timer.left=m*60;render();return}
+  if(e.target.dataset.income){S.income=Math.max(0,parseFloat(String(e.target.value).replace(/[^0-9.]/g,""))||0);save();render();return}
   if(e.target.dataset.extra){S.extra=parseFloat(e.target.value)||0;save();render()}
 });
 function toggleTimer(){if(timer.run)stopTimer();else{timer.run=true;timer.id=setInterval(()=>{timer.left=Math.max(0,timer.left-1);const c=document.getElementById("clock");if(c)c.textContent=clockTxt();const tw=document.getElementById("twedge");if(tw)tw.setAttribute("d",tWedge());const w=document.getElementById("wave");if(w){const bars=w.children,n=Math.floor((1-timer.left/timer.len)*bars.length);for(let i=0;i<bars.length;i++)bars[i].classList.toggle("on",i<n)}if(!timer.left){stopTimer();timer.left=timer.len;render()}},1000)}render()}
@@ -4311,6 +4312,7 @@ function viewSettings(){const L=S.lang;
    <label class="field" style="width:100%">Your name<input id="setName" value="${esc(S.name)}"></label>${S.photo?`<button class="btn ghost sm" data-act="nophoto" style="margin-top:10px">Remove picture</button>`:""}</div>
   <div class="card c4"><p class="kick">Money</p>
    <h2 style="margin:0 0 10px">Currency</h2><label class="field">Shown on every money page<select id="setCur">${CURS.map(([k,n])=>`<option value="${esc(k)}" ${S.cur===k?"selected":""}>${n}</option>`).join("")}</select></label>
+   <label class="field" style="margin-top:10px">Monthly income (take-home pay)<input id="setInc" inputmode="decimal" placeholder="0" value="${S.income||""}"></label>
    <label class="field" style="margin-top:10px">Payday (day of month)<input id="setPay" inputmode="numeric" value="${S.payday}"></label></div>
   <div class="card c4"><p class="kick">Your day</p><h2 style="margin-bottom:12px">Look and rhythm</h2><div class="langs">${[["pers","Personal"],["persdk","Personal dark"],["auto","Match my device"],["day","Daylight"],["night","Midnight"],["peach","Peach"]].map(([k,n])=>`<button data-act="look:${k}" aria-pressed="${S.look===k}">${n}</button>`).join("")}</div>
    <div class="row" style="gap:10px;margin-top:14px"><label class="field" style="flex:1">Day starts<input type="time" id="setStart" value="${String(Math.floor(S.dayStart)).padStart(2,"0")}:${String(Math.round(S.dayStart%1*60)).padStart(2,"0")}"></label><label class="field" style="flex:1">Day ends<input type="time" id="setEnd" value="${String(Math.floor(S.dayEnd)).padStart(2,"0")}:${String(Math.round(S.dayEnd%1*60)).padStart(2,"0")}"></label></div>
@@ -4325,10 +4327,10 @@ Object.assign(HACT,{
  lang:([k])=>{S.lang=k},
  look:([k])=>{S.look=k},
  nophoto:()=>{delete S.photo},
- wipe:()=>{if(confirm("Clear the sample data and start with an empty planner? Download a backup first if you want to keep anything.")){const keep={name:S.name,cur:S.cur,lang:S.lang,look:S.look,photo:S.photo};S=SAMPLE();Object.assign(S,keep);S.tasks=[];S.brain=[];S.bills=[];S.jars=[];S.debts=[];S.spent=[];S.x=XSAMPLE();Object.keys(S.x).forEach(k=>{if(Array.isArray(S.x[k]))S.x[k]=[]});S.x.blocks=[];S.x.routines={morning:[],evening:[]};S.x.chores={people:["Me"],list:[]};S.x.tt={days:["Mon","Tue","Wed","Thu","Fri"],slots:["9:00","11:00","14:00"],cells:{}};S.calSeed=1;S.x.evSeed=S.x.goalSeed=S.x.courseSeed=1;S.x.vault=[];S.x.kind=[];S.x.albums=[];toast("Fresh start. Add your first task.")}}
+ wipe:()=>{if(confirm("Clear the sample data and start with an empty planner? Download a backup first if you want to keep anything.")){const keep={name:S.name,cur:S.cur,lang:S.lang,look:S.look,photo:S.photo};S=SAMPLE();Object.assign(S,keep);S.tasks=[];S.brain=[];S.bills=[];S.jars=[];S.debts=[];S.spent=[];S.extra=0;S.x=XSAMPLE();Object.keys(S.x).forEach(k=>{if(Array.isArray(S.x[k]))S.x[k]=[]});S.x.blocks=[];S.x.routines={morning:[],evening:[]};S.x.chores={people:["Me"],list:[]};S.x.tt={days:["Mon","Tue","Wed","Thu","Fri"],slots:["9:00","11:00","14:00"],cells:{}};S.calSeed=1;S.x.evSeed=S.x.goalSeed=S.x.courseSeed=1;S.x.vault=[];S.x.kind=[];S.x.albums=[];toast("Fresh start. Add your first task.")}}
 });
 document.addEventListener("change",e=>{const t=e.target,id=t.id,num=v=>parseFloat(v)||0,tm=v=>v?(+v.split(":")[0])+(+v.split(":")[1])/60:null;
- if(id==="setName"){S.name=t.value.trim()||"Friend"}else if(id==="setCur"){S.cur=t.value}else if(id==="setPay"){S.payday=Math.max(1,Math.min(31,parseInt(t.value)||28))}
+ if(id==="setName"){S.name=t.value.trim()||"Friend"}else if(id==="setCur"){S.cur=t.value}else if(id==="setPay"){S.payday=Math.max(1,Math.min(31,parseInt(t.value)||28))}else if(id==="setInc"){S.income=Math.max(0,parseFloat(String(t.value).replace(/[^0-9.]/g,""))||0)}
  else if(id==="setStart"){S.dayStart=tm(t.value)??7}else if(id==="setEnd"){S.dayEnd=tm(t.value)??22.5}else if(id==="setUnit"){S.unit=t.value}else if(id==="setWater"){S.waterGoal=Math.max(1,parseInt(t.value)||8)}
  else if(id==="photoIn"&&t.files[0]){putFile(t.files[0]).then(m=>{S.photo=m;save();render();toast("Looking good")});return}
  else if(id==="csvIn"&&t.files[0]){t.files[0].text().then(csvIn);return}

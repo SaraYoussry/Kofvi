@@ -5,6 +5,8 @@
    Settings shows the version with a "What's new" button. ?whatsnew forces the pop-up, for testing. ===== */
 (function(){
 const VERSIONS=[
+ {v:"1.5.3",date:"Dec 30, 2026",title:"Your <em>monthly income</em>",items:[
+  ["money","Type your monthly income","Money › Where it went now has a Monthly income box. Type your take-home pay and \"free\" this month updates. You can also change it in Settings › Money.","go:money"]]},
  {v:"1.5.2",date:"Dec 30, 2026",title:"Repeats that <em>fit real weeks</em>",items:[
   ["plan","Repeating meetings with a time","Type \"Team meeting every Monday at 10am\" in Quick add. It shows at 10 AM every Monday, in your to-do list and in Plan › Calendar.","go:plan"],
   ["check","Skip or change just one day","Open a repeating item and tap \"Skip Jan 4\" or \"Change Jan 4 only\". Every other week stays as it was.","go:plan-calendar"],
