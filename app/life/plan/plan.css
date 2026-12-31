@@ -1,0 +1,30 @@
+/* Life Atlas 1.15: calm Add sheet, Move sheet, missed repeats, "More" in the repeat picker */
+.qone .qhint{margin:2px 0 12px;color:var(--mute);font-size:13.5px}
+#qot{width:100%;min-height:52px;max-height:160px;resize:none;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:inherit;font-size:17px;line-height:1.35;padding:13px 15px;box-sizing:border-box;display:block}
+#qot:focus{outline:none;border-color:var(--esp)}
+#qop{margin:10px 0 12px;min-height:44px}
+#qof .btn{width:100%;justify-content:center;margin:0}#qof .btn:disabled{opacity:.4;cursor:default}
+.qtry{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qtry button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+.qmore button{border:0;background:none;color:var(--ink);padding:4px 2px;font-size:13px;font-weight:700;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;cursor:pointer}
+.qtry .tiny{margin-right:2px}
+.qrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);margin-bottom:6px}
+.qk{display:inline-block;margin-bottom:4px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:var(--line);color:var(--ink)}
+.qtx{flex:1;min-width:0}.qtx b{display:block;font-size:15px;color:var(--ink);overflow-wrap:anywhere}.qtx small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.qch{flex:none;border:0;background:none;color:var(--ink);font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px}
+.qmore{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:14px}.qmore.qmx{margin-top:8px}.qmore .tiny{margin-right:2px}
+.qmore button.on{text-decoration-color:var(--ink)}
+.qmx[hidden]{display:none!important}
+.qback{border:0;background:none;color:var(--mute);font-weight:700;font-size:13px;padding:0 0 8px;cursor:pointer}
+#mbox.qform #qk{display:none!important}
+.qwd[hidden]{display:none!important}
+.qmvb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.qmvb button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:12px;text-align:left;cursor:pointer}
+.qmvb b{display:block;font-size:15px}.qmvb small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.qmvd{display:flex;align-items:flex-end;gap:8px}.qmvd label{flex:1;display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}.qmvd .btn{margin:0}
+.qmiss{margin:8px 0 10px;display:flex;flex-direction:column;gap:6px}
+.qmr{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px dashed var(--line);border-radius:14px;background:var(--paper)}
+.qmr span{flex:1;min-width:0}.qmr b{display:block;font-size:14px;color:var(--ink)}.qmr small{display:block;font-size:12px;color:var(--mute)}
+.qmr button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
+.rpk:not(.rmore-on) .rchip.rx{display:none}.rpk.rmore-on .rmore{display:none}
+.rmore{border:0;background:none;padding:0;cursor:pointer}.rmore span{border-style:dashed!important;color:var(--mute)!important}

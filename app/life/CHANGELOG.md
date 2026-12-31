@@ -2,6 +2,13 @@
 
 Every update gets a version. Add it here AND to `LVER` in the app source (newest first), so existing buyers see a one-time "What's new" note and Settings shows the number.
 
+## 1.15 (Dec 30, 2026)
+Calm rule (Sara, after a buyer found the planner overwhelming): fewer choices shown at once, nothing taken away. Code in app/life/plan/ (plan.js + plan.css, injected by build_life.py right after recur.js).
+- + opens one line: "Type it the way you'd say it". A live preview shows what each line becomes (to-do, event, repeating event or to-do, spending) with its day, time, category; Change opens the full form filled in. Several lines add several things at once ("Add 3 things"). Understands today/tonight/tomorrow/yesterday, weekday names, next week, this weekend, in N days/weeks, Jan 12, 12 Jan, 2/14, the 20th, 3pm, 3:30, at 3, noon, 7-9pm, 10am-12pm, for 2 hours, $ amounts (spending category guessed from your own categories), someday, and every repeat 1.14 knows. The forms (To-do, Event, Spending) sit under it; Water, Journal and Brain dump & lists under More. Forms show a "Back to quick add" link instead of the 6-tab row.
+- Move a to-do: When in the task sheet and in the To-do form is now Today / Tomorrow / Next week / Pick a day / Someday (dated to-dos wait in Later with `on` and land on their day; Later rows show the day). To-dos from earlier days have a Move button (Today, Tomorrow, Next week, Someday, or pick a day) instead of "Move to today".
+- Missed repeats: a repeating to-do whose day went by undone (or the planner wasn't opened that day) gets `miss`; Today shows one quiet line with Do today (`ext` = today keeps it on today's list that day) or Skip. Cleared by its next day.
+- Repeat picker (events, to-dos, chores, routine steps) shows the 4 most used choices; Weekdays, Every 2 weeks, Pick days, Every few days are under More (open straight away when one of them is picked).
+
 ## 1.14 (Dec 30, 2026)
 - Repeats (app/life/recur/recur.js + recur.css, injected by build_life.py before cloud.js), asked by buyer Kathrine. One rule shape everywhere: `rep` (daily, weekdays, weekly, biweekly, monthly, days, every), `days` (0-6), `nn` (every N days), `start`, `skip`.
 - Events: Repeats chips in + Add › Event and in the event sheet. The series lives in `S.evr`; real events are made in `S.events` for the next 180 days (id `<series>~<date>`, `ser`), so every view, the calendar link (no SQL change) and the safe sync treat them as normal events. Instances older than 60 days are dropped; past ones are frozen (`x:1`) when the series changes.
